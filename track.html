@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track your order | Rudra Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#100e0c">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#100e0c;--surface:#1a1714;--line:#362f28;--fg:#f3ece1;--muted:#a99f90;--brass:#c9a25f;--ink:#1a1308;--ok:#3aa86b;--bad:#d4604a;--display:'Cormorant Garamond',Georgia,serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f1e8;--surface:#fffdf8;--line:#d9ceb9;--fg:#1e1a15;--muted:#6c624f;--brass:#8a6528;--ink:#fff;--ok:#1f8a4c;--bad:#b23b29;color-scheme:light}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:48px}
+a{color:var(--brass)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);max-width:620px;margin:0 auto}
+.top b{font-family:var(--display);font-size:21px;letter-spacing:.08em}.top a{font-size:14px;font-weight:700;text-decoration:none}
+main{max-width:620px;margin:0 auto}
+h1{font:600 clamp(32px,9vw,44px)/1.1 var(--display);margin:26px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 20px}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+input{font:inherit;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.btn{min-height:52px;border:0;border-radius:12px;background:var(--brass);color:var(--ink);font:800 15px var(--body);cursor:pointer}
+.btn[disabled]{opacity:.6}
+.err{color:var(--bad);font-weight:600;margin:12px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px}
+.card h2{font:600 26px/1.2 var(--display);margin:0 0 4px}
+.ord{color:var(--muted);font-size:14px;margin:0 0 14px}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.steps li{position:relative;padding:0 0 18px 38px;min-height:38px}
+.steps li:before{content:"";position:absolute;left:11px;top:24px;bottom:-2px;width:2px;background:var(--line)}
+.steps li:last-child:before{display:none}
+.steps li i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--ink)}
+.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.done:before{background:var(--ok)}
+.steps li.now i{border-color:var(--brass);box-shadow:0 0 0 4px rgba(201,162,95,.25)}
+.steps b{display:block}.steps small{color:var(--muted)}
+.steps li:not(.done):not(.now) b{color:var(--muted);font-weight:600}
+.lines{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px}
+.trk{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.trk a.btn{display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none}
+.cancel{color:var(--bad);font-weight:700}
+.help{margin-top:22px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="top"><b>RUDRA FASHION</b><a href="./">Shop par jao</a></div>
+<main>
+  <h1>Apna order track karo</h1>
+  <p class="lead">Order ID aur apne phone number ke aakhri 4 digit daalo.</p>
+  <form id="f" autocomplete="off">
+    <label>ORDER ID<input id="oid" name="oid" maxlength="12" placeholder="jaise RF9GR8R" autocapitalize="characters" required></label>
+    <label>PHONE KE AAKHRI 4 DIGIT<input id="l4" name="l4" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="jaise 3210" required></label>
+    <button class="btn" id="go" type="submit">Order dekho</button>
+  </form>
+  <p class="err" id="err" role="alert" hidden></p>
+  <div id="res"></div>
+  <p class="help">Order ID aapko order ke baad mili thi (WhatsApp message ya order screen par). Madad chahiye? <a href="policies.html#contact">Contact us</a>.</p>
+</main>
+<script>
+(function () {
+  var API = "https://rudra-pay.varmaaditi842.workers.dev";
+  var $ = function (s) { return document.querySelector(s); };
+  fetch("settings.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { if (/^https:\/\//.test(s.api || "")) API = s.api.replace(/\/+$/, ""); }).catch(function () {});
+  var q = new URLSearchParams(location.search).get("id"); if (q) $("#oid").value = q.replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase();
+  function d(t) { var x = t && new Date(t); return x && !isNaN(x) ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function show(o, id) {
+    var box = $("#res"); box.textContent = "";
+    var c = el("div", "card"); c.appendChild(el("h2", "", "Namaste " + o.name + " 🙏")); c.appendChild(el("p", "ord", "Order " + id));
+    var t = o.times || {}, st = o.status;
+    if (st === "cancelled") { c.appendChild(el("p", "cancel", "Ye order cancel ho gaya hai. Madad ke liye Contact us par likho.")); }
+    else if (st === "created") { c.appendChild(el("p", "", "Payment abhi pending hai. Payment poora hote hi order confirm ho jayega.")); }
+    else {
+      var rank = { paid: 1, packed: 2, dispatched: 3, delivered: 4 }[st] || 1;
+      var steps = [["Order confirmed", d(o.paidAt || o.createdAt)], ["Packed", d(t.packed)], ["Shipped", d(t.dispatched)], ["Delivered", d(t.delivered)]];
+      var ul = el("ul", "steps");
+      steps.forEach(function (s, i) {
+        var li = el("li", i + 1 < rank ? "done" : i + 1 === rank ? (rank === 4 ? "done" : "now") : "");
+        var ic = el("i", "", i + 1 < rank || (i + 1 === rank && rank === 4) ? "✓" : ""); li.appendChild(ic);
+        li.appendChild(el("b", "", s[0])); if (s[1] && i + 1 <= rank) li.appendChild(el("small", "", s[1])); ul.appendChild(li);
+      });
+      c.appendChild(ul);
+      if (o.track && (o.track.courier || o.track.no || o.track.url) && rank >= 3) {
+        var tk = el("div", "trk"); tk.appendChild(el("b", "", "Courier tracking"));
+        if (o.track.courier) tk.appendChild(el("div", "", "Courier: " + o.track.courier));
+        if (o.track.no) tk.appendChild(el("div", "", "Tracking number: " + o.track.no));
+        if (/^https:\/\//.test(o.track.url || "")) { var a = el("a", "btn", "Courier par track karo"); a.href = o.track.url; a.target = "_blank"; a.rel = "noopener noreferrer"; tk.appendChild(a); }
+        c.appendChild(tk);
+      }
+      if (rank === 1 || rank === 2) c.appendChild(el("p", "help", "Hum aapka order taiyar kar rahe hain. Shipped hote hi yahan courier ka tracking link aa jayega."));
+      if (o.cod && rank < 4 && o.due) c.appendChild(el("p", "help", "Delivery par dena hai: ₹" + Number(o.due).toLocaleString("en-IN") + " (COD)."));
+    }
+    var L = el("div", "lines"); (o.lines || []).forEach(function (l) { L.appendChild(el("div", "", l.name + " · Size " + l.size + " · Qty " + l.qty)); });
+    if (L.childNodes.length) c.appendChild(L);
+    box.appendChild(c);
+  }
+  $("#f").addEventListener("submit", function (e) {
+    e.preventDefault(); var err = $("#err"); err.hidden = true; $("#res").textContent = "";
+    var id = $("#oid").value.replace(/[^A-Za-z0-9]/g, "").toUpperCase(), l4 = $("#l4").value.replace(/\D/g, ""), b = $("#go");
+    b.disabled = true; b.textContent = "Dekh rahe hain...";
+    fetch(API + "/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id, last4: l4 }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) { if (x.ok && x.j.ok) show(x.j, id); else { err.textContent = x.j.error || "Order nahi mila."; err.hidden = false; } })
+      .catch(function () { err.textContent = "Net ya server ki dikkat. Thodi der baad try karo."; err.hidden = false; })
+      .then(function () { b.disabled = false; b.textContent = "Order dekho"; });
+  });
+})();
+</script>
+</body>
+</html>
