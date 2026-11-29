@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx1jdnt6",
+      "name": "Women's Black Floral Printed Cotton Kurti & Palazzo Co-ord Set",
+      "category": "Women",
+      "price": 389,
+      "mrp": 449,
+      "desc": "set ke saath paayein stylish aur comfortable look. Soft aur breathable cotton fabric se bana yeh set daily wear, office ya casual outings ke liye ekdum perfect",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmx1jdnt6-mx1jkl9n0.jpg",
+        "images/pmx1jdnt6-mx1jkl9n1.jpg",
+        "images/pmx1jdnt6-mx1jkl9n2.jpg",
+        "images/pmx1jdnt6-mx1jkl9n3.jpg"
+      ],
+      "img": "images/pmx1jdnt6-mx1jkl9n0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx0dvs8b",
       "name": "Perfect Combo: 'Fluttering Wings Beauty' Tee + Wide-Leg Joggers",
       "category": "Women",
@@ -245,5 +270,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-28T12:28:31.742Z"
+  "updated": "2026-11-29T07:53:03.475Z"
 }
