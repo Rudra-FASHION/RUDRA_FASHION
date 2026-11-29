@@ -85,10 +85,13 @@
     var no = document.createElement("div"); no.className = "hs-no";
     var dots = document.createElement("div"); dots.className = "hs-dots";
     var inn = document.createElement("div"); inn.className = "hs-in"; inn.setAttribute("aria-live", "polite");
+    var later = [];
     S.forEach(function (s, i) {
-      var im = new Image(); im.src = s.img; im.alt = ""; im.decoding = "async"; ph.appendChild(im); s.el = im;
+      var im = new Image(); im.alt = ""; im.decoding = "async"; if (i === 0) { im.setAttribute("fetchpriority", "high"); im.src = s.img; } else if (i === 1) { im.src = s.img; } else { later.push([im, s.img]); } ph.appendChild(im); s.el = im;
       var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show outfit " + (i + 1)); d.onclick = function () { go(i, true); }; dots.appendChild(d); s.dot = d;
     });
+    function loadRest() { setTimeout(function () { later.forEach(function (x) { x[0].src = x[1]; }); later = []; }, 800); }
+    if (document.readyState === "complete") loadRest(); else window.addEventListener("load", loadRest);
     box.appendChild(ph); box.appendChild(no); box.appendChild(th); box.appendChild(dots); box.appendChild(inn);
     hero.parentNode.insertBefore(box, hero);
     hero.style.display = "none";
@@ -150,3 +153,4 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) clearInterval(timer); else restart(); });
   }
 })();
+        
