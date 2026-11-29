@@ -34,7 +34,7 @@ cargo: P("M60 22 L140 22 L150 236 L108 236 L100 96 L92 236 L50 236 Z") + L("M60 
 kurtiset: P("M76 26 L100 38 L124 26 L136 62 L132 124 L68 124 L64 62 Z") + P("M68 130 L132 130 L166 236 L108 236 L100 156 L92 236 L34 236 Z") + L("M80 28 Q100 52 120 28") + L("M100 52 L100 90")
 };
 const art = (type, tone) => `<svg class="garment" viewBox="0 0 200 250" style="--tone:${esc(tone || "#7f9480")}" aria-hidden="true">${SHAPES[type] || SHAPES.tee}</svg>`;
-const photoOrArt = p => imgs(p).length ? `<img src="${esc(imgs(p)[0])}" alt="">` : art(p.type, p.tone);
+const photoOrArt = p => imgs(p).length ? `<img src="${esc(imgs(p)[0])}" alt="" loading="lazy" decoding="async">` : art(p.type, p.tone);
 
 try { const saved = JSON.parse(localStorage.getItem("rudra-cart-v2") || "[]"); if (Array.isArray(saved)) state.cart = saved.filter(i => i && i.id && i.size && i.qty > 0); } catch (e) {}
 const saveCart = () => { try { localStorage.setItem("rudra-cart-v2", JSON.stringify(state.cart)); } catch (e) {} };
