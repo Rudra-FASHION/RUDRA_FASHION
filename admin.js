@@ -169,7 +169,8 @@ const item = {
 id: S.cur.id, name, category: S.cur.category, price, mrp,
 desc: $("#pfDesc").value.trim(), sizes: order.filter(s => S.cur.sizes.includes(s)),
 type: S.cur.type || look[0], tone: S.cur.tone || look[1], images: [], img: "", soldOut: $("#pfSold").checked,
-sub: window.subOut ? window.subOut() : undefined
+sub: window.subOut ? window.subOut() : undefined,
+sizePrice: window.spOut ? window.spOut() : undefined
 };
 
 setBusy(true, "Save ho raha hai...");
