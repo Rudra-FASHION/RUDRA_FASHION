@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmx1q4z1c",
+      "name": "Men’s Casual Cotton Utility Shirt - Brown (Double Pocket, Slim Fit)",
+      "category": "Men",
+      "price": 349,
+      "mrp": 599,
+      "desc": "Is rugged aur smart-looking brown cotton utility shirt ke saath paayein ek stylish, effortless look! Iska 100% breathable aur lightweight cotton fabric ise har",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx1q4z1c-mx1q9d3o0.jpg",
+        "images/pmx1q4z1c-mx1q9d3o1.jpg",
+        "images/pmx1q4z1c-mx1q9d3o2.jpg",
+        "images/pmx1q4z1c-mx1q9d3o3.jpg"
+      ],
+      "img": "images/pmx1q4z1c-mx1q9d3o0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx1pq5ob",
       "name": "Pack of 4 Women's Trendy Printed Cotton Crop T-Shirts Combo (Purple, Black, Brow",
       "category": "Women",
@@ -372,5 +395,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T10:51:59.782Z"
+  "updated": "2026-11-29T11:00:11.755Z"
 }
