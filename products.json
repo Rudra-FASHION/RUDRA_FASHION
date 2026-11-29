@@ -1,6 +1,33 @@
 {
   "products": [
     {
+      "id": "pmx1pq5ob",
+      "name": "Pack of 4 Women's Trendy Printed Cotton Crop T-Shirts Combo (Purple, Black, Brow",
+      "category": "Women",
+      "price": 429,
+      "mrp": 599,
+      "desc": "value-for-money Pack of 4 Women's Crop T-Shirts combo ke saath apne daily wardrobe ko dein ek fresh aur stylish makeover. Soft aur breathable cotton fabric se b",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmx1pq5ob-mx1pynyo0.jpg",
+        "images/pmx1pq5ob-mx1pynyo1.jpg",
+        "images/pmx1pq5ob-mx1pynyo2.jpg",
+        "images/pmx1pq5ob-mx1pynyo3.jpg",
+        "images/pmx1pq5ob-mx1pynyo4.jpg",
+        "images/pmx1pq5ob-mx1pynyo5.jpg"
+      ],
+      "img": "images/pmx1pq5ob-mx1pynyo0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx1nbf5a",
       "name": "Trendy Black Baggy Lower Wide Leg Track Pant with Zip Pocket",
       "category": "Men",
@@ -345,5 +372,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T09:42:18.381Z"
+  "updated": "2026-11-29T10:51:59.782Z"
 }
