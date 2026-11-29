@@ -33,9 +33,9 @@
 .pp-lab{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
 .pp-lab small{color:var(--muted);font-weight:600}
 .pp-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:4px;border-radius:12px;border:1px solid transparent}
-.pp-sizes.need{border-color:var(--danger);animation:ppshake .35s}
+.pp-sp{font-size:11px;font-weight:500;opacity:.85}.pp-sizes.need{border-color:var(--danger);animation:ppshake .35s}
 @keyframes ppshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.pp-sizes button{min-width:50px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px;color:var(--muted)}
+.pp-sizes button{min-width:50px;min-height:44px;padding:4px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px;color:var(--muted)}
 .pp-sizes button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .pp h2{font-size:15px;font-weight:800;letter-spacing:.02em;margin-bottom:6px}
 .pp-desc{color:var(--muted);font-size:14.5px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
@@ -62,7 +62,7 @@
     const im = imgs(p), hasOff = p.mrp > p.price, off = hasOff ? Math.round((1 - p.price / p.mrp) * 100) : 0, id = esc(p.id);
     const slides = im.length ? im.map((u, i) => `<button class="pp-slide" type="button" data-pp="zoom" data-i="${i}" aria-label="Photo ${i + 1} bade size me dekho"><img src="${esc(u)}" alt="${esc(p.name)} photo ${i + 1}"${i ? ' loading="lazy"' : ""}></button>`).join("") : `<div class="pp-slide">${art(p.type, p.tone)}</div>`;
     const thumbs = im.length > 1 ? `<div class="pp-thumbs">${im.map((u, i) => `<button type="button" data-pp="thumb" data-i="${i}"${i ? "" : ' class="on"'} aria-label="Photo ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : "";
-    const sizes = (p.sizes || []).map(s => `<button type="button" data-pp="size" data-s="${esc(s)}" aria-pressed="${state.sel[p.id] === s}">${esc(s)}</button>`).join("");
+    const sizes = (p.sizes || []).map(s => `<button type="button" data-pp="size" data-s="${esc(s)}" aria-pressed="${state.sel[p.id] === s}">${esc(s)}${pvar(p) ? `<small class="pp-sp">${inr(pz(p, s))}</small>` : ""}</button>`).join("");
     const adv = CONFIG.codAdvance > 0 ? ` Pehle ${inr(CONFIG.codAdvance)} advance online dena hoga, baaki delivery par.` : "";
     const fee = CONFIG.codFee > 0 ? ` Delivery charge ${inr(CONFIG.codFee)}, ${inr(CONFIG.freeDeliveryAbove)} se upar free.` : "";
     pg.innerHTML = `
@@ -72,7 +72,7 @@
 <div class="pp-info">
 <div class="pp-cat">${esc(CAT_LABEL[p.category] || p.category)}</div>
 <h1 class="pp-name">${esc(p.name)}</h1>
-<div class="pp-price"><b>${inr(p.price)}</b>${hasOff ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
+<div class="pp-price"><b id="ppPrice">${state.sel[p.id] ? inr(pz(p, state.sel[p.id])) : pcard(p)}</b>${hasOff ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
 <div><div class="pp-lab"><span>Size chuno</span><small id="ppPick">${state.sel[p.id] ? "Chuna hua: " + esc(state.sel[p.id]) : ""}</small></div><div class="pp-sizes" id="ppSizes" role="group" aria-label="Size">${sizes}</div></div>
 <div><h2>Product details</h2><p class="pp-desc">${esc(p.desc)}</p>
 <ul class="pp-list">
@@ -116,7 +116,7 @@
     else if (a === "zoom") openLb(cur.id, +b.dataset.i || 0);
     else if (a === "thumb") { const s = slidesEl(); s.scrollTo({ left: +b.dataset.i * s.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
     else if (a === "size") {
-      state.sel[cur.id] = b.dataset.s; $("#ppPick").textContent = "Chuna hua: " + b.dataset.s;
+      state.sel[cur.id] = b.dataset.s; $("#ppPrice").textContent = inr(pz(cur, b.dataset.s)); $("#ppPick").textContent = "Chuna hua: " + b.dataset.s;
       $("#ppSizes").classList.remove("need");
       pg.querySelectorAll('[data-pp="size"]').forEach(x => x.setAttribute("aria-pressed", x === b));
     }
@@ -148,4 +148,3 @@
   });
   new MutationObserver(() => { const c = $("#ppCount"); if (c) c.textContent = $("#cartCount").textContent; }).observe($("#cartCount"), { childList: true, characterData: true, subtree: true });
 })();
-    
