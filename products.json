@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx1nbf5a",
+      "name": "Trendy Black Baggy Lower Wide Leg Track Pant with Zip Pocket",
+      "category": "Men",
+      "price": 399,
+      "mrp": 549,
+      "desc": "Upgrade your streetwear and loungewear wardrobe with these ultra-comfortable Black Wide-Leg Baggy Pants. Designed with a modern, relaxed silhouette, these pants",
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx1nbf5a-mx1nh86e0.jpg",
+        "images/pmx1nbf5a-mx1nh86e1.jpg",
+        "images/pmx1nbf5a-mx1nh86e2.jpg",
+        "images/pmx1nbf5a-mx1nh86e3.jpg"
+      ],
+      "img": "images/pmx1nbf5a-mx1nh86e0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx1mw58l",
       "name": "Women's Lime Green Floral Printed Cotton Kurti & White Palazzo Co-ord Set",
       "category": "Women",
@@ -320,5 +345,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T09:29:39.162Z"
+  "updated": "2026-11-29T09:42:18.381Z"
 }
