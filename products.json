@@ -344,7 +344,8 @@
         "images/pmwygr1ah-mwyh2f35.jpg"
       ],
       "img": "images/pmwygr1ah-mx1k12330.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "sub": "T-shirt"
     },
     {
       "id": "pmwyg5l1p",
@@ -395,5 +396,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T11:33:54.664Z"
+  "updated": "2026-11-29T11:35:33.916Z"
 }
