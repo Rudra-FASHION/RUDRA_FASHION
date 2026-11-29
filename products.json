@@ -214,11 +214,11 @@
       "type": "tee",
       "tone": "#d8d0c0",
       "images": [
-        "images/pmwygr1ah-mwyh2f35.jpg",
-        "images/pmwygr1ah-mwysf7up1.jpg",
-        "images/pmwygr1ah-mwysf7up2.jpg"
+        "images/pmwygr1ah-mx1k12330.jpg",
+        "images/pmwygr1ah-mx1k12331.jpg",
+        "images/pmwygr1ah-mwyh2f35.jpg"
       ],
-      "img": "images/pmwygr1ah-mwyh2f35.jpg",
+      "img": "images/pmwygr1ah-mx1k12330.jpg",
       "soldOut": false
     },
     {
@@ -270,5 +270,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T08:02:30.754Z"
+  "updated": "2026-11-29T08:05:42.684Z"
 }
