@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx1mw58l",
+      "name": "Women's Lime Green Floral Printed Cotton Kurti & White Palazzo Co-ord Set",
+      "category": "Women",
+      "price": 399,
+      "mrp": 480,
+      "desc": "fresh aur stylish lime green floral printed co-ord set ke saath paayein comfortable aur graceful look. Soft breathable cotton fabric, lace detailing aur side ti",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmx1mw58l-mx1n0wtu0.jpg",
+        "images/pmx1mw58l-mx1n0wtu1.jpg",
+        "images/pmx1mw58l-mx1n0wtu2.jpg",
+        "images/pmx1mw58l-mx1n0wtu3.jpg"
+      ],
+      "img": "images/pmx1mw58l-mx1n0wtu0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx1mncld",
       "name": "Women's Black & White Floral Kurti & Palazzo Co-ord Set",
       "category": "Women",
@@ -295,5 +320,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T09:21:24.691Z"
+  "updated": "2026-11-29T09:29:39.162Z"
 }
