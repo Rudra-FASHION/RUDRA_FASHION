@@ -53,7 +53,7 @@ el.style.setProperty("--n", cats.length || 1);
 el.innerHTML = cats.map(c => {
 const list = products.filter(p => p.category === c);
 const withPhoto = list.find(p => imgs(p).length);
-const first = list[0], min = Math.min(...list.map(p => p.price));
+const first = list[0], min = Math.min(...list.map(pmin));
 const pic = withPhoto ? `<img class="ph" src="${esc(imgs(withPhoto)[0])}" alt="">` : art(first.type, first.tone);
 return `<button class="arch${withPhoto ? " has-photo" : ""}" type="button" data-cat="${c}" aria-label="Shop ${CAT_LABEL[c]}">${pic}<span class="arch-label"><b>${c}</b><small>from ${inr(min)}</small></span></button>`;
 }).join("");
@@ -88,7 +88,7 @@ return `<article class="card${p.soldOut ? " is-sold" : ""}">
 <h3 class="name">${esc(p.name)}</h3>
 <p class="desc">${esc(p.desc)}</p>
 <div class="sizes" role="group" aria-label="Size">${sizes}</div>
-<div class="price"><b>${inr(p.price)}</b>${hasOff ? `<s>${inr(p.mrp)}</s>` : ""}<em>COD</em></div>
+<div class="price"><b>${pcard(p)}</b>${hasOff ? `<s>${inr(p.mrp)}</s>` : ""}<em>COD</em></div>
 <button class="add" type="button" data-add="${esc(p.id)}"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "Add to bag"}</button>
 </div>
 </article>`;
@@ -96,7 +96,7 @@ return `<article class="card${p.soldOut ? " is-sold" : ""}">
 }
 
 const cartLines = () => state.cart.map(i => ({ ...i, p: products.find(p => p.id === i.id) })).filter(i => i.p);
-const subtotal = () => cartLines().reduce((s, i) => s + i.p.price * i.qty, 0);
+const subtotal = () => cartLines().reduce((s, i) => s + pz(i.p, i.size) * i.qty, 0);
 // One delivery charge per order, on cash on delivery only. Online payment is always free delivery.
 const shipFee = () => $("#payMode").value === "COD" && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
 const total = () => subtotal() + shipFee();
@@ -107,7 +107,7 @@ $("#cartCount").textContent = count;
 $("#cartItems").innerHTML = lines.length ? lines.map((i, idx) => `
 <div class="line">
 <div class="thumb">${photoOrArt(i.p)}</div>
-<div><b>${esc(i.p.name)}</b><small>Size ${esc(i.size)} · ${inr(i.p.price)}</small>
+<div><b>${esc(i.p.name)}</b><small>Size ${esc(i.size)} · ${inr(pz(i.p, i.size))}</small>
 <div class="qty"><button type="button" data-q="-1" data-i="${idx}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button type="button" data-q="1" data-i="${idx}" aria-label="Increase quantity">+</button></div></div>
 <button class="rm" type="button" data-rm="${idx}">Remove</button>
 </div>`).join("") : `<div class="cart-empty">Your bag is empty.<br>Pick a size and tap Add to bag.</div>`;
@@ -221,7 +221,7 @@ const { name, phone, addr } = c;
 
 const pay = $("#payMode").value === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery";
 const ref = state.orderId;
-const rows = cartLines().map((i, n) => `${n + 1}. ${i.p.name} | Size ${i.size} | Qty ${i.qty} | ${inr(i.p.price * i.qty)}`).join("\n");
+const rows = cartLines().map((i, n) => `${n + 1}. ${i.p.name} | Size ${i.size} | Qty ${i.qty} | ${inr(pz(i.p, i.size) * i.qty)}`).join("\n");
 const msg = `*New order - Rudra Fashion*\nOrder ID: ${ref}\n\n${rows}\n\nItems: ${inr(subtotal())}\nDelivery: ${shipFee() ? inr(shipFee()) : "Free"}\n*Total: ${inr(total())}*\nPayment: ${pay}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
 const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 $("#waLink").href = url; $("#done").hidden = false;
