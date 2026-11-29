@@ -168,7 +168,8 @@ const order = [...new Set([...sizeSet(), ...S.cur.sizes])];
 const item = {
 id: S.cur.id, name, category: S.cur.category, price, mrp,
 desc: $("#pfDesc").value.trim(), sizes: order.filter(s => S.cur.sizes.includes(s)),
-type: S.cur.type || look[0], tone: S.cur.tone || look[1], images: [], img: "", soldOut: $("#pfSold").checked
+type: S.cur.type || look[0], tone: S.cur.tone || look[1], images: [], img: "", soldOut: $("#pfSold").checked,
+sub: window.subOut ? window.subOut() : undefined
 };
 
 setBusy(true, "Save ho raha hai...");
