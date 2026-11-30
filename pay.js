@@ -23,10 +23,11 @@ const loadRzp = () => window.Razorpay ? Promise.resolve() : new Promise((ok, no)
   const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js";
   s.onload = ok; s.onerror = () => no(new Error("Could not load the payment page. Please check your internet connection.")); document.head.appendChild(s);
 });
+const EN = { "Bahut zyada koshish ho gayi. Thodi der baad try karo.": "Too many attempts. Please try again in a little while.", "Bahut zyada koshish. Thodi der baad dekho.": "Too many attempts. Please try again in a little while.", "Payment abhi set nahi hai.": "Online payment is not available right now.", "Name, phone ya address sahi nahi hai.": "Please check your name, phone number and address.", "Bag khali hai.": "Your bag is empty.", "Store ka data nahi mila.": "Store data could not be loaded. Please try again.", "Ek kapda ab available nahi hai. Bag dobara dekho.": "One item is no longer available. Please check your bag.", "Amount sahi nahi hai.": "The amount is not valid.", "COD advance abhi set nahi hai.": "Cash on delivery is not available right now.", "Razorpay ne order nahi banaya. Keys check karo.": "Could not start the payment. Please try again.", "Order nahi mila. Order ID aur phone ke aakhri 4 digit check karo.": "Order not found. Please check the Order ID and the last 4 digits of your phone number.", "Request sahi nahi hai.": "Invalid request." };
 const post = async (path, body) => {
   const r = await fetch(CONFIG.api + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+  if (!r.ok) throw new Error(EN[j.error] || j.error || "Something went wrong. Please try again.");
   return j;
 };
 function showPaid(ref, rows, name, phone, addr, tot, verified, adv) {
@@ -65,4 +66,3 @@ async function payOnline(mode) {
 document.addEventListener("click", e => {
   if (e.target.closest("#orderBtn") && ($("#payMode").value === "ONLINE" || codAdv())) { e.stopImmediatePropagation(); e.preventDefault(); payOnline($("#payMode").value === "ONLINE" ? "online" : "cod"); }
 }, true);
-      
