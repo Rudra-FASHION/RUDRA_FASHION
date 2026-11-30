@@ -50,18 +50,18 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
-<div class="top"><b>RUDRA FASHION</b><a href="./">Shop par jao</a></div>
+<div class="top"><b>RUDRA FASHION</b><a href="./">Back to shop</a></div>
 <main>
-  <h1>Apna order track karo</h1>
-  <p class="lead">Order ID aur apne phone number ke aakhri 4 digit daalo.</p>
+  <h1>Track your order</h1>
+  <p class="lead">Enter your Order ID and the last 4 digits of your phone number.</p>
   <form id="f" autocomplete="off">
-    <label>ORDER ID<input id="oid" name="oid" maxlength="12" placeholder="jaise RF9GR8R" autocapitalize="characters" required></label>
-    <label>PHONE KE AAKHRI 4 DIGIT<input id="l4" name="l4" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="jaise 3210" required></label>
-    <button class="btn" id="go" type="submit">Order dekho</button>
+    <label>ORDER ID<input id="oid" name="oid" maxlength="12" placeholder="e.g. RF9GR8R" autocapitalize="characters" required></label>
+    <label>LAST 4 DIGITS OF PHONE<input id="l4" name="l4" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="e.g. 3210" required></label>
+    <button class="btn" id="go" type="submit">Track order</button>
   </form>
   <p class="err" id="err" role="alert" hidden></p>
   <div id="res"></div>
-  <p class="help">Order ID aapko order ke baad mili thi (WhatsApp message ya order screen par). Madad chahiye? <a href="policies.html#contact">Contact us</a>.</p>
+  <p class="help">You received your Order ID after placing the order (on the order screen or in a WhatsApp message). Need help? <a href="policies.html#contact">Contact us</a>.</p>
 </main>
 <script>
 (function () {
@@ -69,14 +69,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   var $ = function (s) { return document.querySelector(s); };
   fetch("settings.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { if (/^https:\/\//.test(s.api || "")) API = s.api.replace(/\/+$/, ""); }).catch(function () {});
   var q = new URLSearchParams(location.search).get("id"); if (q) $("#oid").value = q.replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase();
+  var EN = { "Bahut zyada koshish ho gayi. Thodi der baad try karo.": "Too many attempts. Please try again in a little while.", "Bahut zyada koshish. Thodi der baad dekho.": "Too many attempts. Please try again in a little while.", "Payment abhi set nahi hai.": "Online payment is not available right now.", "Name, phone ya address sahi nahi hai.": "Please check your name, phone number and address.", "Bag khali hai.": "Your bag is empty.", "Store ka data nahi mila.": "Store data could not be loaded. Please try again.", "Ek kapda ab available nahi hai. Bag dobara dekho.": "One item is no longer available. Please check your bag.", "Amount sahi nahi hai.": "The amount is not valid.", "COD advance abhi set nahi hai.": "Cash on delivery is not available right now.", "Razorpay ne order nahi banaya. Keys check karo.": "Could not start the payment. Please try again.", "Order nahi mila. Order ID aur phone ke aakhri 4 digit check karo.": "Order not found. Please check the Order ID and the last 4 digits of your phone number.", "Request sahi nahi hai.": "Invalid request." };
   function d(t) { var x = t && new Date(t); return x && !isNaN(x) ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function show(o, id) {
     var box = $("#res"); box.textContent = "";
-    var c = el("div", "card"); c.appendChild(el("h2", "", "Namaste " + o.name + " 🙏")); c.appendChild(el("p", "ord", "Order " + id));
+    var c = el("div", "card"); c.appendChild(el("h2", "", "Hello " + o.name + " 🙏")); c.appendChild(el("p", "ord", "Order " + id));
     var t = o.times || {}, st = o.status;
-    if (st === "cancelled") { c.appendChild(el("p", "cancel", "Ye order cancel ho gaya hai. Madad ke liye Contact us par likho.")); }
-    else if (st === "created") { c.appendChild(el("p", "", "Payment abhi pending hai. Payment poora hote hi order confirm ho jayega.")); }
+    if (st === "cancelled") { c.appendChild(el("p", "cancel", "This order has been cancelled. Please contact us if you need help.")); }
+    else if (st === "created") { c.appendChild(el("p", "", "Payment is still pending. Your order will be confirmed as soon as the payment is complete.")); }
     else {
       var rank = { paid: 1, packed: 2, dispatched: 3, delivered: 4 }[st] || 1;
       var steps = [["Order confirmed", d(o.paidAt || o.createdAt)], ["Packed", d(t.packed)], ["Shipped", d(t.dispatched)], ["Delivered", d(t.delivered)]];
@@ -91,11 +92,11 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
         var tk = el("div", "trk"); tk.appendChild(el("b", "", "Courier tracking"));
         if (o.track.courier) tk.appendChild(el("div", "", "Courier: " + o.track.courier));
         if (o.track.no) tk.appendChild(el("div", "", "Tracking number: " + o.track.no));
-        if (/^https:\/\//.test(o.track.url || "")) { var a = el("a", "btn", "Courier par track karo"); a.href = o.track.url; a.target = "_blank"; a.rel = "noopener noreferrer"; tk.appendChild(a); }
+        if (/^https:\/\//.test(o.track.url || "")) { var a = el("a", "btn", "Track on courier site"); a.href = o.track.url; a.target = "_blank"; a.rel = "noopener noreferrer"; tk.appendChild(a); }
         c.appendChild(tk);
       }
-      if (rank === 1 || rank === 2) c.appendChild(el("p", "help", "Hum aapka order taiyar kar rahe hain. Shipped hote hi yahan courier ka tracking link aa jayega."));
-      if (o.cod && rank < 4 && o.due) c.appendChild(el("p", "help", "Delivery par dena hai: ₹" + Number(o.due).toLocaleString("en-IN") + " (COD)."));
+      if (rank === 1 || rank === 2) c.appendChild(el("p", "help", "We are getting your order ready. Once it is shipped, the courier tracking link will appear here."));
+      if (o.cod && rank < 4 && o.due) c.appendChild(el("p", "help", "Cash on delivery: pay the remaining amount when your order arrives. Your advance is already deducted."));
     }
     var L = el("div", "lines"); (o.lines || []).forEach(function (l) { L.appendChild(el("div", "", l.name + " · Size " + l.size + " · Qty " + l.qty)); });
     if (L.childNodes.length) c.appendChild(L);
@@ -104,12 +105,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   $("#f").addEventListener("submit", function (e) {
     e.preventDefault(); var err = $("#err"); err.hidden = true; $("#res").textContent = "";
     var id = $("#oid").value.replace(/[^A-Za-z0-9]/g, "").toUpperCase(), l4 = $("#l4").value.replace(/\D/g, ""), b = $("#go");
-    b.disabled = true; b.textContent = "Dekh rahe hain...";
+    b.disabled = true; b.textContent = "Checking...";
     fetch(API + "/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id, last4: l4 }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) { if (x.ok && x.j.ok) show(x.j, id); else { err.textContent = x.j.error || "Order nahi mila."; err.hidden = false; } })
-      .catch(function () { err.textContent = "Net ya server ki dikkat. Thodi der baad try karo."; err.hidden = false; })
-      .then(function () { b.disabled = false; b.textContent = "Order dekho"; });
+      .then(function (x) { if (x.ok && x.j.ok) show(x.j, id); else { err.textContent = EN[x.j.error] || x.j.error || "Order not found."; err.hidden = false; } })
+      .catch(function () { err.textContent = "Network or server problem. Please try again in a little while."; err.hidden = false; })
+      .then(function () { b.disabled = false; b.textContent = "Track order"; });
   });
 })();
 </script>
