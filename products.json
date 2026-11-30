@@ -30,7 +30,7 @@
       "name": "Men’s Casual Cotton Utility Shirt - Brown (Double Pocket, Slim Fit)",
       "category": "Men",
       "price": 349,
-      "mrp": 599,
+      "mrp": 440,
       "desc": "Rugged yet smart brown utility shirt with double pockets and a slim fit. 100% breathable, lightweight cotton for all-day comfort.",
       "sizes": [
         "M",
@@ -46,7 +46,12 @@
         "images/pmx1q4z1c-mx1q9d3o3.jpg"
       ],
       "img": "images/pmx1q4z1c-mx1q9d3o0.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "sizePrice": {
+        "M": 309,
+        "L": 339,
+        "XL": 319
+      }
     },
     {
       "id": "pmx1pq5ob",
@@ -422,5 +427,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-30T08:10:38.661Z"
+  "updated": "2026-11-30T11:29:40.780Z"
 }
