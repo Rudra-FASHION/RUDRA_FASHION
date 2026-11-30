@@ -79,7 +79,7 @@ return words.every(w => hay.includes(w));
 $("#productGrid").innerHTML = list.length ? list.map(p => {
 const hasOff = p.mrp > p.price, off = hasOff ? Math.round((1 - p.price / p.mrp) * 100) : 0;
 const im = imgs(p);
-const slides = im.length ? `<div class="slides">${im.map((u, i) => `<button class="slide" type="button" data-zoom="${esc(p.id)}" data-i="${i}" aria-label="Photo ${i + 1} bade size me dekho"><img src="${esc(u)}" alt="${esc(p.name)} photo ${i + 1}"${i ? ' loading="lazy"' : ""}></button>`).join("")}</div>`
+const slides = im.length ? `<div class="slides">${im.map((u, i) => `<button class="slide" type="button" data-zoom="${esc(p.id)}" data-i="${i}" aria-label="View photo ${i + 1} larger"><img src="${esc(u)}" alt="${esc(p.name)} photo ${i + 1}"${i ? ' loading="lazy"' : ""}></button>`).join("")}</div>`
 + (im.length > 1 ? `<button class="nav prev" type="button" data-slide="-1" aria-label="Pichli photo">‹</button><button class="nav next" type="button" data-slide="1" aria-label="Agli photo">›</button><span class="dots" aria-hidden="true">${im.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</span>` : "") : art(p.type, p.tone);
 const sizes = (p.sizes || []).map(s => `<button class="size" type="button" data-size="${esc(s)}" data-id="${esc(p.id)}" aria-pressed="${state.sel[p.id] === s}">${esc(s)}</button>`).join("");
 return `<article class="card${p.soldOut ? " is-sold" : ""}">
@@ -187,16 +187,16 @@ $("#orderIdText").textContent = state.orderId;
 $(".upay-qr").hidden = !CONFIG.showQr;
 $(".upay-apps").hidden = $("#upiAppsT").hidden = !CONFIG.upiAppButtons;
 const sub = total(), box = $("#upiQr");
-$("#upiAmt").textContent = sub > 0 ? "Pay karna hai: " + inr(sub) : "";
+$("#upiAmt").textContent = sub > 0 ? "Amount to pay: " + inr(sub) : "";
 if (sub > 0) {
 const payload = "upi://pay?pa=" + CONFIG.upi + "&pn=" + encodeURIComponent(CONFIG.shopName) + "&am=" + sub + "&cu=INR&tn=" + encodeURIComponent("Order " + state.orderId);
-box.innerHTML = (typeof qrSvg === "function" && qrSvg(payload)) || "<span>QR nahi ban paya. Neeche UPI ID copy karo.</span>";
-} else box.innerHTML = "<span>Pehle bag me kapda daalo, phir QR dikhega.</span>";
+box.innerHTML = (typeof qrSvg === "function" && qrSvg(payload)) || "<span>Could not create the QR. Please copy the UPI ID below.</span>";
+} else box.innerHTML = "<span>Add an item to your bag first, then the QR will appear.</span>";
 }
 document.addEventListener("click", e => {
 const a = e.target.closest(".upay-app"); if (!a) return;
-if (!subtotal()) { e.preventDefault(); toast("Pehle bag me kapda daalo"); }
-else if (!isAndroid && !isIOS) { e.preventDefault(); toast("Ye button phone par chalta hai. UPI ID copy karke app me daalo."); }
+if (!subtotal()) { e.preventDefault(); toast("Add an item to your bag first"); }
+else if (!isAndroid && !isIOS) { e.preventDefault(); toast("This button works on a phone. Please copy the UPI ID and paste it in your UPI app."); }
 else state.payTried = true;
 });
 document.addEventListener("visibilitychange", () => {
@@ -276,7 +276,7 @@ $("#heroWa").href = waBase + "?text=" + encodeURIComponent("Hi Rudra Fashion, I 
 $("#footWa").href = waBase;
 $("#upiText").textContent = CONFIG.upi;
 renderChips(); renderCart();
-$("#productGrid").innerHTML = '<div class="empty">Collection load ho raha hai...</div>';
+$("#productGrid").innerHTML = '<div class="empty">Loading collection...</div>';
 
 async function loadProducts() {
 try {
