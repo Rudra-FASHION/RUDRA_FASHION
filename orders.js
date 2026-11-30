@@ -32,7 +32,7 @@
     return `
     <div class="ord ${esc(o.status)}" data-id="${esc(o.id)}">
       <div><span class="badge ${esc(o.status)}">${esc((cod ? "COD · " : "") + (cod && o.status === "paid" ? "Advance " + inr(o.advance) + " mila ✓" : LABEL[o.status] || o.status))}</span> <b>${inr(o.subtotal)}</b> · Order ${esc(o.ref || o.id)}</div>
-      ${cod ? `<div class="addr"><b>Delivery par lena hai: ${inr(o.due)}</b><br><small>${o.net ? "Total " + inr(o.subtotal + Math.max(0, (o.due + o.advance) - o.subtotal)) + " minus advance " + inr(o.advance) + " jo mil chuka. Customer ko sirf " + inr(o.due) + " dena hai." : "Kapde " + inr(o.subtotal) + (o.due > o.subtotal ? " + delivery " + inr(o.due - o.subtotal) : "") + ". Advance " + inr(o.advance) + " alag mil chuka (isme nahi jodna)."}</small></div>` : ""}
+      ${cod ? `<div class="addr"><b>Delivery par lena hai: ${inr(Math.max(0, o.due - o.advance))}</b><br><small>Total ${inr(o.due)}${o.due > o.subtotal ? " (kapde " + inr(o.subtotal) + " + delivery " + inr(o.due - o.subtotal) + ")" : ""} minus advance ${inr(o.advance)} jo mil chuka.</small></div>` : ""}
       <small>${esc(new Date(o.createdAt).toLocaleString("en-IN"))}${o.paymentId ? " · Payment ID: " + esc(o.paymentId) : ""}</small>
       ${(o.lines || []).map(l => { const s = pimg(l.name); return `<div class="ln">${s ? `<img src="${esc(s)}" alt="">` : ""}<div><b>${esc(l.name)}</b><br>Size: <b>${esc(l.size)}</b> · Qty ${esc(l.qty)} · ${inr(l.price * l.qty)}</div></div>`; }).join("")}
       <div class="addr"><b>${esc(o.cust.name)}</b> · <a href="tel:+91${esc(ph)}">${esc(ph)}</a><br>${esc(o.cust.addr)}</div>
@@ -110,4 +110,4 @@
     if (PW) showApp(); else showLogin("");
   })();
 })();
-      
+                               
