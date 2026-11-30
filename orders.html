@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>if(top!==self)top.location=self.location</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100e0c">
+<title>Rudra Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="orders-app.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="admin.css?v=3">
+<style>
+  [hidden]{display:none!important}
+  .head { flex-wrap: wrap; gap: 6px 12px; padding-block: 8px; }
+  .brand { font-size: 17px; letter-spacing: .06em; }
+  .field input { width: 100%; min-width: 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13.5px; font-weight: 700; }
+  .chip b { color: var(--brass); margin-left: 4px; }
+  .chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--brass-ink); }
+  .chip[aria-pressed="true"] b { color: inherit; }
+  .tbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .ord { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 10px; display: grid; gap: 6px; font-size: 14px; overflow-wrap: anywhere; min-width: 0; }
+  .ord.paid, .ord.packed { border-color: #1f8a4c; }
+  .trk{display:grid;gap:6px;margin:6px 0 4px}.trk input{width:100%;box-sizing:border-box}
+  .ord .ln{display:flex;gap:10px;align-items:center}.ord .ln img{width:56px;height:70px;object-fit:cover;border-radius:8px;flex:none;background:#26211c}
+  .ord .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;background:#1f8a4c;color:#fff}.ord .badge.created{background:#b7791f}.ord .badge.cancelled{background:#b23b29}
+  .ord .addr{background:rgba(127,127,127,.15);border-radius:8px;padding:8px}
+  .ord a.mini{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  #ordList { margin-top: 6px; }
+  #ordMore { margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">RUDRA <span>FASHION</span><small>Orders</small></div>
+    <div class="hbtns">
+      <a class="mini" href="admin.html">Kapde / Admin</a>
+      <button class="mini" id="logout" type="button">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="login" hidden>
+    <h1>Orders</h1>
+    <p class="lead">Admin password likho (wahi jo Cloudflare mein ADMIN_PASSWORD hai). Ye sirf is phone mein rehta hai.</p>
+    <form id="loginForm" class="stack" novalidate style="margin-top:16px">
+      <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></div>
+      <p class="err" id="loginErr" hidden></p>
+      <button class="btn btn-primary block" type="submit">Orders kholo</button>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tbar">
+      <button class="mini" id="ordLoad" type="button">Naye orders dekho</button>
+      <button class="mini" id="ordSync" type="button">Razorpay se check karo</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="status" id="msg" role="status" hidden></p>
+    <div id="ordList"></div>
+    <button class="mini" id="ordMore" type="button" hidden>Aur purane orders</button>
+  </section>
+</main>
+
+<script src="orders.js?v=1"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+</body>
+</html>
