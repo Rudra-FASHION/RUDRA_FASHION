@@ -199,12 +199,12 @@
       </div>
       <div class="upay" id="upiBox" hidden>
         <div class="upay-qr">
-          <p class="upay-t">QR scan karke pay karo (PhonePe / Paytm / GPay / koi bhi UPI app)</p>
+          <p class="upay-t">Scan the QR to pay (PhonePe / Paytm / GPay / any UPI app)</p>
           <div id="upiQr"></div>
           <p class="upay-amt" id="upiAmt"></p>
-          <p class="upay-n">Isi phone par ho? QR ka screenshot lo, UPI app me Scan &gt; gallery icon se woh screenshot chuno.</p>
+          <p class="upay-n">On this phone? Take a screenshot of the QR, then in your UPI app choose Scan &gt; gallery icon and pick that screenshot.</p>
         </div>
-        <p class="upay-t" id="upiAppsT">Apni UPI app chuno. Amount apne aap bhar jayega.</p>
+        <p class="upay-t" id="upiAppsT">Choose your UPI app. The amount is filled in automatically.</p>
         <div class="upay-apps">
           <a class="upay-app all" data-upi="any" href="#"><i style="background:#2d6a4f">₹</i>Saari UPI apps ki list kholo</a>
           <a class="upay-app" data-upi="phonepe" href="#"><i style="background:#5f259f">Pe</i>PhonePe</a>
@@ -212,12 +212,12 @@
           <a class="upay-app" data-upi="paytm" href="#"><i style="background:#00b9f1">P</i>Paytm</a>
         </div>
         <div class="upay-paid" id="paidAsk" hidden>
-          <p class="upay-t">Payment ho gaya?</p>
-          <div><button type="button" id="paidYes">Haan, order bhejo</button><button type="button" id="paidNo">Abhi nahi</button></div>
+          <p class="upay-t">Payment done?</p>
+          <div><button type="button" id="paidYes">Yes, send my order</button><button type="button" id="paidNo">Not yet</button></div>
         </div>
         <p class="upay-id">Order ID: <b id="orderIdText"></b></p>
-        <p class="upay-n">Payment ke baad neeche "Confirm order on WhatsApp" dabao aur payment ka screenshot bhejo.</p>
-        <p class="upay-fb">App nahi khuli? UPI ID <code id="upiText"></code> <button type="button" id="copyUpi">Copy</button></p>
+        <p class="upay-n">After paying, tap "Confirm order on WhatsApp" below and send the payment screenshot.</p>
+        <p class="upay-fb">App did not open? UPI ID <code id="upiText"></code> <button type="button" id="copyUpi">Copy</button></p>
       </div>
     </form>
   </div>
@@ -233,7 +233,7 @@
 </aside>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photos">
-  <button class="lb-x" id="lbClose" type="button" aria-label="Band karo">✕</button>
+  <button class="lb-x" id="lbClose" type="button" aria-label="Close">✕</button>
   <span class="lb-count" id="lbCount"></span>
   <div class="lb-track" id="lbTrack"></div>
   <button class="lb-nav lb-prev" type="button" data-lb="-1" aria-label="Pichli photo">‹</button>
