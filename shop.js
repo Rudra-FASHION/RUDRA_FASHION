@@ -33,7 +33,7 @@
     if (sel !== "All" && !counts[sel]) sel = "All";
     bar.hidden = labels.length < 2;
     bar.innerHTML = ["All"].concat(labels).map(function (s) {
-      return '<button class="chip" type="button" data-sub="' + s + '" aria-pressed="' + (sel === s) + '">' + s + "<small>" + (s === "All" ? scope.length : counts[s]) + "</small></button>";
+      return '<button class="chip" type="button" data-sub="' + s + '" aria-pressed="' + (sel === s) + '">' + (s === "All" ? "All types" : s) + "<small>" + (s === "All" ? scope.length : counts[s]) + "</small></button>";
     }).join("");
     if (sel === "All" || state.q.trim() !== "") return orig();
     products = all.filter(function (p) { return subOf(p) === sel; });
