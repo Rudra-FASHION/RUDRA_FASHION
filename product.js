@@ -60,26 +60,26 @@
   const slidesEl = () => pg.querySelector(".pp-slides");
   function render(p) {
     const im = imgs(p), hasOff = p.mrp > p.price, off = hasOff ? Math.round((1 - p.price / p.mrp) * 100) : 0, id = esc(p.id);
-    const slides = im.length ? im.map((u, i) => `<button class="pp-slide" type="button" data-pp="zoom" data-i="${i}" aria-label="Photo ${i + 1} bade size me dekho"><img src="${esc(u)}" alt="${esc(p.name)} photo ${i + 1}"${i ? ' loading="lazy"' : ""}></button>`).join("") : `<div class="pp-slide">${art(p.type, p.tone)}</div>`;
+    const slides = im.length ? im.map((u, i) => `<button class="pp-slide" type="button" data-pp="zoom" data-i="${i}" aria-label="View photo ${i + 1} larger"><img src="${esc(u)}" alt="${esc(p.name)} photo ${i + 1}"${i ? ' loading="lazy"' : ""}></button>`).join("") : `<div class="pp-slide">${art(p.type, p.tone)}</div>`;
     const thumbs = im.length > 1 ? `<div class="pp-thumbs">${im.map((u, i) => `<button type="button" data-pp="thumb" data-i="${i}"${i ? "" : ' class="on"'} aria-label="Photo ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : "";
     const sizes = (p.sizes || []).map(s => `<button type="button" data-pp="size" data-s="${esc(s)}" aria-pressed="${state.sel[p.id] === s}">${esc(s)}${pvar(p) ? `<small class="pp-sp">${inr(pz(p, s))}</small>` : ""}</button>`).join("");
-    const adv = CONFIG.codAdvance > 0 ? ` Pehle ${inr(CONFIG.codAdvance)} advance online dena hoga, baaki delivery par.` : "";
-    const fee = CONFIG.codFee > 0 ? ` Delivery charge ${inr(CONFIG.codFee)}, ${inr(CONFIG.freeDeliveryAbove)} se upar free.` : "";
+    const adv = CONFIG.codAdvance > 0 ? ` Pay a ${inr(CONFIG.codAdvance)} advance online to confirm. It is deducted from your total and the rest is paid on delivery.` : "";
+    const fee = CONFIG.codFee > 0 ? ` Delivery charge ${inr(CONFIG.codFee)}, free above ${inr(CONFIG.freeDeliveryAbove)}.` : "";
     pg.innerHTML = `
-<div class="pp-top"><button type="button" data-pp="close">‹ Wapas</button><b>${esc(CONFIG.shopName)}</b><button type="button" data-pp="bag">Bag<span id="ppCount">${esc($("#cartCount").textContent)}</span></button></div>
+<div class="pp-top"><button type="button" data-pp="close">‹ Back</button><b>${esc(CONFIG.shopName)}</b><button type="button" data-pp="bag">Bag<span id="ppCount">${esc($("#cartCount").textContent)}</span></button></div>
 <div class="pp-wrap">
 <div class="pp-gal"><div class="pp-main"><div class="pp-slides">${slides}</div>${p.soldOut ? "" : hasOff ? `<span class="pp-off">${off}% OFF</span>` : ""}${im.length > 1 ? `<span class="pp-cnt" id="ppCnt">1 / ${im.length}</span>` : ""}</div>${thumbs}</div>
 <div class="pp-info">
 <div class="pp-cat">${esc(CAT_LABEL[p.category] || p.category)}</div>
 <h1 class="pp-name">${esc(p.name)}</h1>
 <div class="pp-price"><b id="ppPrice">${state.sel[p.id] ? inr(pz(p, state.sel[p.id])) : pcard(p)}</b>${hasOff ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
-<div><div class="pp-lab"><span>Size chuno</span><small id="ppPick">${state.sel[p.id] ? "Chuna hua: " + esc(state.sel[p.id]) : ""}</small></div><div class="pp-sizes" id="ppSizes" role="group" aria-label="Size">${sizes}</div></div>
+<div><div class="pp-lab"><span>Choose size</span><small id="ppPick">${state.sel[p.id] ? "Selected: " + esc(state.sel[p.id]) : ""}</small></div><div class="pp-sizes" id="ppSizes" role="group" aria-label="Size">${sizes}</div></div>
 <div><h2>Product details</h2><p class="pp-desc">${esc(p.desc)}</p>
 <ul class="pp-list">
 <li>Size available: ${esc((p.sizes || []).join(", "))}</li>
-<li>Online payment (UPI, card) par delivery free</li>
+<li>Free delivery on online payment (UPI, card)</li>
 <li>Cash on delivery available.${esc(adv + fee)}</li>
-<li><span>7 din me return ya exchange (kharab ya galat product par). <a href="policies.html#returns" target="_blank" rel="noopener">Policy padho</a></span></li>
+<li><span>7-day return or exchange (for damaged or wrong products). <a href="policies.html#returns" target="_blank" rel="noopener">Read policy</a></span></li>
 </ul></div>
 </div></div>
 <div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>Buy now</button></div></div>`;
@@ -104,7 +104,7 @@
 
   function needSize() {
     if (state.sel[cur.id]) return false;
-    const z = $("#ppSizes"); toast("Pehle size chuno");
+    const z = $("#ppSizes"); toast("Choose a size first");
     z.classList.remove("need"); void z.offsetWidth; z.classList.add("need"); z.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     return true;
   }
@@ -116,7 +116,7 @@
     else if (a === "zoom") openLb(cur.id, +b.dataset.i || 0);
     else if (a === "thumb") { const s = slidesEl(); s.scrollTo({ left: +b.dataset.i * s.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
     else if (a === "size") {
-      state.sel[cur.id] = b.dataset.s; $("#ppPrice").textContent = inr(pz(cur, b.dataset.s)); $("#ppPick").textContent = "Chuna hua: " + b.dataset.s;
+      state.sel[cur.id] = b.dataset.s; $("#ppPrice").textContent = inr(pz(cur, b.dataset.s)); $("#ppPick").textContent = "Selected: " + b.dataset.s;
       $("#ppSizes").classList.remove("need");
       pg.querySelectorAll('[data-pp="size"]').forEach(x => x.setAttribute("aria-pressed", x === b));
     }
