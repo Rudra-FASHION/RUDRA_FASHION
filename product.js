@@ -43,6 +43,15 @@
 .pp-list li{display:flex;gap:9px;line-height:1.5}
 .pp-list li::before{content:"✓";color:var(--brass);font-weight:800}
 .pp-list a{color:var(--brass);font-weight:700}
+.pp-guide{border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.pp-guide summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--brass);padding:11px 0;list-style:none}
+.pp-guide summary::-webkit-details-marker{display:none}
+.pp-guide summary::after{content:"+";float:right}
+.pp-guide[open] summary::after{content:"–"}
+.pp-guide table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px}
+.pp-guide th,.pp-guide td{padding:7px 4px;border-top:1px solid var(--line);text-align:left}
+.pp-guide th{color:var(--muted);font-weight:700}
+.pp-guide p{margin:6px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.55}
 .pp-bar{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .pp-bar div{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1000px;margin:0 auto}
 .pp-bar button{min-height:50px;border-radius:12px;font-weight:800;font-size:14.5px;border:2px solid var(--brass)}
@@ -74,6 +83,16 @@
 <h1 class="pp-name">${esc(p.name)}</h1>
 <div class="pp-price"><b id="ppPrice">${state.sel[p.id] ? inr(pz(p, state.sel[p.id])) : pcard(p)}</b>${hasOff ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
 <div><div class="pp-lab"><span>Choose size</span><small id="ppPick">${state.sel[p.id] ? "Selected: " + esc(state.sel[p.id]) : ""}</small></div><div class="pp-sizes" id="ppSizes" role="group" aria-label="Size">${sizes}</div></div>
+<details class="pp-guide"><summary>Size guide</summary>
+<table><tr><th>Size</th><th>Men's chest</th><th>Women's bust</th></tr>
+<tr><td>S</td><td>36–38 in</td><td>32–34 in</td></tr>
+<tr><td>M</td><td>38–40 in</td><td>34–36 in</td></tr>
+<tr><td>L</td><td>40–42 in</td><td>36–38 in</td></tr>
+<tr><td>XL</td><td>42–44 in</td><td>38–40 in</td></tr>
+<tr><td>XXL</td><td>44–46 in</td><td>40–42 in</td></tr></table>
+<table><tr><th>Bottoms</th><th>28</th><th>30</th><th>32</th><th>34</th><th>36</th></tr>
+<tr><td>Waist (in)</td><td>28</td><td>30</td><td>32</td><td>34</td><td>36</td></tr></table>
+<p>These are approximate body measurements in inches. Oversized and relaxed styles fit looser. Between two sizes? Pick the larger one, or message us on WhatsApp and we will help you choose.</p></details>
 <div><h2>Product details</h2><p class="pp-desc">${esc(p.desc)}</p>
 <ul class="pp-list">
 <li>Size available: ${esc((p.sizes || []).join(", "))}</li>
