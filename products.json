@@ -259,7 +259,6 @@
       "category": "Women",
       "price": 249,
       "mrp": 499,
-      "ship": 29,
       "desc": "Black & White Ribbed Crop Top Combo (Pack of 2). Soft, stretchable cotton sleeveless scoop-neck crop tops for daily wear and outings.",
       "sizes": [
         "S",
@@ -270,13 +269,13 @@
       "type": "kurti",
       "tone": "#8c2f45",
       "images": [
-        "images/pmwz283rj-mwz2bwrt0.jpg",
+        "images/pmwz283rj-mx376f8m0.jpg",
         "images/pmwz283rj-mwz2bwrt1.jpg",
         "images/pmwz283rj-mwz2bwrt2.jpg",
         "images/pmwz283rj-mwz2bwrt3.jpg",
         "images/pmwz283rj-mwz2bwrt4.jpg"
       ],
-      "img": "images/pmwz283rj-mwz2bwrt0.jpg",
+      "img": "images/pmwz283rj-mx376f8m0.jpg",
       "soldOut": false,
       "sub": "Crop top"
     },
@@ -427,5 +426,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-30T11:31:07.885Z"
+  "updated": "2026-11-30T11:41:26.617Z"
 }
