@@ -28,7 +28,8 @@
       "postalCode": "303005",
       "addressCountry": "IN"
     },
-    "areaServed": "IN"
+    "areaServed": "IN",
+    "sameAs": ["https://www.instagram.com/rudra.fashion.in/"]
   });
   function abs(u) { return /^https?:/.test(u) ? u : BASE + String(u).replace(/^\//, ""); }
   function build() {
