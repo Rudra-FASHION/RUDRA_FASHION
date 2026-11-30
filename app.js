@@ -98,7 +98,7 @@ return `<article class="card${p.soldOut ? " is-sold" : ""}">
 const cartLines = () => state.cart.map(i => ({ ...i, p: products.find(p => p.id === i.id) })).filter(i => i.p);
 const subtotal = () => cartLines().reduce((s, i) => s + pz(i.p, i.size) * i.qty, 0);
 // One delivery charge per order, on cash on delivery only. Online payment is always free delivery.
-const shipFee = () => $("#payMode").value === "COD" && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
+const shipFee = () => $("#payMode").value === "COD" && subtotal() > 0 && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
 const total = () => subtotal() + shipFee();
 
 function renderCart() {
@@ -119,7 +119,7 @@ ship.innerHTML = !cod ? `Free delivery on this order<i></i>` : sub === 0 ? `Free
 : left > 0 ? `Add ${inr(left)} more for free delivery<i></i>` : `You have free delivery on this order<i></i>`;
 
 $("#subTotal").textContent = inr(sub);
-$("#delivery").textContent = shipFee() ? inr(shipFee()) : "Free";
+$("#delivery").textContent = !sub ? "–" : shipFee() ? inr(shipFee()) : "Free";
 $("#cartTotal").textContent = inr(total());
 $("#orderBtn").disabled = lines.length === 0;
 $("#done").hidden = true;
@@ -298,5 +298,6 @@ document.dispatchEvent(new Event("rf-settings"));
 renderArches(); renderChips(); renderProducts(); renderCart();
 }
 loadProducts();
+
 
   
