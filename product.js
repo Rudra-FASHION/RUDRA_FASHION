@@ -166,4 +166,23 @@
     if (e.key === "Escape" && !pg.hidden && $("#lb").hidden && !$("#drawer").classList.contains("open")) close();
   });
   new MutationObserver(() => { const c = $("#ppCount"); if (c) c.textContent = $("#cartCount").textContent; }).observe($("#cartCount"), { childList: true, characterData: true, subtree: true });
+  // Product link: ?p=<product id> opens that product and gives Google its own URL, title and description.
+  (function () {
+    let id = ""; try { id = new URLSearchParams(location.search).get("p") || ""; } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) return;
+    let n = 0;
+    const t = setInterval(() => {
+      if (typeof products !== "undefined" && products.length) {
+        clearInterval(t);
+        const p = products.find(x => x.id === id); if (!p) return;
+        try {
+          const url = location.origin + location.pathname + "?p=" + encodeURIComponent(id);
+          const c = document.querySelector('link[rel="canonical"]'); if (c) c.href = url;
+          document.title = p.name + " | " + CONFIG.shopName;
+          const d = document.querySelector('meta[name="description"]'); if (d) d.content = String(p.desc || p.name).slice(0, 155);
+        } catch (e) {}
+        open(id, 0);
+      } else if (++n > 80) clearInterval(t);
+    }, 250);
+  })();
 })();
