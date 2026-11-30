@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx2zhomu",
+      "name": "Enjoy The Chaos – Oversized Anime Graphic Printed T-Shirt (Beige)",
+      "category": "Men",
+      "price": 320,
+      "mrp": 440,
+      "desc": "Level up your streetwear game with the ‘Enjoy The Chaos’ Oversized T-Shirt. Crafted from ultra-soft, heavyweight 100% cotton in a versatile sand-beige shade, th",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx2zhomu-mx2zn74v0.jpg",
+        "images/pmx2zhomu-mx2zn74v1.jpg",
+        "images/pmx2zhomu-mx2zn74v2.jpg",
+        "images/pmx2zhomu-mx2zn74v3.jpg"
+      ],
+      "img": "images/pmx2zhomu-mx2zn74v0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx1q4z1c",
       "name": "Men’s Casual Cotton Utility Shirt - Brown (Double Pocket, Slim Fit)",
       "category": "Men",
@@ -396,5 +421,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-29T11:35:33.916Z"
+  "updated": "2026-11-30T08:10:38.661Z"
 }
