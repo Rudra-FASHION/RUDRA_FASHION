@@ -22,7 +22,7 @@
   document.head.appendChild(css);
   var chips = document.getElementById("chips"); if (!chips) return;
   var bar = document.createElement("div");
-  bar.className = "subs"; bar.id = "subs"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Kapde ka type");
+  bar.className = "subs"; bar.id = "subs"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Clothing type");
   chips.insertAdjacentElement("afterend", bar);
   var sel = "All", lastCat = null, orig = renderProducts;
   renderProducts = function () {
