@@ -8,7 +8,7 @@ function afterCart() {
   let h = $("#advHint");
   if (!h) { h = document.createElement("p"); h.id = "advHint"; h.style.cssText = "font-size:13px;line-height:1.5;margin:8px 0 0;color:var(--muted)"; $("#payMode").parentNode.appendChild(h); }
   h.hidden = !codAdv() || cartLines().length === 0;
-  h.textContent = `Cash on delivery order confirm karne ke liye ${inr(CONFIG.codAdvance)} advance dena hoga. Ye advance kapde ke daam me nahi katta, alag hai. Kapde ke ${inr(total())} aapko delivery par dene honge.`;
+  h.textContent = `To confirm a Cash on delivery order, pay a ${inr(CONFIG.codAdvance)} advance now. It is deducted from your total, so you pay ${inr(Math.max(0, total() - CONFIG.codAdvance))} on delivery.`;
   btn.disabled = cartLines().length === 0 || paying;
   const m = $("#paidMsg"); if (m && cartLines().length) m.hidden = true;
 }
@@ -21,21 +21,23 @@ document.addEventListener("rf-settings", () => {
 });
 const loadRzp = () => window.Razorpay ? Promise.resolve() : new Promise((ok, no) => {
   const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js";
-  s.onload = ok; s.onerror = () => no(new Error("Payment page load nahi hua. Internet check karo.")); document.head.appendChild(s);
+  s.onload = ok; s.onerror = () => no(new Error("Could not load the payment page. Please check your internet connection.")); document.head.appendChild(s);
 });
+const EN = { "Bahut zyada koshish ho gayi. Thodi der baad try karo.": "Too many attempts. Please try again in a little while.", "Bahut zyada koshish. Thodi der baad dekho.": "Too many attempts. Please try again in a little while.", "Payment abhi set nahi hai.": "Online payment is not available right now.", "Name, phone ya address sahi nahi hai.": "Please check your name, phone number and address.", "Bag khali hai.": "Your bag is empty.", "Store ka data nahi mila.": "Store data could not be loaded. Please try again.", "Ek kapda ab available nahi hai. Bag dobara dekho.": "One item is no longer available. Please check your bag.", "Amount sahi nahi hai.": "The amount is not valid.", "COD advance abhi set nahi hai.": "Cash on delivery is not available right now.", "Razorpay ne order nahi banaya. Keys check karo.": "Could not start the payment. Please try again.", "Order nahi mila. Order ID aur phone ke aakhri 4 digit check karo.": "Order not found. Please check the Order ID and the last 4 digits of your phone number.", "Request sahi nahi hai.": "Invalid request." };
 const post = async (path, body) => {
   const r = await fetch(CONFIG.api + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || "Kuch gadbad hui. Dobara try karo.");
+  if (!r.ok) throw new Error(EN[j.error] || j.error || "Something went wrong. Please try again.");
   return j;
 };
 function showPaid(ref, rows, name, phone, addr, tot, verified, adv) {
+  const due = adv ? Math.max(0, tot - adv) : 0;
   let m = $("#paidMsg");
   if (!m) { m = document.createElement("div"); m.id = "paidMsg"; m.className = "done"; $("#done").before(m); }
-  const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(`*${adv ? "COD order (advance paid)" : "Paid order"} - Rudra Fashion*\nOrder ID: ${ref}\n\n${rows}\n\n${adv ? "*COD order. Advance paid: " + inr(adv) + " (alag). Delivery par dena hai: " + inr(tot) + "*" : "*Paid online: " + inr(tot) + "*"}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`);
+  const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(`*${adv ? "COD order (advance paid)" : "Paid order"} - Rudra Fashion*\nOrder ID: ${ref}\n\n${rows}\n\n${adv ? "*COD order. Advance paid: " + inr(adv) + " (deducted from total). Pay on delivery: " + inr(due) + "*" : "*Paid online: " + inr(tot) + "*"}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`);
   m.innerHTML = verified
-    ? `<b>${adv ? "Advance mil gaya. COD order confirmed ✓" : "Payment mil gaya. Order confirmed ✓"}</b><br>${adv ? "Delivery par " + inr(tot) + " dena hoga. " : ""}Aapka order hume mil gaya hai (Order ID: <b>${ref}</b>). Hum jaldi aap tak pahuchayenge. Hamari website se shopping karne ke liye dhanyawad! 7 din ke andar aapka order aap tak pahunch jayega, kripya order lene ke liye taiyar rahein.<br><a href="${wa}" target="_blank" rel="noopener">Order ki jaankari WhatsApp par bhi bhejo</a>`
-    : `<b>Payment hua hai to chinta mat karo.</b> Order ID <b>${ref}</b> note kar lo. Confirmation me thoda time lag sakta hai.<br><a href="${wa}" target="_blank" rel="noopener">WhatsApp par Order ID bhejo</a>`;
+    ? `<b>${adv ? "Advance received. COD order confirmed ✓" : "Payment received. Order confirmed ✓"}</b><br>${adv ? "You will pay " + inr(due) + " on delivery (your " + inr(adv) + " advance is already deducted). " : ""}We have received your order (Order ID: <b>${ref}</b>) and will deliver it soon. Thank you for shopping with us! Your order will reach you within 7 days, so please be ready to receive it.<br><a href="${wa}" target="_blank" rel="noopener">Also send the order details on WhatsApp</a>`
+    : `<b>If your payment went through, do not worry.</b> Please note your Order ID <b>${ref}</b>. Confirmation may take a little time.<br><a href="${wa}" target="_blank" rel="noopener">Send the Order ID on WhatsApp</a>`;
   m.hidden = false; m.scrollIntoView({ block: "center" });
 }
 async function payOnline(mode) {
@@ -57,10 +59,11 @@ async function payOnline(mode) {
       },
       modal: { ondismiss: () => { paying = false; afterCart(); } }
     });
-    rz.on("payment.failed", () => toast("Payment nahi hua. Dobara try karo."));
+    rz.on("payment.failed", () => toast("Payment failed. Please try again."));
     rz.open();
   } catch (e) { toast(e.message); paying = false; afterCart(); }
 }
 document.addEventListener("click", e => {
   if (e.target.closest("#orderBtn") && ($("#payMode").value === "ONLINE" || codAdv())) { e.stopImmediatePropagation(); e.preventDefault(); payOnline($("#payMode").value === "ONLINE" ? "online" : "cod"); }
 }, true);
+      
