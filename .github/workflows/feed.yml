@@ -1,0 +1,84 @@
+name: Update Google Shopping feed
+on:
+  push:
+    branches: [main]
+    paths: ['products.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build feed.xml and sitemap.xml
+        run: |
+          python3 - <<'PY'
+          """Builds feed.xml (Google Shopping feed) and sitemap.xml from products.json. Run by the GitHub Action."""
+          import json, datetime
+          from xml.sax.saxutils import escape
+
+          BASE = "https://rudra-fashion.github.io/RUDRA_FASHION/"
+          data = json.load(open("products.json", encoding="utf-8"))
+          products = data["products"] if isinstance(data, dict) else data
+
+          def absurl(u):
+              return u if str(u).startswith("http") else BASE + str(u).lstrip("/")
+
+          def price_of(p):
+              base = float(p.get("price") or 0)
+              sp = [float(v) for v in (p.get("sizePrice") or {}).values() if float(v or 0) > 0]
+              return min(sp + [base]) if sp and base else (min(sp) if sp else base)
+
+          CAT = {"Men": "male", "Women": "female"}
+          items = []
+          for p in products:
+              price = price_of(p)
+              imgs = [i for i in (p.get("images") or ([p["img"]] if p.get("img") else [])) if i]
+              if not (price > 0 and imgs and p.get("name")):
+                  continue
+              desc = (p.get("desc") or p["name"]).replace("\n", " ").strip()
+              row = [
+                  ("g:id", p["id"]),
+                  ("g:title", p["name"][:150]),
+                  ("g:description", desc[:4900]),
+                  ("g:link", BASE + "?p=" + p["id"]),
+                  ("g:image_link", absurl(imgs[0])),
+              ]
+              row += [("g:additional_image_link", absurl(i)) for i in imgs[1:10]]
+              row += [
+                  ("g:availability", "out_of_stock" if p.get("soldOut") else "in_stock"),
+                  ("g:price", "%.2f INR" % price),
+                  ("g:condition", "new"),
+                  ("g:brand", "Rudra Fashion"),
+                  ("g:identifier_exists", "no"),
+                  ("g:google_product_category", "Apparel & Accessories > Clothing"),
+                  ("g:age_group", "adult"),
+              ]
+              if CAT.get(p.get("category")):
+                  row.append(("g:gender", CAT[p["category"]]))
+              if p.get("sub"):
+                  row.append(("g:product_type", p["sub"]))
+              items.append("<item>" + "".join("<%s>%s</%s>" % (k, escape(str(v)), k) for k, v in row) + "</item>")
+
+          feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                  '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>'
+                  "<title>Rudra Fashion</title><link>%s</link><description>Men and women clothing</description>\n%s\n</channel></rss>\n"
+                  % (BASE, "\n".join(items)))
+          open("feed.xml", "w", encoding="utf-8").write(feed)
+
+          today = datetime.date.today().isoformat()
+          urls = [(BASE, "daily", "1.0"), (BASE + "policies.html", "monthly", "0.3")]
+          urls += [(BASE + "?p=" + p["id"], "weekly", "0.8") for p in products if p.get("id") and p.get("name")]
+          sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join("  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>\n"
+                          % (escape(u), today, f, pr) for u, f, pr in urls) + "</urlset>\n")
+          open("sitemap.xml", "w", encoding="utf-8").write(sm)
+          print("feed items:", len(items), "sitemap urls:", len(urls))
+          PY
+      - name: Save changes
+        run: |
+          git config user.name "rudra-feed-bot"
+          git config user.email "rudra-feed-bot@users.noreply.github.com"
+          git add feed.xml sitemap.xml
+          git diff --cached --quiet || (git commit -m "Update Google Shopping feed and sitemap" && git push)
