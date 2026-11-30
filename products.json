@@ -50,7 +50,7 @@
     },
     {
       "id": "pmx1pq5ob",
-      "name": "Pack of 4 Women's Trendy Printed Cotton Crop T-Shirts Combo (Purple, Black, Brow",
+      "name": "Pack of 4 Women's Printed Cotton Crop T-Shirts Combo",
       "category": "Women",
       "price": 429,
       "mrp": 599,
@@ -77,7 +77,7 @@
     },
     {
       "id": "pmx1nbf5a",
-      "name": "Trendy Black Baggy Lower Wide Leg Track Pant with Zip Pocket",
+      "name": "Black Baggy Wide-Leg Track Pants with Zip Pocket",
       "category": "Men",
       "price": 399,
       "mrp": 549,
@@ -181,7 +181,7 @@
       "category": "Women",
       "price": 409,
       "mrp": 539,
-      "desc": "🖤 Upgrade your casual wardrobe with the Perfect Combo from RUDRA FASHION! 🤍✨",
+      "desc": "Perfect combo: a black graphic tee with wide-leg joggers. Stylish, comfortable and easy to wear every day.",
       "sizes": [
         "S",
         "M",
@@ -201,11 +201,11 @@
     },
     {
       "id": "pmx0d9vuq",
-      "name": "Chic Monochrome Combo: Women's Relaxed Streetwear Set — RUDRA FASHION",
+      "name": "Chic Monochrome Combo: Women's Relaxed Streetwear Set",
       "category": "Women",
       "price": 419,
       "mrp": 539,
-      "desc": "🦋🖤 Upgrade your casual wardrobe with the Perfect Combo from RUDRA FASHION! 🤍✨\nStyle meets all-day comfort with our Black 'Fluttering Wings Beauty' Oversized",
+      "desc": "Relaxed streetwear set: black 'Fluttering Wings Beauty' oversized tee with white wide-leg joggers. Style meets all-day comfort.",
       "sizes": [
         "S",
         "M",
@@ -225,11 +225,11 @@
     },
     {
       "id": "pmx0d04yc",
-      "name": "Trending Now: Women's Relaxed Fit Black Co-Ord Set — RUDRA FASHION",
+      "name": "Trending Now: Women's Relaxed Fit Black Co-Ord Set",
       "category": "Women",
       "price": 449,
       "mrp": 599,
-      "desc": "✨ Effortless comfort & bold style with RUDRA FASHION! ✨🖤\nUpgrade your everyday look with our Women's 'OVER THINKING' Black Co-Ord Set — soft, breathable fabric",
+      "desc": "Women's black co-ord set with an 'OVER THINKING' print. Relaxed fit in soft, breathable fabric for effortless everyday style.",
       "sizes": [
         "S",
         "M",
@@ -250,7 +250,7 @@
     },
     {
       "id": "pmwz283rj",
-      "name": "Ladies Tank top Western wear  top for women  Low asp",
+      "name": "Women's Black & White Ribbed Crop Top Combo (Pack of 2)",
       "category": "Women",
       "price": 249,
       "mrp": 499,
@@ -272,11 +272,12 @@
         "images/pmwz283rj-mwz2bwrt4.jpg"
       ],
       "img": "images/pmwz283rj-mwz2bwrt0.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "sub": "Crop top"
     },
     {
       "id": "pmwyt4y6z",
-      "name": "Men's Gray colour Oversized Fit Calligraphy Graphic Print Drop-Shoulder T-Shirt",
+      "name": "Men's Gray Oversized Drop-Shoulder Calligraphy Graphic T-Shirt",
       "category": "Men",
       "price": 329,
       "mrp": 499,
@@ -300,7 +301,7 @@
     },
     {
       "id": "pmwyszt9r",
-      "name": "Men's Black Oversized Fit Calligraphy Graphic Print Drop-Shoulder T-Shirt polis,",
+      "name": "Men's Black Oversized Drop-Shoulder Calligraphy Graphic T-Shirt",
       "category": "Men",
       "price": 349,
       "mrp": 499,
@@ -324,7 +325,7 @@
     },
     {
       "id": "pmwys2dlv",
-      "name": "Men's printed Lower/ track pants",
+      "name": "Men's Black Baggy Track Pants with Red Spider Graphic",
       "category": "Men",
       "price": 409,
       "mrp": 699,
@@ -349,11 +350,11 @@
     },
     {
       "id": "pmwygr1ah",
-      "name": "PREET Premium quality Oversized T shirt, women",
+      "name": "Women's Oversized Cartoon Print T-Shirt (Black)",
       "category": "Women",
       "price": 259,
       "mrp": 499,
-      "desc": "Cute Korean Style Oversized Women’s T-Shirt 🖤🎀\nStay stylish and comfortable with this adorable black oversized T-shirt featuring a cute cartoon print. Perfect",
+      "desc": "Cute Korean-style oversized black t-shirt with a cartoon print. Stylish, comfortable and easy to wear every day.",
       "sizes": [
         "S",
         "M",
@@ -374,7 +375,7 @@
     },
     {
       "id": "pmwyg5l1p",
-      "name": "Men's Neutral Beige Baggy T shirt with Street Act",
+      "name": "Men's Beige Baggy Oversized T-Shirt with Graphic Print",
       "category": "Men",
       "price": 359,
       "mrp": 599,
@@ -398,7 +399,7 @@
     },
     {
       "id": "pmwyfanww",
-      "name": "Men's Stylish Printed Full sleeve Shirt",
+      "name": "Men's White Full-Sleeve Shirt with Lion Print",
       "category": "Men",
       "price": 489,
       "mrp": 780,
