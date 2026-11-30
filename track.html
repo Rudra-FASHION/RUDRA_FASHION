@@ -69,6 +69,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   var $ = function (s) { return document.querySelector(s); };
   fetch("settings.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { if (/^https:\/\//.test(s.api || "")) API = s.api.replace(/\/+$/, ""); }).catch(function () {});
   var q = new URLSearchParams(location.search).get("id"); if (q) $("#oid").value = q.replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase();
+  var EN = { "Bahut zyada koshish ho gayi. Thodi der baad try karo.": "Too many attempts. Please try again in a little while.", "Bahut zyada koshish. Thodi der baad dekho.": "Too many attempts. Please try again in a little while.", "Payment abhi set nahi hai.": "Online payment is not available right now.", "Name, phone ya address sahi nahi hai.": "Please check your name, phone number and address.", "Bag khali hai.": "Your bag is empty.", "Store ka data nahi mila.": "Store data could not be loaded. Please try again.", "Ek kapda ab available nahi hai. Bag dobara dekho.": "One item is no longer available. Please check your bag.", "Amount sahi nahi hai.": "The amount is not valid.", "COD advance abhi set nahi hai.": "Cash on delivery is not available right now.", "Razorpay ne order nahi banaya. Keys check karo.": "Could not start the payment. Please try again.", "Order nahi mila. Order ID aur phone ke aakhri 4 digit check karo.": "Order not found. Please check the Order ID and the last 4 digits of your phone number.", "Request sahi nahi hai.": "Invalid request." };
   function d(t) { var x = t && new Date(t); return x && !isNaN(x) ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function show(o, id) {
@@ -95,7 +96,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
         c.appendChild(tk);
       }
       if (rank === 1 || rank === 2) c.appendChild(el("p", "help", "We are getting your order ready. Once it is shipped, the courier tracking link will appear here."));
-      if (o.cod && rank < 4 && o.due) c.appendChild(el("p", "help", "To pay on delivery: ₹" + Number(o.due).toLocaleString("en-IN") + " (COD)."));
+      if (o.cod && rank < 4 && o.due) c.appendChild(el("p", "help", "Cash on delivery: pay the remaining amount when your order arrives. Your advance is already deducted."));
     }
     var L = el("div", "lines"); (o.lines || []).forEach(function (l) { L.appendChild(el("div", "", l.name + " · Size " + l.size + " · Qty " + l.qty)); });
     if (L.childNodes.length) c.appendChild(L);
@@ -107,7 +108,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
     b.disabled = true; b.textContent = "Checking...";
     fetch(API + "/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id, last4: l4 }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) { if (x.ok && x.j.ok) show(x.j, id); else { err.textContent = x.j.error || "Order not found."; err.hidden = false; } })
+      .then(function (x) { if (x.ok && x.j.ok) show(x.j, id); else { err.textContent = EN[x.j.error] || x.j.error || "Order not found."; err.hidden = false; } })
       .catch(function () { err.textContent = "Network or server problem. Please try again in a little while."; err.hidden = false; })
       .then(function () { b.disabled = false; b.textContent = "Track order"; });
   });
