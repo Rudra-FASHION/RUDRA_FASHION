@@ -52,19 +52,21 @@
     [/\bcod\b|cash on|advance|pay on delivery|delivery (par|pe) pay/, () => ({ t: "Cash on delivery is available. Pay a " + inr(S.codAdvance) + " advance online to confirm your order. It is deducted from your total, so you pay the rest on delivery.\n" + fee() })],
     [/(delivery|shipping|courier) (charge|fee|cost|free)|free delivery|charges?\b/, () => ({ t: fee() })],
     [/deliver|ship|dispatch|days|kitne din|kab|how long|when|time/, () => ({ t: "Orders are dispatched in 1 to 2 business days and delivered in 4 to 7 business days across India. Tracking details are shared by SMS, WhatsApp or email once your order ships.", a: [TRACK] })],
-    [/return|exchange|refund|wapas|replace/, () => ({ t: "7-day return or exchange for damaged, defective or wrong products or sizes. Items must be unused with tags, and an unboxing video is needed. Refunds are processed in 5 to 7 business days after we inspect the return. Contact us within 7 days of delivery with your Order ID.", a: [{ label: "Read full policy", href: "policies.html#returns" }, OWNER("I need help with a return or exchange.")] })],
+    [/return|exchange|refund|wapas|replace/, () => ({ t: "7-day return or exchange for damaged, defective or wrong products or sizes. Items must be unused with tags, and an unboxing video is needed. Refunds are processed in 5 to 7 business days after we inspect the return. Contact us within 7 days of delivery with your Order ID.", a: [{ label: "Read full policy", href: "policies.html#returns" }] })],
     [/pay|upi|card|gpay|phonepe|paytm|online|paisa|paise/, () => ({ t: "You can pay online with UPI and trusted payment apps at checkout (delivery is free), or choose Cash on delivery with a " + inr(S.codAdvance) + " advance." })],
-    [/size|chest|waist|fit|length|chart|oversize|\bxl\b|xxl/, () => ({ t: "Every product page has a Size guide under Choose size. Oversized and relaxed styles fit looser. Between two sizes? Pick the larger one, or ask the owner and we will help you choose.", a: [OWNER("I need help choosing a size.")] })],
-    [/fabric|cotton|material|quality|gsm|wash|colou?r/, () => ({ t: "Fabric and details are listed on each product page under Product details. Want to know more about a specific item?", a: [OWNER("I have a question about a product.")] })],
-    [/price|cost|rate|discount|offer|kitne ka|kimat|mrp|coupon/, () => ({ t: "The price and available sizes are shown on every product page. For anything else, ask the owner.", a: [OWNER("I have a question about price.")] })],
+    [/size|chest|waist|fit|length|chart|oversize|\bxl\b|xxl/, () => ({ t: "Every product page has a Size guide under Choose size. Oversized and relaxed styles fit looser. Between two sizes? Pick the larger one." })],
+    [/fabric|cotton|material|quality|gsm|wash|colou?r/, () => ({ t: "Fabric and details are listed on each product page under Product details." })],
+    [/price|cost|rate|discount|offer|kitne ka|kimat|mrp|coupon/, () => ({ t: "The price and available sizes are shown on every product page." })],
     [/owner|human|person|call|phone|number|whatsapp|talk|baat|contact|support|help me|agent/, () => ({ t: "You can reach the owner on WhatsApp +91 92510 73424, " + HOURS + ".", a: [OWNER()] })],
     [/thank|shukriya|dhanyawad/, () => ({ t: "You're welcome! Happy shopping at Rudra Fashion." })],
     [/^(hi+|hello|hey|hlo|namaste|hii+)\b/, () => ({ t: "Hi! Ask me about delivery, Cash on delivery, returns, sizes or order tracking." })]
   ];
+  let miss = 0;
   function answer(q) {
     const s = q.toLowerCase();
-    for (const [re, f] of R) if (re.test(s)) return f(q);
-    return { t: "I'm not sure about that one. The owner replies on WhatsApp, " + HOURS + ".", a: [OWNER(q)] };
+    for (const [re, f] of R) if (re.test(s)) { miss = 0; return f(q); }
+    if (++miss < 2) return { t: "Sorry, I did not get that. Try asking about delivery, Cash on delivery, returns, sizes, payment or order tracking, or use the buttons below." };
+    return { t: "I could not find an answer to that. The owner can help you personally on WhatsApp, " + HOURS + ".", a: [OWNER(q)] };
   }
   function say(who, t, a) {
     const d = document.createElement("div"); d.className = "rfc-r " + who; d.textContent = t;
