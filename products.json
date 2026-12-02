@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmx5zrfls",
+      "name": "Charcoal Mineral Wash Wide-Leg Baggy Jeans",
+      "category": "Men",
+      "price": 429,
+      "mrp": 440,
+      "desc": "Charcoal Acid-Wash Baggy Jeans 🖤\nEffortless streetwear vibes with a clean, relaxed wide-leg fit. Features a bold dark grey acid-wash texture that goes with any",
+      "sizes": [
+        "28",
+        "30",
+        "32"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx5zrfls-mx5zwhfs0.jpg",
+        "images/pmx5zrfls-mx5zwhfs1.jpg",
+        "images/pmx5zrfls-mx5zwhfs2.jpg",
+        "images/pmx5zrfls-mx5zwhfs3.jpg"
+      ],
+      "img": "images/pmx5zrfls-mx5zwhfs0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx2zhomu",
       "name": "Enjoy The Chaos – Oversized Anime Graphic Printed T-Shirt (Beige)",
       "category": "Men",
@@ -426,5 +449,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-11-30T11:41:26.617Z"
+  "updated": "2026-12-02T10:41:10.508Z"
 }
