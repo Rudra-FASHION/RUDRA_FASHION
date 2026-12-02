@@ -17,7 +17,7 @@
     "name": "Rudra Fashion",
     "url": BASE,
     "image": BASE + "og2.jpg",
-    "description": "Men and women clothing at honest prices. Free delivery above Rs 699, cash on delivery, 7-day exchange.",
+      "description": "Men and women clothing at honest prices. Free delivery above Rs 699, cash on delivery, easy damage claims.",
     "telephone": "+919251073424",
     "priceRange": "₹₹",
     "address": {
