@@ -51,8 +51,12 @@
   function toggleWish(id) {
     const on = !has(id);
     wish = on ? [id].concat(wish).slice(0, 30) : wish.filter(x => x !== id);
-    store.set("rf-wish", wish); paintHearts(); drawRows(); say(on ? "Saved to your wishlist" : "Removed from wishlist");
+    store.set("rf-wish", wish); paintHearts(); drawRows(); document.dispatchEvent(new Event("rf-wish")); say(on ? "Saved to your wishlist" : "Removed from wishlist");
   }
+  window.rfWish = {
+    get: () => wish.slice(),
+    remove: id => { wish = wish.filter(x => x !== id); store.set("rf-wish", wish); paintHearts(); drawRows(); document.dispatchEvent(new Event("rf-wish")); }
+  };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-wish]"); if (!b) return;
     e.preventDefault(); e.stopImmediatePropagation(); toggleWish(b.dataset.wish);
