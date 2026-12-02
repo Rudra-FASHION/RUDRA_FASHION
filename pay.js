@@ -8,8 +8,7 @@ function afterCart() {
   let h = $("#advHint");
   if (!h) { h = document.createElement("p"); h.id = "advHint"; h.style.cssText = "font-size:13px;line-height:1.5;margin:8px 0 0;color:var(--muted)"; $("#payMode").parentNode.appendChild(h); }
   h.hidden = !codAdv() || cartLines().length === 0;
-  h.textContent = `To confirm a Cash on delivery order, pay a ${inr(CONFIG.codAdvance)} advance now. It is deducted from your total, so you pay ${inr(Math.max(0, total() - CONFIG.codAdvance))} on delivery.`;
-  btn.disabled = cartLines().length === 0 || paying;
+    h.textContent = `To confirm a Cash on delivery order, pay a ${inr(CONFIG.codAdvance)} advance now. It is deducted from your total, so you pay ${inr(Math.max(0, total() - CONFIG.codAdvance))} on delivery. If you refuse the parcel without a valid reason, the advance is not refunded.`;
   const m = $("#paidMsg"); if (m && cartLines().length) m.hidden = true;
 }
 document.addEventListener("rf-settings", () => {
