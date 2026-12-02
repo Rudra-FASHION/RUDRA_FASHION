@@ -98,8 +98,7 @@
 <li>Size available: ${esc((p.sizes || []).join(", "))}</li>
 <li>Free delivery on online payment (UPI, card)</li>
 <li>Cash on delivery available.${esc(adv + fee)}</li>
-<li><span>7-day return or exchange (for damaged or wrong products). <a href="policies.html#returns" target="_blank" rel="noopener">Read policy</a></span></li>
-</ul></div>
+<li><span>Report damaged or wrong products within 48 hours with an unboxing video. <a href="policies.html#returns" target="_blank" rel="noopener">Read policy</a></span></li>
 </div></div>
 <div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>Buy now</button></div></div>`;
   }
