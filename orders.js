@@ -36,6 +36,7 @@
       <small>${esc(new Date(o.createdAt).toLocaleString("en-IN"))}${o.paymentId ? " · Payment ID: " + esc(o.paymentId) : ""}</small>
       ${(o.lines || []).map(l => { const s = pimg(l.name); return `<div class="ln">${s ? `<img src="${esc(s)}" alt="">` : ""}<div><b>${esc(l.name)}</b><br>Size: <b>${esc(l.size)}</b> · Qty ${esc(l.qty)} · ${inr(l.price * l.qty)}</div></div>`; }).join("")}
       <div class="addr"><b>${esc(o.cust.name)}</b> · <a href="tel:+91${esc(ph)}">${esc(ph)}</a><br>${esc(o.cust.addr)}</div>
+      <button class="mini" type="button" data-cp="addr" data-oid="${esc(o.id)}">Address copy karo</button><button class="mini" type="button" data-cp="sup" data-oid="${esc(o.id)}">Supplier ke liye copy karo</button>
       ${paid ? `<a class="mini" href="https://wa.me/91${esc(ph)}?text=${encodeURIComponent(thanks(o))}" target="_blank" rel="noopener">Customer ko WhatsApp par dhanyawad bhejo</a>` : ""}
       ${["paid", "packed", "dispatched"].includes(o.status) ? `<div class="trk"><input data-f="courier" maxlength="60" placeholder="Courier (jaise Delhivery, Xpress Bees)" value="${esc(tr.courier || "")}"><input data-f="no" maxlength="60" placeholder="Tracking number (AWB)" value="${esc(tr.no || "")}"><input data-f="url" type="url" maxlength="280" placeholder="Tracking link (https://...)" value="${esc(tr.url || "")}"></div>` : ""}
       ${o.status === "paid" ? `<button class="mini" type="button" data-os="packed" data-oid="${esc(o.id)}">Packed mark karo</button>` : ""}
@@ -89,7 +90,22 @@
     catch (e) { msg(e.message, true); }
     b.disabled = false; b.textContent = "Razorpay se check karo";
   });
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+    const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); return ok;
+  }
   $("#ordList").addEventListener("click", async e => {
+    const cp = e.target.closest("[data-cp]");
+    if (cp) {
+      const o = all.find(x => x.id === cp.dataset.oid); if (!o) return;
+      const ph = String(o.cust.phone).replace(/\D/g, "").slice(-10);
+      let t = o.cust.name + "\nPhone: " + ph + "\n" + o.cust.addr;
+      if (cp.dataset.cp === "sup") t += "\n\n" + (o.lines || []).map(l => l.name + " | Size: " + l.size + " | Qty: " + l.qty).join("\n");
+      const old = cp.textContent, ok = await copyText(t);
+      cp.textContent = ok ? "Copy ho gaya ✓" : "Copy nahi hua, address dekh kar likho";
+      setTimeout(() => { cp.textContent = old; }, 1800); return;
+    }
     const b = e.target.closest("[data-os]"); if (!b) return;
     b.disabled = true;
     const body = { id: b.dataset.oid, status: b.dataset.os }, c = b.closest(".ord"), tf = c && c.querySelectorAll(".trk [data-f]");
@@ -110,4 +126,3 @@
     if (PW) showApp(); else showLogin("");
   })();
 })();
-                               
