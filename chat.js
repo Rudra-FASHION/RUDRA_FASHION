@@ -46,7 +46,7 @@
 
   const R = [
     [/damag|defect|wrong (size|product|item|colo)|galat|kharab|broken|torn|fata|not received|nahi (mila|aaya)|fraud|cheat|scam|complain|missing/, q => ({
-      t: "Sorry about that! Please send your Order ID with photos and an unboxing video to the owner on WhatsApp. We accept returns and exchanges for damaged, defective or wrong products within 7 days of delivery.", a: [OWNER(q)] })],
+          t: "Sorry about that! Please send your Order ID with photos and an unboxing video to the owner on WhatsApp. Report damaged, defective or wrong products within 48 hours of delivery, and an unboxing video is compulsory.", a: [OWNER(q)] })],
     [/cancel|change (my )?(address|number|size)|address change|bulk|wholesale/, q => ({ t: "The owner handles this one personally. Please message on WhatsApp with your Order ID.", a: [OWNER(q)] })],
     [/track|order status|my order|mera order|kahan|kaha |where is/, () => ({ t: "To track your order, enter your Order ID and the last 4 digits of your phone number on the Track order page.", a: [TRACK] })],
     [/\bcod\b|cash on|advance|pay on delivery|delivery (par|pe) pay/, () => ({ t: "Cash on delivery is available. Pay a " + inr(S.codAdvance) + " advance online to confirm your order. It is deducted from your total, so you pay the rest on delivery.\n" + fee() })],
