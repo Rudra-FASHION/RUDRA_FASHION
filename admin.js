@@ -163,7 +163,7 @@ if (!S.cur.sizes.length) return fail("Kam se kam ek size chuno.");
 
 const old = S.products.find(x => x.id === S.cur.id);
 const oldImgs = old ? allImgs(old) : [];
-<script src="admin.js?v=11"></script>
+const look = DEFAULT_LOOK[S.cur.category];
 const order = [...new Set([...sizeSet(), ...S.cur.sizes])];
 const item = {
 id: S.cur.id, name, category: S.cur.category, price, mrp,
