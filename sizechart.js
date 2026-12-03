@@ -15,12 +15,17 @@
     top: "<p><b>How to measure:</b> Chest or bust: around the fullest part, under your arms. Waist: around the narrowest part. Hip: around the fullest part. Length is the garment length from shoulder, in inches.</p>",
     bot: "<p><b>How to measure:</b> Waist: around your waist where you wear your pants. Hip: around the fullest part. All values are your body measurements in inches.</p>"
   };
+  const X = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function own(p) {
+    const c = p.chart; if (!c || !Array.isArray(c.head) || !Array.isArray(c.rows) || c.rows.length < 1) return "";
+    return "<p><b>Measurements of this product (inches)</b></p>" + tbl(c.head.slice(0, 8).map(X), c.rows.slice(0, 12).map(r => (Array.isArray(r) ? r : []).slice(0, 8).map(X))) + "<p>Garment measurements can differ by 1 inch. Compare them with a piece you already own, then choose.</p><p><b>General size guide</b></p>";
+  }
   function build(p) {
     const women = p.category === "Women", bot = (p.sizes || []).some(s => /^\d+$/.test(s));
     const c = CHART[(women ? "women" : "men") + (bot ? "Bot" : "Top")];
     const loose = /oversiz|baggy|relaxed|wide-leg|drop-shoulder/i.test((p.name || "") + " " + (p.desc || ""));
     const longTop = !bot && women && /kurti|dress|co-ord|kurta/i.test((p.sub || "") + " " + (p.name || ""));
-    return "<summary>" + c[0] + " size guide</summary>" + c[1] + (bot ? HOW.bot : HOW.top)
+    return "<summary>" + c[0] + " size guide</summary>" + own(p) + c[1] + (bot ? HOW.bot : HOW.top)
       + "<p>These are body measurements in inches. Between two sizes? Pick the larger one." + (loose ? " This style is made to fit loose, so you can pick your usual size, or one size down for a closer fit." : "") + (longTop ? " Length changes with the design, so please read the product details." : "") + " Still not sure? Message us on WhatsApp before you order and we will help you choose.</p>"
       + "<p>Size exchange or return is not available for a size chosen by you, so please check this guide before you order.</p>";
   }
