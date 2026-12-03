@@ -44,7 +44,7 @@
         "images/pmx5zrfls-mx5zwhfs2.jpg"
       ],
       "img": "images/pmx5zrfls-mx5zwhfs0.jpg",
-      "soldOut": false
+      "soldOut": true
     },
     {
       "id": "pmx2zhomu",
@@ -472,5 +472,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-03T14:34:47.886Z"
+  "updated": "2026-12-03T14:35:04.170Z"
 }
