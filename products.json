@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx908v5m",
+      "name": "Men's Gary Graphic Back Print Full Sleeve Casual Shirt",
+      "category": "Men",
+      "price": 549,
+      "mrp": 799,
+      "desc": "GARY cotton casual shirt with a bold graphic back print. Spread collar, full sleeves, cuffed wrists and a regular fit. Easy to style with jeans or cargos",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx908v5m-mx90b7qi0.jpg",
+        "images/pmx908v5m-mx90b7qi1.jpg",
+        "images/pmx908v5m-mx90b7qi2.jpg"
+      ],
+      "img": "images/pmx908v5m-mx90b7qi0.jpg",
+      "soldOut": false,
+      "color": "Grey",
+      "grp": "hardcore-shirt"
+    },
+    {
       "id": "pmx8zuzpt",
       "name": "Men's white Graphic Back Print Full Sleeve Casual Shirt",
       "category": "Men",
@@ -522,5 +547,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-04T13:05:10.319Z"
+  "updated": "2026-12-04T13:15:55.783Z"
 }
