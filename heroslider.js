@@ -139,8 +139,8 @@
       var a = document.querySelector('[data-add="' + id + '"]'), c = a && a.closest(".card"), n = c && c.querySelector(".name");
       if (n) n.click(); else { var t = document.getElementById("shop"); if (t) t.scrollIntoView(); }
     }
-        function restart() { clearInterval(timer); if (!calm) timer = setInterval(function () { go(cur + 1); }, 2500); }
-
+            function restart() { clearInterval(timer); if (!calm) timer = setInterval(function () { go(cur + 1); }, 2500); }
+    go(0); restart();
     var x0 = null;
     box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
     box.addEventListener("touchend", function (e) {
