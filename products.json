@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx8in110",
+      "name": "Men's Black Graphic Back Print Full Sleeve Casual Shirt Category",
+      "category": "Men",
+      "price": 549,
+      "mrp": 799,
+      "desc": "Black cotton casual shirt with a bold graphic back print. Spread collar, full sleeves, cuffed wrists and a regular fit. Easy to style with jeans or cargos.\nColo",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx8in110-mx8irmlw0.jpg",
+        "images/pmx8in110-mx8irmlw1.jpg",
+        "images/pmx8in110-mx8irmlw2.jpg"
+      ],
+      "img": "images/pmx8in110-mx8irmlw0.jpg",
+      "soldOut": false,
+      "color": "Black",
+      "grp": "hardcore-shirt"
+    },
+    {
       "id": "pmx60d2x1",
       "name": "Jet Black Wide-Leg Relaxed Baggy Denim Jeans",
       "category": "Men",
@@ -472,5 +497,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-03T15:09:40.999Z"
+  "updated": "2026-12-04T05:04:45.975Z"
 }
