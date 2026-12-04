@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmx95kh8a",
+      "name": "Women's Vintage Car Print Oversized T-Shirt & Wide-Leg Track Pant Set (Grey  Black)",
+      "category": "Women",
+      "price": 499,
+      "mrp": 699,
+      "desc": "Elevate your casual look with this trendy 2-piece Cotton Co-ord Set. It includes a comfortable grey & black round-neck oversized T-shirt featuring a retro \"VINT",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmx95kh8a-mx95q7hm0.jpg",
+        "images/pmx95kh8a-mx95q7hm1.jpg",
+        "images/pmx95kh8a-mx95q7hm2.jpg",
+        "images/pmx95kh8a-mx95q7hm3.jpg"
+      ],
+      "img": "images/pmx95kh8a-mx95q7hm0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx90nezb",
       "name": "Unisex Spider Web Print Hoodie Full Sleeve (Lavender)",
       "category": "Men",
@@ -616,5 +640,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-04T13:28:00.502Z"
+  "updated": "2026-12-04T15:47:36.583Z"
 }
