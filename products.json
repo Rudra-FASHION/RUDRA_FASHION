@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmx8zuzpt",
+      "name": "Men's white Graphic Back Print Full Sleeve Casual Shirt",
+      "category": "Men",
+      "price": 549,
+      "mrp": 799,
+      "desc": "White cotton casual shirt with a bold graphic back print. Spread collar, full sleeves, cuffed wrists and a regular fit. Easy to style with jeans or cargos.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx8zuzpt-mx8zxdq60.jpg",
+        "images/pmx8zuzpt-mx8zxdq61.jpg",
+        "images/pmx8zuzpt-mx8zxdq62.jpg"
+      ],
+      "img": "images/pmx8zuzpt-mx8zxdq60.jpg",
+      "soldOut": false,
+      "color": "WHITE",
+      "grp": "hardcore-shirt"
+    },
+    {
       "id": "pmx8in110",
       "name": "Men's Black Graphic Back Print Full Sleeve Casual Shirt Category",
       "category": "Men",
@@ -497,5 +522,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-04T05:04:45.975Z"
+  "updated": "2026-12-04T13:05:10.319Z"
 }
