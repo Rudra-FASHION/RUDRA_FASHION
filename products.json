@@ -1,6 +1,75 @@
 {
   "products": [
     {
+      "id": "pmx90nezb",
+      "name": "Unisex Spider Web Print Hoodie Full Sleeve (Lavender)",
+      "category": "Men",
+      "price": 549,
+      "mrp": 719,
+      "desc": "Unisex full sleeve hoodie with red spider web print and eye design on the hood. Drop shoulder fit, kangaroo pocket, drawstring hood. Perfect for winter.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmx90nezb-mx90qrv80.jpg",
+        "images/pmx90nezb-mx90qrv81.jpg",
+        "images/pmx90nezb-mx90qrv82.jpg"
+      ],
+      "img": "images/pmx90nezb-mx90qrv80.jpg",
+      "soldOut": false,
+      "chart": {
+        "head": [
+          "Size",
+          "Length",
+          "Chest",
+          "Shoulder",
+          "Sleeve Open",
+          "Sleeve Length"
+        ],
+        "rows": [
+          [
+            "S",
+            "26",
+            "40",
+            "17",
+            "3.5",
+            "21.5"
+          ],
+          [
+            "M",
+            "27",
+            "42",
+            "18",
+            "4",
+            "22.5"
+          ],
+          [
+            "L",
+            "28",
+            "44",
+            "19",
+            "4",
+            "23.5"
+          ],
+          [
+            "XL",
+            "29",
+            "46",
+            "20",
+            "4.5",
+            "24.5"
+          ]
+        ]
+      },
+      "color": "Lavender",
+      "grp": "spider-hoodie"
+    },
+    {
       "id": "pmx908v5m",
       "name": "Men's Gary Graphic Back Print Full Sleeve Casual Shirt",
       "category": "Men",
@@ -547,5 +616,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-04T13:15:55.783Z"
+  "updated": "2026-12-04T13:28:00.502Z"
 }
