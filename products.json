@@ -120,7 +120,7 @@
     },
     {
       "id": "pmx8zuzpt",
-      "name": "Men's White Graphic Back Print Full Sleeve Casual Shirt",
+      "name": "Men's White Graphic Back Print Full Sleeve Casual Shirt (Group)",
       "category": "Men",
       "price": 549,
       "mrp": 799,
@@ -140,7 +140,7 @@
       ],
       "img": "images/pmx8zuzpt-mx8zxdq60.jpg",
       "soldOut": false,
-      "color": "WHITE",
+      "color": "Group",
       "grp": "hardcore-shirt"
     },
     {
@@ -640,5 +640,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T07:51:42.435Z"
+  "updated": "2026-12-05T07:51:59.617Z"
 }
