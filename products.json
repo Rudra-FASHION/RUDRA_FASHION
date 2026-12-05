@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxadhb1m",
+      "name": "Men’s White Spider Graphic Fleece Oversized Hoodie | Hooded Pullover Sweatshirt",
+      "category": "Men",
+      "price": 549,
+      "mrp": 719,
+      "desc": "Upgrade your streetwear style with this trendy White Spider Graphic Hoodie. Designed for both comfort and a bold look, this hoodie features an eye-catching red",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxadhb1m-mxadjdrx0.jpg",
+        "images/pmxadhb1m-mxadjdrx1.jpg",
+        "images/pmxadhb1m-mxadjdrx2.jpg",
+        "images/pmxadhb1m-mxadjdrx3.jpg"
+      ],
+      "img": "images/pmxadhb1m-mxadjdrx0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxadaxck",
       "name": "Men's Sky Blue Spider Graphic Fleece Pullover Hoodie with Eye-Print Hood & Kanga",
       "category": "Men",
@@ -664,5 +688,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T12:08:31.699Z"
+  "updated": "2026-12-05T12:13:57.143Z"
 }
