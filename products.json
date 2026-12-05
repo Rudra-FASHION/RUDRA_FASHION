@@ -48,7 +48,9 @@
         "images/pmxadaxck-mxadcesc3.jpg"
       ],
       "img": "images/pmxadaxck-mxadcesc0.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "color": "Sky blue",
+      "grp": "spider-hoodie"
     },
     {
       "id": "pmx95kh8a",
@@ -690,5 +692,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T12:15:20.591Z"
+  "updated": "2026-12-05T12:16:03.536Z"
 }
