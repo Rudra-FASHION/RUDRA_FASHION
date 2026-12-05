@@ -1,5 +1,6 @@
 /* Rudra Fashion: "Install app" (home screen icon). Shows only when the browser allows it. */
 (function () {
+   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) return;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), K = "rf_ia";
   let dp = null, pill = null, link = null, tip = null;
