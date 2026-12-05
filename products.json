@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxadaxck",
+      "name": "Men's Sky Blue Spider Graphic Fleece Pullover Hoodie with Eye-Print Hood & Kanga",
+      "category": "Men",
+      "price": 549,
+      "mrp": 719,
+      "desc": "Elevate your winter streetwear game with this stylish light blue spider-graphic hoodie. Crafted from soft, warm fleece fabric, it features a bold red spider-web",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxadaxck-mxadcesc0.jpg",
+        "images/pmxadaxck-mxadcesc1.jpg",
+        "images/pmxadaxck-mxadcesc2.jpg",
+        "images/pmxadaxck-mxadcesc3.jpg"
+      ],
+      "img": "images/pmxadaxck-mxadcesc0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmx95kh8a",
       "name": "Women's Vintage Car Print Oversized T-Shirt & Wide-Leg Track Pant Set Grey  Black)",
       "category": "Women",
@@ -640,5 +664,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T08:08:35.929Z"
+  "updated": "2026-12-05T12:08:31.699Z"
 }
