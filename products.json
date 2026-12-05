@@ -173,7 +173,7 @@
       "name": "Jet Black Wide-Leg Relaxed Baggy Denim Jeans",
       "category": "Men",
       "price": 429,
-      "mrp": 449,
+      "mrp": 0,
       "desc": "Jet Black Wide-Leg Baggy Jeans 🖤\nClean, solid black denim with a relaxed baggy fall and durable everyday comfort. Easy to pair with any oversized tee and sneak",
       "sizes": [
         "28",
@@ -640,5 +640,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T07:52:27.745Z"
+  "updated": "2026-12-05T07:54:02.305Z"
 }
