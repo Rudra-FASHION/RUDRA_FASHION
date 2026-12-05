@@ -145,7 +145,7 @@
     },
     {
       "id": "pmx8in110",
-      "name": "Men's Black Graphic Back Print Full Sleeve Casual Shirt",
+      "name": "Men's Black Graphic Back Print Full Sleeve Casual Shirt (group)",
       "category": "Men",
       "price": 549,
       "mrp": 799,
@@ -165,7 +165,7 @@
       ],
       "img": "images/pmx8in110-mx8irmlw0.jpg",
       "soldOut": false,
-      "color": "Black",
+      "color": "group",
       "grp": "hardcore-shirt"
     },
     {
@@ -640,5 +640,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T07:51:13.109Z"
+  "updated": "2026-12-05T07:51:42.435Z"
 }
