@@ -2,7 +2,7 @@
 (function () {
   const R = window.RF; if (!R) return;
   const { S, $, esc } = R;
-  const host = $("#pfSizes"), LIST = ["T-shirt", "Shirt", "Jeans", "Track pants", "Co-ord set", "Kurti", "Crop top", "Tank top", "Other"];
+  const host = $("#pfSizes"), LIST = ["Hoodie", "Sweatshirt", "Jacket", "T-shirt", "Shirt", "Jeans", "Track pants", "Co-ord set", "Kurti", "Crop top", "Tank top", "Other"];
   if (!host) return;
   const box = document.createElement("div"); box.className = "field";
   box.innerHTML = `<label for="pfSub">Kapde ka type (home par chhote box me dikhega)</label><select id="pfSub"><option value="">Auto (naam se pehchano)</option>${LIST.map(s => `<option>${esc(s)}</option>`).join("")}</select>`;
