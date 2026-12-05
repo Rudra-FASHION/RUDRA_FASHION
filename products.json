@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmxag896l",
+      "name": "Women's Beige \"Coffee Break\" Cute Bear Graphic Fleece Sweatshirt – Round Neck Wi",
+      "category": "Women",
+      "price": 349,
+      "mrp": 699,
+      "desc": "Stay cozy and stylish all season with this Beige \"Coffee Break\" Bear Sweatshirt. Crafted from soft, warm fleece fabric, this round-neck pullover offers a relaxe",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxag896l-mxagavua0.jpg",
+        "images/pmxag896l-mxagavua1.jpg",
+        "images/pmxag896l-mxagavua2.jpg",
+        "images/pmxag896l-mxagavua3.jpg",
+        "images/pmxag896l-mxagavua4.jpg",
+        "images/pmxag896l-mxagavua5.jpg"
+      ],
+      "img": "images/pmxag896l-mxagavua0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxafqxf0",
       "name": "1. Men's \"Gangster's Evolution\" Back Graphic Printed Black Oversized Pullover Ho",
       "category": "Men",
@@ -804,5 +830,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T13:18:01.375Z"
+  "updated": "2026-12-05T13:31:27.013Z"
 }
