@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxafqxf0",
+      "name": "1. Men's \"Gangster's Evolution\" Back Graphic Printed Black Oversized Pullover Ho",
+      "category": "Men",
+      "price": 499,
+      "mrp": 799,
+      "desc": "Designed for those who play by their own rules, this black pullover hoodie features an eye-catching front chest logo and a statement-making oversized back graph",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxafqxf0-mxaftquo0.jpg",
+        "images/pmxafqxf0-mxaftquo1.jpg",
+        "images/pmxafqxf0-mxaftquo2.jpg",
+        "images/pmxafqxf0-mxaftquo3.jpg"
+      ],
+      "img": "images/pmxafqxf0-mxaftquo0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxadhb1m",
       "name": "Men’s White Spider Graphic Fleece Oversized Hoodie | Hooded Pullover Sweatshirt",
       "category": "Men",
@@ -780,5 +804,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T12:17:09.891Z"
+  "updated": "2026-12-05T13:18:01.375Z"
 }
