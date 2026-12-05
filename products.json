@@ -22,7 +22,9 @@
         "images/pmxadhb1m-mxadjdrx3.jpg"
       ],
       "img": "images/pmxadhb1m-mxadjdrx0.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "color": "WHITE",
+      "grp": "spider-hoodie"
     },
     {
       "id": "pmxadaxck",
@@ -688,5 +690,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T12:13:57.143Z"
+  "updated": "2026-12-05T12:15:20.591Z"
 }
