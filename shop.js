@@ -2,11 +2,14 @@
 (function () {
   "use strict";
   if (typeof renderProducts !== "function" || typeof products === "undefined") return;
-  var LIST = ["T-shirt", "Shirt", "Jeans", "Track pants", "Co-ord set", "Kurti", "Crop top", "Tank top", "Other"];
+  var LIST = ["Hoodie", "Sweatshirt", "Jacket", "T-shirt", "Shirt", "Jeans", "Track pants", "Co-ord set", "Kurti", "Crop top", "Tank top", "Other"];
   window.RF_SUBS = LIST;
   function subOf(p) {
     if (p.sub && LIST.indexOf(p.sub) > -1) return p.sub;
     var n = String(p.name || "").toLowerCase();
+    if (/hood/.test(n)) return "Hoodie";
+    if (/sweatshirt|sweater|pullover/.test(n)) return "Sweatshirt";
+    if (/jacket|bomber|puffer/.test(n)) return "Jacket";
     if (/co-?ord|combo|\bset\b/.test(n)) return "Co-ord set";
     if (/crop/.test(n)) return "Crop top";
     if (/tank/.test(n)) return "Tank top";
