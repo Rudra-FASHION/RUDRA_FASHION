@@ -23,6 +23,50 @@
       ],
       "img": "images/pmxadhb1m-mxadjdrx0.jpg",
       "soldOut": false,
+      "chart": {
+        "head": [
+          "Size",
+          "Length",
+          "Chest",
+          "Shoulder",
+          "Sleeve Open",
+          "Sleeve Length"
+        ],
+        "rows": [
+          [
+            "S",
+            "26",
+            "40",
+            "17",
+            "3.5",
+            "21.5"
+          ],
+          [
+            "M",
+            "27",
+            "42",
+            "18",
+            "4",
+            "22.5"
+          ],
+          [
+            "L",
+            "28",
+            "44",
+            "19",
+            "4",
+            "23.5"
+          ],
+          [
+            "XL",
+            "29",
+            "46",
+            "20",
+            "4.5",
+            "24.5"
+          ]
+        ]
+      },
       "color": "WHITE",
       "grp": "spider-hoodie"
     },
@@ -692,5 +736,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T12:16:40.663Z"
+  "updated": "2026-12-05T12:16:59.631Z"
 }
