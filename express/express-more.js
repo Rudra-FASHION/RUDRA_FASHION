@@ -67,4 +67,12 @@ new MutationObserver(() => {
 }).observe(document.body, { childList: true });
 
 /* bottom tabs */
-
+const badge = h("em");
+const tab = (cls, icon, label, fn, extra) => h("button", { type: "button", class: cls, onclick: fn }, h("i", null, icon), label, extra);
+const nav = h("nav", { class: "tabs", "aria-label": "Main menu" },
+  tab("home", "🏠", "Home", () => { A.closeSheet(); window.scrollTo({ top: 0, behavior: "smooth" }); }),
+  tab("", "♡", "Saved", saved), tab("", "🧾", "Orders", orders), tab("", "🛍️", "Bag", () => A.bag(), badge));
+document.body.append(nav);
+const upd = () => { const n = ls.get("rx-cart", []).reduce((s, l) => s + (l.qty || 0), 0); badge.textContent = n ? n : ""; };
+document.addEventListener("rx:cart", upd); upd();
+})();
