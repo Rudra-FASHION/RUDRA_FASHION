@@ -1,0 +1,199 @@
+/* Roydax Express: quick local delivery app. Separate from the Rudra Fashion website. */
+(function () {
+"use strict";
+const C = {
+  wa: "919251073424",                       // order WhatsApp number (country code first)
+  upi: "BHARATPE2O0U0F9X3V74933@unitype",   // shop UPI ID
+  shop: "Roydax Collection",
+  fee: 30,                                  // delivery charge in Rs
+  freeAbove: 999,                           // free delivery from this bag value
+  eta: "30 to 45 min",
+  city: "Jaipur",
+  areas: { "302020": "Mansarovar" }         // pincode: area name we deliver to
+};
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const h = (t, a, ...k) => {
+  const e = document.createElement(t);
+  for (const x in a || {}) { const v = a[x];
+    if (x === "class") e.className = v;
+    else if (x.slice(0, 2) === "on") e.addEventListener(x.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(x, v === true ? "" : v); }
+  k.flat(9).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+};
+let P = [], cart = ls.get("rx-cart", []), name = ls.get("rx-name", ""), pin = ls.get("rx-pin", ""), cust = ls.get("rx-cust", { phone: "", addr: "" }), cat = "All", q = "";
+const area = () => C.areas[pin] || "";
+const out = p => p.sold || p.qty <= 0;
+const have = id => cart.filter(l => l.id === id).reduce((s, l) => s + l.qty, 0);
+const lines = () => cart.map(l => ({ ...l, p: P.find(x => x.id === l.id) })).filter(l => l.p);
+const sub = () => lines().reduce((s, l) => s + l.p.price * l.qty, 0);
+const fee = () => sub() === 0 || sub() >= C.freeAbove ? 0 : C.fee;
+const total = () => sub() + fee();
+const count = () => lines().reduce((s, l) => s + l.qty, 0);
+let tt = 0;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+let sheetEl = null;
+function openSheet(content, lock) {
+  closeSheet();
+  const ov = h("div", { class: "ov", onclick: e => { if (e.target === ov && !lock) closeSheet(); } }, h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, content));
+  document.body.append(ov); document.documentElement.classList.add("lock"); sheetEl = ov;
+  requestAnimationFrame(() => ov.classList.add("on"));
+  return ov;
+}
+function closeSheet() { if (sheetEl) { sheetEl.remove(); sheetEl = null; } document.documentElement.classList.remove("lock"); }
+const xbtn = () => h("button", { class: "x", type: "button", "aria-label": "Close", onclick: closeSheet }, "✕");
+const saveCart = () => { cart = cart.filter(l => l.qty > 0); ls.set("rx-cart", cart); renderBar(); };
+
+/* data */
+async function load() {
+  let cat0 = {}, st = {};
+  try { cat0 = await (await fetch("../products.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
+  try { st = await (await fetch("stock.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
+  const items = st.items || {};
+  P = (cat0.products || []).filter(p => items[p.id] && p.category !== "Kids").map(p => {
+    const s = items[p.id], imgs = (Array.isArray(p.images) && p.images.length ? p.images : [p.img]).filter(Boolean);
+    return { id: p.id, name: p.name, cat: p.category, price: +(s.price || p.price), mrp: +p.mrp || 0,
+      sizes: Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Free size"], imgs: imgs.map(u => "../" + u),
+      qty: s.qty == null ? 99 : +s.qty, desc: p.desc || "", sold: p.soldOut === true };
+  });
+  cart = cart.filter(l => P.some(p => p.id === l.id));
+  render();
+}
+
+/* header */
+function renderTop() {
+  const ok = !!area();
+  $("#etaT").textContent = !pin ? "Delivery in " + C.eta : ok ? "Delivering in " + C.eta : "Not delivering here yet";
+  $("#locBtn").textContent = !pin ? "Set delivery pincode" : ok ? area() + ", " + C.city + " · " + pin : pin + " · outside our area";
+  $("#hi").textContent = name ? "Hi, " + name : "";
+  const n = $("#note");
+  n.hidden = !pin || ok; n.className = "note";
+  n.textContent = pin && !ok ? "We deliver only in " + Object.values(C.areas).join(", ") + " for now. You can look around, but ordering opens when we reach your area." : "";
+}
+function renderCats() {
+  const box = $("#cats"); box.textContent = "";
+  ["All", "Men", "Women"].forEach(c => box.append(h("button", { type: "button", class: c === cat ? "on" : "", onclick: () => { cat = c; renderCats(); renderGrid(); } }, c)));
+}
+function renderGrid() {
+  const g = $("#grid"); g.textContent = "";
+  const t = q.trim().toLowerCase();
+  const list = P.filter(p => (cat === "All" || p.cat === cat) && (!t || (p.name + " " + p.cat).toLowerCase().includes(t)));
+  if (!list.length) { g.append(h("p", { class: "empty" }, P.length ? "Nothing found. Try another word." : "Our shop stock is being updated. Please check again soon.")); return; }
+  list.forEach(p => {
+    const off = p.mrp > p.price ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
+    g.append(h("div", { class: "card" + (out(p) ? " out" : "") },
+      h("button", { class: "ph", type: "button", "aria-label": p.name, onclick: () => product(p) }, h("img", { src: p.imgs[0], alt: "", loading: "lazy" }), off ? h("span", { class: "off" }, off + "% OFF") : null),
+      h("div", { class: "in" }, h("h3", null, p.name), h("div", { class: "pr" }, h("b", null, inr(p.price)), p.mrp > p.price ? h("s", null, inr(p.mrp)) : null),
+        h("button", { class: "add", type: "button", disabled: out(p), onclick: () => product(p) }, out(p) ? "OUT OF STOCK" : "ADD"))));
+  });
+}
+function renderBar() {
+  const b = $("#bar"), n = count();
+  b.hidden = n === 0; b.textContent = "";
+  if (!n) return;
+  b.append(h("span", null, n + (n > 1 ? " items" : " item") + " · " + inr(sub()), h("small", null, fee() ? "+ " + inr(fee()) + " delivery" : "Free delivery")), h("button", { class: "btn", type: "button", onclick: bag }, "View bag ›"));
+}
+function render() { renderTop(); renderCats(); renderGrid(); renderBar(); }
+
+/* product sheet */
+function product(p) {
+  if (out(p)) { toast("Out of stock"); return; }
+  let size = p.sizes.length === 1 ? p.sizes[0] : "";
+  const szBox = h("div", { class: "sz" });
+  const addBtn = h("button", { class: "btn green", type: "button", style: "width:100%" });
+  const paint = () => { szBox.textContent = ""; p.sizes.forEach(s => szBox.append(h("button", { type: "button", class: s === size ? "on" : "", onclick: () => { size = s; paint(); } }, s))); addBtn.textContent = size ? "Add to bag · " + inr(p.price) : "Choose a size"; };
+  addBtn.addEventListener("click", () => {
+    if (!size) { toast("Please choose a size"); return; }
+    if (have(p.id) + 1 > p.qty) { toast("Only " + p.qty + " left in stock"); return; }
+    const l = cart.find(x => x.id === p.id && x.size === size); if (l) l.qty++; else cart.push({ id: p.id, size, qty: 1 });
+    saveCart(); closeSheet(); toast("Added to bag");
+  });
+  paint();
+  openSheet([xbtn(), h("div", { class: "gal" }, p.imgs.map(u => h("img", { src: u, alt: "" }))), h("h2", null, p.name),
+    h("div", { class: "pr" }, h("b", { style: "font-size:20px" }, inr(p.price)), p.mrp > p.price ? h("s", null, inr(p.mrp)) : null),
+    h("p", { style: "margin-top:10px;font-weight:700;color:var(--ink)" }, "Size"), szBox, addBtn, h("p", { class: "desc", style: "margin-top:12px" }, p.desc)]);
+}
+
+/* bag and order */
+let pay = "COD";
+function bag() {
+  const box = h("div"), bill = h("div", { class: "bill" }), lns = h("div");
+  const err = h("p", { class: "err" }), pbox = h("div", { class: "pay" }), go = h("button", { class: "btn green", type: "button", style: "width:100%" });
+  const ph = h("input", { id: "cph", type: "tel", inputmode: "numeric", maxlength: "10", placeholder: "10-digit mobile number", autocomplete: "tel", value: cust.phone });
+  const ad = h("input", { id: "cad", type: "text", placeholder: "Flat / house no, building, street, landmark", autocomplete: "street-address", value: cust.addr });
+  const paint = () => {
+    lns.textContent = "";
+    lines().forEach(l => lns.append(h("div", { class: "ln" }, h("img", { src: l.p.imgs[0], alt: "" }),
+      h("div", null, h("b", null, l.p.name), h("small", null, "Size " + l.size + " · " + inr(l.p.price))),
+      h("div", { class: "step" }, h("button", { type: "button", "aria-label": "Less", onclick: () => chg(l, -1) }, "−"), h("span", null, l.qty), h("button", { type: "button", "aria-label": "More", onclick: () => chg(l, 1) }, "+")))));
+    bill.textContent = "";
+    bill.append(h("div", null, h("span", null, "Items"), h("span", null, inr(sub()))), h("div", null, h("span", null, "Delivery"), h("span", null, fee() ? inr(fee()) : "Free")), h("div", { class: "t" }, h("span", null, "To pay"), h("span", null, inr(total()))));
+    pbox.textContent = "";
+    [["COD", "Cash on delivery", "Or pay rider by UPI QR"], ["UPI", "Pay by UPI now", "PhonePe, GPay, Paytm"]].forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
+    go.textContent = pay === "UPI" ? "Pay " + inr(total()) + " and order" : "Place order · " + inr(total());
+    go.disabled = !area() || count() === 0;
+  };
+  const chg = (l, d) => { const p = l.p; if (d > 0 && have(p.id) + 1 > p.qty) { toast("Only " + p.qty + " left in stock"); return; } l.qty += d; cart = cart.filter(x => x.qty > 0); ls.set("rx-cart", cart); renderBar(); if (!cart.length) { closeSheet(); return; } paint(); };
+  go.addEventListener("click", () => {
+    const phone = ph.value.replace(/\D/g, ""), addr = ad.value.trim();
+    if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = "Enter a valid 10-digit mobile number."; ph.focus(); return; }
+    if (addr.length < 10) { err.textContent = "Please enter your full address with landmark."; ad.focus(); return; }
+    err.textContent = ""; cust = { phone, addr }; ls.set("rx-cust", cust);
+    pay === "UPI" ? upi() : send("COD");
+  });
+  paint();
+  box.append(xbtn(), h("h2", null, "Your bag"), h("p", null, area() ? "Delivering to " + area() + ", " + C.city + " · " + pin + " in " + C.eta : "Please set a pincode we deliver to."), lns, bill,
+    h("label", { class: "fld" }, h("span", null, "Mobile number"), ph), h("label", { class: "fld" }, h("span", null, "Full address"), ad), h("p", { style: "margin:6px 0 4px;font-weight:700;color:var(--ink)" }, "Payment"), pbox, err, go);
+  openSheet(box);
+}
+function upi() {
+  const id = newId(), url = "upi://pay?pa=" + encodeURIComponent(C.upi) + "&pn=" + encodeURIComponent(C.shop) + "&am=" + total() + "&cu=INR&tn=" + encodeURIComponent("Order " + id);
+  openSheet([xbtn(), h("h2", null, "Pay " + inr(total())), h("p", null, "Step 1: pay with any UPI app. Step 2: come back here and send your order."),
+    h("a", { class: "btn green", href: url, style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:8px 0" }, "Open UPI app and pay " + inr(total())),
+    h("p", { class: "center" }, "UPI ID: ", h("span", { class: "mono" }, C.upi)),
+    h("button", { class: "btn", type: "button", style: "width:100%;margin-top:8px", onclick: () => send("UPI", id) }, "I have paid, send my order"),
+    h("p", { class: "center", style: "margin-top:10px;font-size:12px" }, "Send the payment screenshot on WhatsApp after this.")]);
+}
+const newId = () => "RX" + Date.now().toString(36).toUpperCase().slice(-6);
+function send(mode, id) {
+  id = id || newId();
+  const rows = lines().map((l, i) => (i + 1) + ". " + l.p.name + " (Size " + l.size + ") x" + l.qty + " - " + inr(l.p.price * l.qty)).join("\n");
+  const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery (rider shows UPI QR)") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")";
+  const url = "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(msg);
+  cart = []; ls.set("rx-cart", cart); renderBar();
+  openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, "Almost done" + (name ? ", " + name : "")), h("p", { class: "center" }, "Press send in WhatsApp to confirm. Order ID: " + id),
+    h("a", { class: "btn green", href: url, target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0" }, "Open WhatsApp and send"),
+    h("button", { class: "btn ghost", type: "button", style: "width:100%", onclick: closeSheet }, "Back to shopping")], true);
+  try { window.open(url, "_blank", "noopener"); } catch (e) {}
+}
+
+/* first open: name and pincode */
+function welcome(first) {
+  const nm = h("input", { id: "wn", type: "text", maxlength: "20", autocomplete: "given-name", placeholder: "For example: Rahul", value: name });
+  const pn = h("input", { id: "wp", type: "text", inputmode: "numeric", maxlength: "6", autocomplete: "postal-code", placeholder: "6-digit pincode", value: pin });
+  const er = h("p", { class: "err" });
+  const f = h("form", { novalidate: true, onsubmit: e => {
+    e.preventDefault();
+    const n = nm.value.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, 20).replace(/(^|\s)\S/g, c => c.toUpperCase());
+    const z = pn.value.replace(/\D/g, "");
+    if (!n) { er.textContent = "Please enter your name to continue."; nm.focus(); return; }
+    if (z.length !== 6) { er.textContent = "Enter your 6-digit pincode."; pn.focus(); return; }
+    name = n; pin = z; ls.set("rx-name", n); ls.set("rx-pin", z); closeSheet(); render();
+    toast(area() ? "Delivering to " + area() + " in " + C.eta : "We do not deliver to " + z + " yet");
+  } },
+  h("label", { class: "fld" }, h("span", null, "Your name"), nm), h("label", { class: "fld" }, h("span", null, "Delivery pincode"), pn), er,
+  h("button", { class: "btn green", type: "submit", style: "width:100%;margin-top:8px" }, first ? "Start shopping" : "Save"));
+  openSheet([first ? null : xbtn(), h("div", { class: "big" }, first ? "🛍️" : "📍"), h("h2", { class: "center" }, first ? "Welcome to Roydax Express" : "Change details"), h("p", { class: "center" }, "Clothes at your door in " + C.eta + "."), f], first);
+}
+
+$("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
+$("#locBtn").addEventListener("click", () => welcome(false));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+render(); load();
+if (!name || !pin) welcome(true);
+})();
