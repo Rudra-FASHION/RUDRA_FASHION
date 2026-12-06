@@ -178,8 +178,8 @@ const newId = () => "RX" + Date.now().toString(36).toUpperCase().slice(-6);
 function send(mode, id) {
   id = id || newId();
   const rows = lines().map((l, i) => (i + 1) + ". " + l.p.name + " (Size " + l.size + ") x" + l.qty + " - " + inr(l.p.price * l.qty)).join("\n");
-  
-  con  const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery (rider shows UPI QR)") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")" + (geo() ? "\nMap: https://maps.google.com/?q=" + geo().lat + "," + geo().lng : "");st url = "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(msg);
+   const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery (rider shows UPI QR)") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")" + (geo() ? "\nMap: https://maps.google.com/?q=" + geo().lat + "," + geo().lng : "");
+  const url = "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(msg);
   const ords = ls.get("rx-orders", []); ords.unshift({ id, t: Date.now(), total: total(), mode, items: lines().map(l => l.p.name + " (" + l.size + ") x" + l.qty) }); ls.set("rx-orders", ords.slice(0, 20));
   cart = []; ls.set("rx-cart", cart); renderBar();
   openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, "Almost done" + (name ? ", " + name : "")), h("p", { class: "center" }, "Press send in WhatsApp to confirm. Order ID: " + id),
