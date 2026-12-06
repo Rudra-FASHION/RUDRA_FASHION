@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmxbk6wil",
+      "name": "Stylish Grey Printed Fleece Hooded Pullover Sweatshirt",
+      "category": "Men",
+      "price": 549,
+      "mrp": 799,
+      "desc": "Upgrade your winter wardrobe with this trendy and comfortable Grey Printed Hooded Sweatshirt. Crafted from soft and warm Fleece fabric, this pullover is designe",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxbk6wil-mxbk9d2u0.jpg",
+        "images/pmxbk6wil-mxbk9d2u1.jpg",
+        "images/pmxbk6wil-mxbk9d2u2.jpg",
+        "images/pmxbk6wil-mxbk9d2u3.jpg"
+      ],
+      "img": "images/pmxbk6wil-mxbk9d2u0.jpg",
+      "soldOut": false,
+      "color": "Grey",
+      "grp": "hoddi"
+    },
+    {
       "id": "pmxbk1ymt",
       "name": "Stylish BLACK Printed Fleece Hooded Pullover Sweatshirt with Kangaroo",
       "category": "Men",
@@ -854,5 +880,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-06T08:07:43.486Z"
+  "updated": "2026-12-06T08:09:57.701Z"
 }
