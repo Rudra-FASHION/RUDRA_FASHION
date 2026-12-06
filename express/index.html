@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roydax Express</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1a2b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="../icons/express-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-express.png">
+<link rel="stylesheet" href="express.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div class="eta"><b id="etaT">Delivery in 30 to 45 min</b><button id="locBtn" type="button">Set delivery pincode</button></div>
+    <div class="hi" id="hi"></div>
+  </div>
+  <label class="search"><span aria-hidden="true">&#9906;</span><input id="q" type="search" placeholder="Search hoodie, shirt, kurti" autocomplete="off" aria-label="Search"></label>
+</header>
+<nav class="cats" id="cats" aria-label="Categories"></nav>
+<main>
+  <div class="note" id="note" hidden></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+<div class="bar" id="bar" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="express.js?v=1"></script>
+</body>
+</html>
