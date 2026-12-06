@@ -33,14 +33,38 @@ function orders() {
       h("small", null, new Date(x.t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " · " + (x.mode === "UPI" ? "UPI" : "Cash on delivery")),
       h("ul", null, x.items.map(i => h("li", null, i))))) : h("p", null, "No orders yet.")]);
 }
+/* use my location: checks the distance to our shop and fills the pincode */
+const KM = (a, b, c, d) => { const r = x => x * Math.PI / 180, k = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(k)); };
+function gpsButton(wp) {
+  const msg = h("p", { class: "gmsg" });
+  const btn = h("button", { type: "button", class: "btn ghost", style: "width:100%" }, "📍 Use my current location");
+  btn.addEventListener("click", () => {
+    if (!navigator.geolocation) { msg.textContent = "Location is not available on this phone. Please type your pincode."; return; }
+    btn.disabled = true; msg.textContent = "Finding your location...";
+    navigator.geolocation.getCurrentPosition(async pos => {
+      const lat = +pos.coords.latitude.toFixed(5), lng = +pos.coords.longitude.toFixed(5), S = A.shop, km = KM(lat, lng, S.lat, S.lng);
+      let z = "", place = "";
+      try {
+        const ac = new AbortController(); setTimeout(() => ac.abort(), 8000);
+        const j = await (await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=en&lat=" + lat + "&lon=" + lng, { signal: ac.signal })).json();
+        const a = j.address || {};
+        z = String(a.postcode || "").replace(/\D/g, "").slice(0, 6); place = a.suburb || a.neighbourhood || a.city_district || a.village || a.town || "";
+      } catch (e) {}
+      ls.set("rx-geo", { lat, lng, km: +km.toFixed(1), pin: z, place });
+      if (z) wp.value = z;
+      msg.textContent = (km <= S.km ? "You are " + km.toFixed(1) + " km from our shop. We can deliver to you." : "You are " + km.toFixed(1) + " km from our shop. This is outside our delivery area for now.") + (z ? "" : " Please type your pincode.");
+      btn.disabled = false;
+    }, err => { msg.textContent = err.code === 1 ? "Location permission is off. Please allow it, or type your pincode." : "Could not get your location. Please type your pincode."; btn.disabled = false; }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+  return [btn, msg, h("p", { class: "gnote" }, "Your location is used only to check delivery and help the rider find you.")];
+}
+new MutationObserver(() => {
+  const wp = document.getElementById("wp");
+  if (!wp || wp.dataset.gps) return;
+  wp.dataset.gps = "1";
+  wp.closest("label").after(...gpsButton(wp));
+  wp.closest("form").addEventListener("submit", () => { const g = ls.get("rx-geo", null); if (g && !g.pin) { g.pin = wp.value.replace(/\D/g, ""); ls.set("rx-geo", g); } }, true);
+}).observe(document.body, { childList: true });
 
 /* bottom tabs */
-const badge = h("em");
-const tab = (cls, icon, label, fn, extra) => h("button", { type: "button", class: cls, onclick: fn }, h("i", null, icon), label, extra);
-const nav = h("nav", { class: "tabs", "aria-label": "Main menu" },
-  tab("home", "🏠", "Home", () => { A.closeSheet(); window.scrollTo({ top: 0, behavior: "smooth" }); }),
-  tab("", "♡", "Saved", saved), tab("", "🧾", "Orders", orders), tab("", "🛍️", "Bag", () => A.bag(), badge));
-document.body.append(nav);
-const upd = () => { const n = ls.get("rx-cart", []).reduce((s, l) => s + (l.qty || 0), 0); badge.textContent = n ? n : ""; };
-document.addEventListener("rx:cart", upd); upd();
-})();
+
