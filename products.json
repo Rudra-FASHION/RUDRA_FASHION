@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxbk1ymt",
+      "name": "Stylish BLACK Printed Fleece Hooded Pullover Sweatshirt with Kangaroo",
+      "category": "Men",
+      "price": 549,
+      "mrp": 779,
+      "desc": "Upgrade your winter wardrobe with this trendy and comfortable Grey Printed Hooded Sweatshirt. Crafted from soft and warm Fleece fabric, this pullover is designe",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxbk1ymt-mxbk5w250.jpg",
+        "images/pmxbk1ymt-mxbk5w251.jpg",
+        "images/pmxbk1ymt-mxbk5w252.jpg",
+        "images/pmxbk1ymt-mxbk5w253.jpg"
+      ],
+      "img": "images/pmxbk1ymt-mxbk5w250.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxag896l",
       "name": "Women's Beige \"Coffee Break\" Cute Bear Graphic Fleece Sweatshirt – Round Neck Wi",
       "category": "Women",
@@ -830,5 +854,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-05T13:31:27.013Z"
+  "updated": "2026-12-06T08:07:16.442Z"
 }
