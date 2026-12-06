@@ -116,12 +116,12 @@
       "type": "tee",
       "tone": "#d8d0c0",
       "images": [
-        "images/pmxadhb1m-mxadjdrx0.jpg",
         "images/pmxadhb1m-mxadjdrx1.jpg",
+        "images/pmxadhb1m-mxadjdrx0.jpg",
         "images/pmxadhb1m-mxadjdrx2.jpg",
         "images/pmxadhb1m-mxadjdrx3.jpg"
       ],
-      "img": "images/pmxadhb1m-mxadjdrx0.jpg",
+      "img": "images/pmxadhb1m-mxadjdrx1.jpg",
       "soldOut": false,
       "chart": {
         "head": [
@@ -880,5 +880,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-06T08:09:57.701Z"
+  "updated": "2026-12-06T14:24:42.233Z"
 }
