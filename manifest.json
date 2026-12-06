@@ -3,7 +3,7 @@
   "name": "Rudra Fashion",
   "short_name": "Rudra Fashion",
   "description": "Men and women clothing at honest prices. Free delivery above Rs 699, cash on delivery.",
-  "start_url": "./?src=app",
+    "start_url": "index.html?src=app",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
