@@ -1,0 +1,17 @@
+{
+  "id": "express.html",
+  "name": "Roydax Express",
+  "short_name": "Roydax Express",
+  "description": "Quick local delivery of men and women clothing from Roydax Collection.",
+  "start_url": "express.html?src=app",
+  "scope": "./express.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1a2b",
+  "theme_color": "#0f1a2b",
+  "icons": [
+    { "src": "icons/express-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/express-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/express-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
