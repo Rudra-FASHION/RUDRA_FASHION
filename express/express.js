@@ -9,6 +9,7 @@ const C = {
   freeAbove: 999,                           // free delivery from this bag value
   eta: "30 to 45 min",
   city: "Jaipur",
+  hours: [10, 21],                          // shop open hour and close hour (24h, India time)
   areas: { "302020": "Mansarovar" }         // pincode: area name we deliver to
 };
 const $ = s => document.querySelector(s);
@@ -35,6 +36,12 @@ const sub = () => lines().reduce((s, l) => s + l.p.price * l.qty, 0);
 const fee = () => sub() === 0 || sub() >= C.freeAbove ? 0 : C.fee;
 const total = () => sub() + fee();
 const count = () => lines().reduce((s, l) => s + l.qty, 0);
+let closed = false, closedNote = "";
+const nowH = () => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()); const g = t => +p.find(x => x.type === t).value; return g("hour") % 24 + g("minute") / 60; };
+const isOpen = () => !closed && nowH() >= C.hours[0] && nowH() < C.hours[1];
+const hr12 = n => (n % 12 || 12) + (n < 12 ? " AM" : " PM");
+const closedMsg = () => closedNote || "Shop is closed now. We open at " + hr12(C.hours[0]) + ".";
+const wish = () => ls.get("rx-wish", []);
 let tt = 0;
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
 let sheetEl = null;
@@ -54,7 +61,7 @@ async function load() {
   let cat0 = {}, st = {};
   try { cat0 = await (await fetch("../products.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
   try { st = await (await fetch("stock.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
-  const items = st.items || {};
+  const items = st.items || {}; closed = st.closed === true; closedNote = String(st.note || "").slice(0, 120);
   P = (cat0.products || []).filter(p => items[p.id] && p.category !== "Kids").map(p => {
     const s = items[p.id], imgs = (Array.isArray(p.images) && p.images.length ? p.images : [p.img]).filter(Boolean);
     return { id: p.id, name: p.name, cat: p.category, price: +(s.price || p.price), mrp: +p.mrp || 0,
@@ -72,8 +79,9 @@ function renderTop() {
   $("#locBtn").textContent = !pin ? "Set delivery pincode" : ok ? area() + ", " + C.city + " · " + pin : pin + " · outside our area";
   $("#hi").textContent = name ? "Hi, " + name : "";
   const n = $("#note");
-  n.hidden = !pin || ok; n.className = "note";
-  n.textContent = pin && !ok ? "We deliver only in " + Object.values(C.areas).join(", ") + " for now. You can look around, but ordering opens when we reach your area." : "";
+  const op = isOpen();
+  n.hidden = op && (!pin || ok); n.className = "note";
+  n.textContent = !op ? closedMsg() + " You can still look around." : pin && !ok ? "We deliver only in " + Object.values(C.areas).join(", ") + " for now. You can look around, but ordering opens when we reach your area." : "";
 }
 function renderCats() {
   const box = $("#cats"); box.textContent = "";
@@ -86,7 +94,10 @@ function renderGrid() {
   if (!list.length) { g.append(h("p", { class: "empty" }, P.length ? "Nothing found. Try another word." : "Our shop stock is being updated. Please check again soon.")); return; }
   list.forEach(p => {
     const off = p.mrp > p.price ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
+    const on = wish().includes(p.id);
+    const hb = h("button", { class: "wish" + (on ? " on" : ""), type: "button", "aria-label": "Save item", onclick: e => { e.stopPropagation(); const w = wish(), i = w.indexOf(p.id); i < 0 ? w.push(p.id) : w.splice(i, 1); ls.set("rx-wish", w); hb.classList.toggle("on", i < 0); hb.textContent = i < 0 ? "♥" : "♡"; toast(i < 0 ? "Saved" : "Removed from saved"); } }, on ? "♥" : "♡");
     g.append(h("div", { class: "card" + (out(p) ? " out" : "") },
+      hb,
       h("button", { class: "ph", type: "button", "aria-label": p.name, onclick: () => product(p) }, h("img", { src: p.imgs[0], alt: "", loading: "lazy" }), off ? h("span", { class: "off" }, off + "% OFF") : null),
       h("div", { class: "in" }, h("h3", null, p.name), h("div", { class: "pr" }, h("b", null, inr(p.price)), p.mrp > p.price ? h("s", null, inr(p.mrp)) : null),
         h("button", { class: "add", type: "button", disabled: out(p), onclick: () => product(p) }, out(p) ? "OUT OF STOCK" : "ADD"))));
@@ -94,6 +105,7 @@ function renderGrid() {
 }
 function renderBar() {
   const b = $("#bar"), n = count();
+  document.dispatchEvent(new Event("rx:cart"));
   b.hidden = n === 0; b.textContent = "";
   if (!n) return;
   b.append(h("span", null, n + (n > 1 ? " items" : " item") + " · " + inr(sub()), h("small", null, fee() ? "+ " + inr(fee()) + " delivery" : "Free delivery")), h("button", { class: "btn", type: "button", onclick: bag }, "View bag ›"));
@@ -122,6 +134,7 @@ function product(p) {
 /* bag and order */
 let pay = "COD";
 function bag() {
+  if (!count()) { toast("Your bag is empty"); return; }
   const box = h("div"), bill = h("div", { class: "bill" }), lns = h("div");
   const err = h("p", { class: "err" }), pbox = h("div", { class: "pay" }), go = h("button", { class: "btn green", type: "button", style: "width:100%" });
   const ph = h("input", { id: "cph", type: "tel", inputmode: "numeric", maxlength: "10", placeholder: "10-digit mobile number", autocomplete: "tel", value: cust.phone });
@@ -135,8 +148,8 @@ function bag() {
     bill.append(h("div", null, h("span", null, "Items"), h("span", null, inr(sub()))), h("div", null, h("span", null, "Delivery"), h("span", null, fee() ? inr(fee()) : "Free")), h("div", { class: "t" }, h("span", null, "To pay"), h("span", null, inr(total()))));
     pbox.textContent = "";
     [["COD", "Cash on delivery", "Or pay rider by UPI QR"], ["UPI", "Pay by UPI now", "PhonePe, GPay, Paytm"]].forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
-    go.textContent = pay === "UPI" ? "Pay " + inr(total()) + " and order" : "Place order · " + inr(total());
-    go.disabled = !area() || count() === 0;
+    go.textContent = !isOpen() ? "Shop is closed now" : pay === "UPI" ? "Pay " + inr(total()) + " and order" : "Place order · " + inr(total());
+    go.disabled = !area() || count() === 0 || !isOpen();
   };
   const chg = (l, d) => { const p = l.p; if (d > 0 && have(p.id) + 1 > p.qty) { toast("Only " + p.qty + " left in stock"); return; } l.qty += d; cart = cart.filter(x => x.qty > 0); ls.set("rx-cart", cart); renderBar(); if (!cart.length) { closeSheet(); return; } paint(); };
   go.addEventListener("click", () => {
@@ -165,6 +178,7 @@ function send(mode, id) {
   const rows = lines().map((l, i) => (i + 1) + ". " + l.p.name + " (Size " + l.size + ") x" + l.qty + " - " + inr(l.p.price * l.qty)).join("\n");
   const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery (rider shows UPI QR)") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")";
   const url = "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(msg);
+  const ords = ls.get("rx-orders", []); ords.unshift({ id, t: Date.now(), total: total(), mode, items: lines().map(l => l.p.name + " (" + l.size + ") x" + l.qty) }); ls.set("rx-orders", ords.slice(0, 20));
   cart = []; ls.set("rx-cart", cart); renderBar();
   openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, "Almost done" + (name ? ", " + name : "")), h("p", { class: "center" }, "Press send in WhatsApp to confirm. Order ID: " + id),
     h("a", { class: "btn green", href: url, target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0" }, "Open WhatsApp and send"),
@@ -194,6 +208,8 @@ function welcome(first) {
 $("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
 $("#locBtn").addEventListener("click", () => welcome(false));
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+window.RXAPI = { h, ls, inr, toast, openSheet, closeSheet, xbtn, products: () => P, product, bag };
+setInterval(renderTop, 60000);
 render(); load();
 if (!name || !pin) welcome(true);
 })();
