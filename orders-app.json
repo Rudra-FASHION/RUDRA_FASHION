@@ -4,7 +4,7 @@
   "short_name": "Rudra Orders",
   "description": "Orders, packing, tracking and delivery for Rudra Fashion.",
   "start_url": "orders.html",
-  "scope": "./",
+    "scope": "./orders.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#100e0c",
