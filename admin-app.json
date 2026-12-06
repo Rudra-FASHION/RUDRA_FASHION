@@ -4,7 +4,7 @@
   "short_name": "Rudra Admin",
   "description": "Add clothes, photos and prices to the Rudra Fashion store.",
   "start_url": "admin.html",
-  "scope": "./",
+    "scope": "./admin.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#100e0c",
