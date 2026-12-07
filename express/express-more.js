@@ -30,7 +30,7 @@ function orders() {
   const o = ls.get("rx-orders", []);
   openSheet([xbtn(), h("h2", null, "Your orders"), h("p", null, "Orders you sent to us on WhatsApp from this phone."),
     o.length ? o.map(x => h("div", { class: "ord" }, h("div", { class: "oh" }, h("b", null, x.id), h("span", null, inr(x.total))),
-      h("small", null, new Date(x.t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " · " + (x.mode === "UPI" ? "UPI" : "Cash on delivery")),
+            h("small", null, new Date(x.t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " · " + (x.mode === "UPI" || x.mode === "ONLINE" ? "Paid online" : "Cash on delivery")),
       h("ul", null, x.items.map(i => h("li", null, i))))) : h("p", null, "No orders yet.")]);
 }
 /* use my location: checks the distance to our shop and fills the pincode */
