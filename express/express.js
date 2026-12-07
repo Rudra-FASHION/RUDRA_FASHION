@@ -3,14 +3,12 @@
 "use strict";
 const C = {
   wa: "919251073424",                       // order WhatsApp number (country code first)
-  upi: "BHARATPE2O0U0F9X3V74933@unitype",   // shop UPI ID
+  api: "",                                  // payment server, read from ../settings.json
   shop: "Roydax Collection",
-  fee: 30,                                  // delivery charge in Rs
-  freeAbove: 999,                           // free delivery from this bag value
   eta: "30 to 45 min",
   city: "Jaipur",
   hours: [10, 21],                          // shop open hour and close hour (24h, India time)
-    shopLoc: { lat: 26.85, lng: 75.76, km: 4 }, // shop map spot and delivery radius in km (set your shop pin)
+  shopLoc: { lat: 26.85, lng: 75.76, km: 4 }, // shop map spot and delivery radius in km (set your shop pin)
   areas: { "302020": "Mansarovar" }         // pincode: area name we deliver to
 };
 const $ = s => document.querySelector(s);
@@ -35,7 +33,7 @@ const out = p => p.sold || p.qty <= 0;
 const have = id => cart.filter(l => l.id === id).reduce((s, l) => s + l.qty, 0);
 const lines = () => cart.map(l => ({ ...l, p: P.find(x => x.id === l.id) })).filter(l => l.p);
 const sub = () => lines().reduce((s, l) => s + l.p.price * l.qty, 0);
-const fee = () => sub() === 0 || sub() >= C.freeAbove ? 0 : C.fee;
+const fee = () => lines().reduce((m, l) => Math.max(m, l.p.del), 0);   // highest delivery charge in the bag (set per product in stock.json as "del")
 const total = () => sub() + fee();
 const count = () => lines().reduce((s, l) => s + l.qty, 0);
 let closed = false, closedNote = "";
@@ -62,13 +60,14 @@ const saveCart = () => { cart = cart.filter(l => l.qty > 0); ls.set("rx-cart", c
 async function load() {
   let cat0 = {}, st = {};
   try { cat0 = await (await fetch("../products.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
+  try { const cf = await (await fetch("../settings.json?v=" + Date.now(), { cache: "no-store" })).json(); C.api = String(cf.api || "").replace(/\/+$/, ""); } catch (e) {}
   try { st = await (await fetch("stock.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
   const items = st.items || {}; closed = st.closed === true; closedNote = String(st.note || "").slice(0, 120);
   P = (cat0.products || []).filter(p => items[p.id] && p.category !== "Kids").map(p => {
     const s = items[p.id], imgs = (Array.isArray(p.images) && p.images.length ? p.images : [p.img]).filter(Boolean);
     return { id: p.id, name: p.name, cat: p.category, price: +(s.price || p.price), mrp: +p.mrp || 0,
       sizes: Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Free size"], imgs: imgs.map(u => "../" + u),
-      qty: s.qty == null ? 99 : +s.qty, desc: p.desc || "", sold: p.soldOut === true };
+      del: Math.max(0, Math.round(+s.del || 0)), qty: s.qty == null ? 99 : +s.qty, desc: p.desc || "", sold: p.soldOut === true };
   });
   cart = cart.filter(l => P.some(p => p.id === l.id));
   render();
@@ -138,10 +137,11 @@ let pay = "COD";
 function bag() {
   if (!count()) { toast("Your bag is empty"); return; }
   const box = h("div"), bill = h("div", { class: "bill" }), lns = h("div");
-  const err = h("p", { class: "err" }), pbox = h("div", { class: "pay" }), go = h("button", { class: "btn green", type: "button", style: "width:100%" });
+  const noteOnl = h("p", { class: "center", style: "font-size:12px;margin:4px 0" }), err = h("p", { class: "err" }), pbox = h("div", { class: "pay" }), go = h("button", { class: "btn green", type: "button", style: "width:100%" });
   const ph = h("input", { id: "cph", type: "tel", inputmode: "numeric", maxlength: "10", placeholder: "10-digit mobile number", autocomplete: "tel", value: cust.phone });
   const ad = h("input", { id: "cad", type: "text", placeholder: "Flat / house no, building, street, landmark", autocomplete: "street-address", value: cust.addr });
   const paint = () => {
+    if (pay === "ONLINE" && fee()) pay = "COD";
     lns.textContent = "";
     lines().forEach(l => lns.append(h("div", { class: "ln" }, h("img", { src: l.p.imgs[0], alt: "" }),
       h("div", null, h("b", null, l.p.name), h("small", null, "Size " + l.size + " · " + inr(l.p.price))),
@@ -149,8 +149,9 @@ function bag() {
     bill.textContent = "";
     bill.append(h("div", null, h("span", null, "Items"), h("span", null, inr(sub()))), h("div", null, h("span", null, "Delivery"), h("span", null, fee() ? inr(fee()) : "Free")), h("div", { class: "t" }, h("span", null, "To pay"), h("span", null, inr(total()))));
     pbox.textContent = "";
-    [["COD", "Cash on delivery", "Or pay rider by UPI QR"], ["UPI", "Pay by UPI now", "PhonePe, GPay, Paytm"]].forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
-    go.textContent = !isOpen() ? "Shop is closed now" : pay === "UPI" ? "Pay " + inr(total()) + " and order" : "Place order · " + inr(total());
+    [["COD", "Cash on delivery", "Pay the rider at your door"]].concat(C.api && !fee() ? [["ONLINE", "Pay online", "UPI, card"]] : []).forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
+    noteOnl.textContent = C.api && fee() ? "Online payment is not available for orders with a delivery charge yet." : "";
+    go.textContent = !isOpen() ? "Shop is closed now" : pay === "ONLINE" ? "Pay " + inr(total()) + " securely" : "Place order · " + inr(total());
     go.disabled = !area() || count() === 0 || !isOpen();
   };
   const chg = (l, d) => { const p = l.p; if (d > 0 && have(p.id) + 1 > p.qty) { toast("Only " + p.qty + " left in stock"); return; } l.qty += d; cart = cart.filter(x => x.qty > 0); ls.set("rx-cart", cart); renderBar(); if (!cart.length) { closeSheet(); return; } paint(); };
@@ -159,30 +160,48 @@ function bag() {
     if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = "Enter a valid 10-digit mobile number."; ph.focus(); return; }
     if (addr.length < 10) { err.textContent = "Please enter your full address with landmark."; ad.focus(); return; }
     err.textContent = ""; cust = { phone, addr }; ls.set("rx-cust", cust);
-    pay === "UPI" ? upi() : send("COD");
+    pay === "ONLINE" ? online(go) : send("COD");
   });
   paint();
   box.append(xbtn(), h("h2", null, "Your bag"), h("p", null, area() ? "Delivering to " + area() + ", " + C.city + " · " + pin + " in " + C.eta : "Please set a pincode we deliver to."), lns, bill,
-    h("label", { class: "fld" }, h("span", null, "Mobile number"), ph), h("label", { class: "fld" }, h("span", null, "Full address"), ad), h("p", { style: "margin:6px 0 4px;font-weight:700;color:var(--ink)" }, "Payment"), pbox, err, go);
+    h("label", { class: "fld" }, h("span", null, "Mobile number"), ph), h("label", { class: "fld" }, h("span", null, "Full address"), ad), h("p", { style: "margin:6px 0 4px;font-weight:700;color:var(--ink)" }, "Payment"), pbox, noteOnl, err, go);
   openSheet(box);
 }
-function upi() {
-  const id = newId(), url = "upi://pay?pa=" + encodeURIComponent(C.upi) + "&pn=" + encodeURIComponent(C.shop) + "&am=" + total() + "&cu=INR&tn=" + encodeURIComponent("Order " + id);
-  openSheet([xbtn(), h("h2", null, "Pay " + inr(total())), h("p", null, "Step 1: pay with any UPI app. Step 2: come back here and send your order."),
-    h("a", { class: "btn green", href: url, style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:8px 0" }, "Open UPI app and pay " + inr(total())),
-    h("p", { class: "center" }, "UPI ID: ", h("span", { class: "mono" }, C.upi)),
-    h("button", { class: "btn", type: "button", style: "width:100%;margin-top:8px", onclick: () => send("UPI", id) }, "I have paid, send my order"),
-    h("p", { class: "center", style: "margin-top:10px;font-size:12px" }, "Send the payment screenshot on WhatsApp after this.")]);
+const loadRzp = () => window.Razorpay ? Promise.resolve() : new Promise((ok, no) => {
+  const e = document.createElement("script"); e.src = "https://checkout.razorpay.com/v1/checkout.js";
+  e.onload = ok; e.onerror = () => no(new Error("Could not load the payment page. Check your internet.")); document.head.appendChild(e);
+});
+let paying = false;
+async function online(btn) {
+  if (paying) return;
+  paying = true; btn.disabled = true; btn.textContent = "Please wait...";
+  const id = newId(), done = () => { paying = false; btn.disabled = false; btn.textContent = "Pay " + inr(total()) + " securely"; };
+  try {
+    const r = await fetch(C.api + "/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: lines().map(l => ({ id: l.id, size: l.size, qty: l.qty })), cust: { name: name || "Customer", phone: cust.phone, addr: "[EXPRESS " + pin + "] " + cust.addr }, ref: id, mode: "online" }) });
+    const o = await r.json().catch(() => ({}));
+    if (!r.ok || !o.orderId) throw new Error(o.error || "Could not start the payment. Please try again.");
+    if (Math.round(o.amount) !== Math.round(sub() * 100)) throw new Error("A price has changed. Please close the bag, open it again, or choose Cash on delivery.");
+    await loadRzp();
+    const rz = new Razorpay({ key: o.key, order_id: o.orderId, amount: o.amount, currency: "INR", name: C.shop, description: "Express order " + id, prefill: { name: name, contact: cust.phone }, theme: { color: "#0c831f" },
+      handler: async resp => {
+        let ok = false;
+        try { const v = await fetch(C.api + "/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(resp) }); ok = (await v.json()).ok === true; } catch (e) {}
+        paying = false; send("ONLINE", id, ok);
+      },
+      modal: { ondismiss: done } });
+    rz.on("payment.failed", () => toast("Payment failed. Please try again."));
+    rz.open();
+  } catch (e) { toast(e.message || "Something went wrong"); done(); }
 }
 const newId = () => "RX" + Date.now().toString(36).toUpperCase().slice(-6);
-function send(mode, id) {
+function send(mode, id, verified) {
   id = id || newId();
   const rows = lines().map((l, i) => (i + 1) + ". " + l.p.name + " (Size " + l.size + ") x" + l.qty + " - " + inr(l.p.price * l.qty)).join("\n");
-   const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery (rider shows UPI QR)") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")" + (geo() ? "\nMap: https://maps.google.com/?q=" + geo().lat + "," + geo().lng : "");
+  const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "ONLINE" ? "PAID ONLINE via Razorpay - do not collect cash" : "Cash on delivery - collect " + inr(total()) + " from customer") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")" + (geo() ? "\nMap: https://maps.google.com/?q=" + geo().lat + "," + geo().lng : "");
   const url = "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(msg);
   const ords = ls.get("rx-orders", []); ords.unshift({ id, t: Date.now(), total: total(), mode, items: lines().map(l => l.p.name + " (" + l.size + ") x" + l.qty) }); ls.set("rx-orders", ords.slice(0, 20));
   cart = []; ls.set("rx-cart", cart); renderBar();
-  openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, "Almost done" + (name ? ", " + name : "")), h("p", { class: "center" }, "Press send in WhatsApp to confirm. Order ID: " + id),
+  openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, (mode === "ONLINE" ? (verified === false ? "Payment is being confirmed" : "Payment received") : "Almost done") + (name ? ", " + name : "")), h("p", { class: "center" }, (mode === "ONLINE" ? "Your order is placed. Press send in WhatsApp so the shop sees it quickly. Order ID: " : "Press send in WhatsApp to confirm. Order ID: ") + id),
     h("a", { class: "btn green", href: url, target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0" }, "Open WhatsApp and send"),
     h("button", { class: "btn ghost", type: "button", style: "width:100%", onclick: closeSheet }, "Back to shopping")], true);
   try { window.open(url, "_blank", "noopener"); } catch (e) {}
