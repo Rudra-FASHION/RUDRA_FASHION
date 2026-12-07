@@ -1,8 +1,7 @@
 {
   "items": {
-    "pmxbk6wil": { "qty": 5 },
-    "pmxbk1ymt": { "qty": 5 },
-    "pmxag896l": { "qty": 5 },
+    "pmxbk1ymt": { "qty": 5, "del": 40 },
+    "pmxbk6wil": { "qty": 5, "del": 40 },
     "pmxafqxf0": { "qty": 5 },
     "pmxadhb1m": { "qty": 5 },
     "pmxadaxck": { "qty": 5 },
