@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roydax Express Admin</title>
+<meta name="theme-color" content="#0f1a2e">
+<style>
+  :root{--bg:#0b1220;--card:#131c31;--line:#23314d;--ink:#f1f5f9;--mut:#94a3b8;--acc:#10b981;--red:#ef4444}
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink);padding:16px 14px 90px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  h1{font-size:18px;margin:0} h2{font-size:15px;margin:0 0 10px;color:#fff}
+  .badge{background:#10b98122;color:#34d399;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+  input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:#fff;font-size:14px;outline:none}
+  input:focus{border-color:var(--acc)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{width:100%;padding:12px;border:none;border-radius:10px;background:var(--acc);color:#042f2e;font-weight:800;font-size:14px;cursor:pointer;margin-top:12px}
+  .btn.sec{background:#1e293b;color:#fff;border:1px solid var(--line)}
+  .btn.sm{width:auto;padding:6px 10px;font-size:12px;margin:0}
+  .btn.del{background:#ef444422;color:#f87171}
+  .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border:none}
+  .item img{width:54px;height:64px;object-fit:cover;border-radius:8px;background:#0b1220}
+  .meta{flex:1;min-width:0}
+  .meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta small{color:var(--mut);font-size:12px;display:block;margin-top:2px}
+  .tag{display:inline-block;background:#0c831f33;color:#4ade80;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700;margin-top:4px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10b981;color:#042f2e;padding:10px 18px;border-radius:99px;font-weight:700;font-size:13px;display:none;z-index:99}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚡ Roydax Express Admin</h1>
+    <small style="color:var(--mut)">Standalone Store & Delivery Manager</small>
+  </div>
+  <span class="badge">LIVE PANEL</span>
+</header>
+
+<!-- Shop Status & GitHub Auto-Sync -->
+<div class="box">
+  <h2>⚙️ Shop Status & GitHub Auto-Save</h2>
+  <div class="row">
+    <div>
+      <label>Shop Status</label>
+      <select id="shopStatus">
+        <option value="open">🟢 Open (Orders Active)</option>
+        <option value="closed">🔴 Closed Temporarily</option>
+      </select>
+    </div>
+    <div>
+      <label>Delivery Pincodes</label>
+      <input id="pincodes" value="302020:Mansarovar, 302019:Nirman Nagar">
+    </div>
+  </div>
+  <label>GitHub Token (1-Click Live Update ke liye)</label>
+  <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx (Optional - saves directly to GitHub)">
+  <button class="btn" onclick="publishToGitHub()">🚀 Publish Changes Live to App</button>
+</div>
+
+<!-- Add / Edit Product Form -->
+<div class="box">
+  <h2 id="formTitle">➕ Add New Kapda (Product)</h2>
+  <input type="hidden" id="editId">
+  <label>Kapde ka Naam *</label>
+  <input id="pName" placeholder="e.g. Oversized Black Cotton T-Shirt">
+  
+  <label>Photo Link (Image URL or images/photo.jpg) *</label>
+  <input id="pImg" placeholder="https://... ya images/tshirt1.jpg">
+  
+  <div class="row">
+    <div>
+      <label>Selling Price (₹) *</label>
+      <input id="pPrice" type="number" placeholder="499">
+    </div>
+    <div>
+      <label>MRP (Cut Price ₹)</label>
+      <input id="pMrp" type="number" placeholder="899">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>🛵 Is Product Par Delivery Charge (₹) *</label>
+      <input id="pDel" type="number" value="0" placeholder="0 = Free, 49, 61...">
+    </div>
+    <div>
+      <label>Stock Quantity</label>
+      <input id="pQty" type="number" value="10">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Category</label>
+      <select id="pCat">
+        <option value="Men">Men</option>
+        <option value="Women">Women</option>
+      </select>
+    </div>
+    <div>
+      <label>Sizes (Comma se alag likhein)</label>
+      <input id="pSizes" value="S, M, L, XL">
+    </div>
+  </div>
+
+  <label>Short Description</label>
+  <input id="pDesc" placeholder="100% Cotton, 30-Min Express Delivery in Jaipur">
+
+  <button class="btn" onclick="saveProduct()">💾 Save Kapda in List</button>
+  <button class="btn sec" id="cancelBtn" style="display:none" onclick="resetForm()">Cancel Edit</button>
+</div>
+
+<!-- Product List -->
+<div class="box">
+  <h2>👕 Express Catalog (<span id="count">0</span> Items)</h2>
+  <div id="list"></div>
+  <button class="btn sec" onclick="copyJson()">📋 Copy catalog.json (Manual Backup)</button>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script>
+const REPO = "Rudra-FASHION/RUDRA_FASHION";
+const FILE_PATH = "express/catalog.json";
+let catalog = { closed: false, note: "", areas: { "302020": "Mansarovar", "302019": "Nirman Nagar" }, products: [] };
+let fileSha = "";
+
+const $ = id => document.getElementById(id);
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 2500); }
+
+// Load existing catalog.json
+async function init() {
+  $("ghToken").value = localStorage.getItem("rx_gh_token") || "";
+  try {
+    const res = await fetch("catalog.json?v=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      catalog = await res.json();
+      $("shopStatus").value = catalog.closed ? "closed" : "open";
+      if (catalog.areas) {
+        $("pincodes").value = Object.entries(catalog.areas).map(([k,v]) => k + ":" + v).join(", ");
+      }
+    }
+  } catch (e) {}
+  renderList();
+}
+
+function renderList() {
+  const box = $("list");
+  $("count").textContent = catalog.products.length;
+  if (!catalog.products.length) {
+    box.innerHTML = "<p style='color:#94a3b8;font-size:13px'>Abhi koi kapda add nahi hai. Upar form se add karein!</p>";
+    return;
+  }
+  box.innerHTML = catalog.products.map(p => {
+    const imgSrc = /^https?:\/\//i.test(p.img) ? p.img : "../" + p.img.replace(/^\/+/, "");
+    return `
+      <div class="item">
+        <img src="${imgSrc}" onerror="this.src='https://placehold.co/60x70/1e293b/94a3b8?text=Cloth'">
+        <div class="meta">
+          <b>${p.name}</b>
+          <small>₹${p.price} ${p.mrp ? `<s>₹${p.mrp}</s>` : ""} · Stock: ${p.qty} · ${p.category}</small>
+          <span class="tag">${p.del > 0 ? "🛵 Delivery: ₹" + p.del : "⚡ Free Delivery"}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn sm sec" onclick="editItem('${p.id}')">Edit</button>
+          <button class="btn sm del" onclick="delItem('${p.id}')">Del</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function saveProduct() {
+  const name = $("pName").value.trim();
+  const img = $("pImg").value.trim();
+  const price = Number($("pPrice").value);
+  if (!name || !img || !price) { alert("Naam, Photo Link aur Price bharna zaroori hai!"); return; }
+
+  const id = $("editId").value || ("rx_" + Date.now().toString(36));
+  const item = {
+    id,
+    name,
+    img,
+    images: [img],
+    price,
+    mrp: Number($("pMrp").value) || 0,
+    del: Math.max(0, Number($("pDel").value) || 0),
+    qty: Math.max(0, Number($("pQty").value) || 0),
+    category: $("pCat").value,
+    sizes: $("pSizes").value.split(",").map(s => s.trim()).filter(Boolean),
+    desc: $("pDesc").value.trim(),
+    active: true
+  };
+
+  const idx = catalog.products.findIndex(x => x.id === id);
+  if (idx >= 0) catalog.products[idx] = item;
+  else catalog.products.unshift(item);
+
+  resetForm();
+  renderList();
+  toast("List mein add ho gaya! Ab upar 'Publish' dabayein.");
+}
+
+function editItem(id) {
+  const p = catalog.products.find(x => x.id === id);
+  if (!p) return;
+  $("formTitle").textContent = "✏️ Edit Kapda";
+  $("editId").value = p.id;
+  $("pName").value = p.name;
+  $("pImg").value = p.img;
+  $("pPrice").value = p.price;
+  $("pMrp").value = p.mrp || "";
+  $("pDel").value = p.del || 0;
+  $("pQty").value = p.qty ?? 10;
+  $("pCat").value = p.category || "Men";
+  $("pSizes").value = (p.sizes || ["M","L","XL"]).join(", ");
+  $("pDesc").value = p.desc || "";
+  $("cancelBtn").style.display = "block";
+  window.scrollTo({ top: 150, behavior: "smooth" });
+}
+
+function delItem(id) {
+  if (!confirm("Is kapde ko delete karein?")) return;
+  catalog.products = catalog.products.filter(x => x.id !== id);
+  renderList();
+  toast("Deleted! Publish dabayein.");
+}
+
+function resetForm() {
+  $("formTitle").textContent = "➕ Add New Kapda (Product)";
+  $("editId").value = "";
+  $("pName").value = "";
+  $("pImg").value = "";
+  $("pPrice").value = "";
+  $("pMrp").value = "";
+  $("pDel").value = "0";
+  $("pQty").value = "10";
+  $("pDesc").value = "";
+  $("cancelBtn").style.display = "none";
+}
+
+function buildPayload() {
+  catalog.closed = $("shopStatus").value === "closed";
+  const areas = {};
+  $("pincodes").value.split(",").forEach(part => {
+    const [pin, area] = part.split(":").map(s => s.trim());
+    if (/^\d{6}$/.test(pin) && area) areas[pin] = area;
+  });
+  if (Object.keys(areas).length) catalog.areas = areas;
+  return JSON.stringify(catalog, null, 2);
+}
+
+function copyJson() {
+  navigator.clipboard.writeText(buildPayload());
+  toast("catalog.json copied!");
+}
+
+async function publishToGitHub() {
+  const token = $("ghToken").value.trim();
+  const jsonStr = buildPayload();
+  if (!token) {
+    navigator.clipboard.writeText(jsonStr);
+    alert("GitHub Token nahi dala hai, isliye data COPY ho gaya hai. GitHub mein express/catalog.json khol kar paste kar dein!");
+    return;
+  }
+  localStorage.setItem("rx_gh_token", token);
+  toast("Publishing to GitHub...");
+  try {
+    const api = `https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`;
+    const getRes = await fetch(api, { headers: { Authorization: "token " + token } });
+    if (getRes.ok) {
+      const info = await getRes.json();
+      fileSha = info.sha;
+    }
+    const content = btoa(unescape(encodeURIComponent(jsonStr)));
+    const putRes = await fetch(api, {
+      method: "PUT",
+      headers: { Authorization: "token " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "Update Roydax Express catalog", content, sha: fileSha || undefined })
+    });
+    if (!putRes.ok) throw new Error("Token invalid ya permission nahi hai");
+    toast("✅ Live App Update Ho Gayi!");
+  } catch (e) {
+    alert("GitHub Auto-Save Error: " + e.message + ". Data clipboard par copy kar diya gaya hai.");
+    navigator.clipboard.writeText(jsonStr);
+  }
+}
+
+init();
+</script>
+</body>
+  </html>
