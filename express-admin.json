@@ -1,0 +1,17 @@
+{
+  "id": "express-admin.html",
+  "name": "Roydax Admin",
+  "short_name": "Roydax Admin",
+  "description": "Roydax Express shop clothes, price, stock and delivery charge.",
+  "start_url": "express-admin.html",
+  "scope": "./express-admin.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c831f",
+  "theme_color": "#0c831f",
+  "icons": [
+    { "src": "icons/express-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/express-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/express-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
