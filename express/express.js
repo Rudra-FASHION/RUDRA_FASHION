@@ -1,15 +1,15 @@
-/* Roydax Express: quick local delivery app. Separate from the Rudra Fashion website. */
+/* Roydax Express: 100% Standalone local delivery app with per-product custom delivery fee */
 (function () {
 "use strict";
 const C = {
-  wa: "919251073424",                       // order WhatsApp number (country code first)
+  wa: "919251073424",                       // order WhatsApp number
   api: "",                                  // payment server, read from ../settings.json
   shop: "Roydax Collection",
   eta: "30 to 45 min",
   city: "Jaipur",
-  hours: [10, 21],                          // shop open hour and close hour (24h, India time)
-  shopLoc: { lat: 26.85, lng: 75.76, km: 4 }, // shop map spot and delivery radius in km (set your shop pin)
-  areas: { "302020": "Mansarovar" }         // pincode: area name we deliver to
+  hours: [10, 21],                          // shop open hour and close hour (24h, IST)
+  shopLoc: { lat: 26.85, lng: 75.76, km: 5 }, // Mansarovar shop pin & delivery radius in km
+  areas: { "302020": "Mansarovar", "302019": "Nirman Nagar", "302018": "Durgapura" }
 };
 const $ = s => document.querySelector(s);
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
@@ -33,7 +33,7 @@ const out = p => p.sold || p.qty <= 0;
 const have = id => cart.filter(l => l.id === id).reduce((s, l) => s + l.qty, 0);
 const lines = () => cart.map(l => ({ ...l, p: P.find(x => x.id === l.id) })).filter(l => l.p);
 const sub = () => lines().reduce((s, l) => s + l.p.price * l.qty, 0);
-const fee = () => lines().reduce((m, l) => Math.max(m, l.p.del), 0);   // highest delivery charge in the bag (set per product in stock.json as "del")
+const fee = () => lines().reduce((m, l) => Math.max(m, l.p.del), 0); // highest delivery fee among items in bag
 const total = () => sub() + fee();
 const count = () => lines().reduce((s, l) => s + l.qty, 0);
 let closed = false, closedNote = "";
@@ -56,18 +56,29 @@ function closeSheet() { if (sheetEl) { sheetEl.remove(); sheetEl = null; } docum
 const xbtn = () => h("button", { class: "x", type: "button", "aria-label": "Close", onclick: closeSheet }, "✕");
 const saveCart = () => { cart = cart.filter(l => l.qty > 0); ls.set("rx-cart", cart); renderBar(); };
 
-/* data */
+/* Standalone Catalog Loader (reads express/catalog.json directly) */
 async function load() {
-  let cat0 = {}, st = {};
-  try { cat0 = await (await fetch("../products.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
+  let data = {};
   try { const cf = await (await fetch("../settings.json?v=" + Date.now(), { cache: "no-store" })).json(); C.api = String(cf.api || "").replace(/\/+$/, ""); } catch (e) {}
-  try { st = await (await fetch("stock.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
-  const items = st.items || {}; closed = st.closed === true; closedNote = String(st.note || "").slice(0, 120);
-  P = (cat0.products || []).filter(p => items[p.id] && p.category !== "Kids").map(p => {
-    const s = items[p.id], imgs = (Array.isArray(p.images) && p.images.length ? p.images : [p.img]).filter(Boolean);
-    return { id: p.id, name: p.name, cat: p.category, price: +(s.price || p.price), mrp: +p.mrp || 0,
-      sizes: Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Free size"], imgs: imgs.map(u => "../" + u),
-      del: Math.max(0, Math.round(+s.del || 0)), qty: s.qty == null ? 99 : +s.qty, desc: p.desc || "", sold: p.soldOut === true };
+  try { data = await (await fetch("catalog.json?v=" + Date.now(), { cache: "no-store" })).json(); } catch (e) {}
+  if (data.areas && Object.keys(data.areas).length) C.areas = data.areas;
+  closed = data.closed === true;
+  closedNote = String(data.note || "").slice(0, 120);
+  P = (data.products || []).filter(p => p.active !== false).map(p => {
+    const imgs = (Array.isArray(p.images) && p.images.length ? p.images : [p.img]).filter(Boolean);
+    return {
+      id: p.id,
+      name: p.name,
+      cat: p.category || "Men",
+      price: Math.max(1, Math.round(+p.price || 0)),
+      mrp: Math.max(0, Math.round(+p.mrp || 0)),
+      sizes: Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["M", "L", "XL"],
+      imgs: imgs.map(u => /^https?:\/\//i.test(u) || u.startsWith("data:") ? u : (u.startsWith("../") ? u : "../" + u.replace(/^\/+/, ""))),
+      del: Math.max(0, Math.round(+p.del || 0)),
+      qty: p.qty == null ? 99 : Math.max(0, Math.round(+p.qty)),
+      desc: p.desc || "",
+      sold: p.soldOut === true || (+p.qty <= 0)
+    };
   });
   cart = cart.filter(l => P.some(p => p.id === l.id));
   render();
@@ -82,7 +93,7 @@ function renderTop() {
   const n = $("#note");
   const op = isOpen();
   n.hidden = op && (!pin || ok); n.className = "note";
-  n.textContent = !op ? closedMsg() + " You can still look around." : pin && !ok ? "We deliver only in " + Object.values(C.areas).join(", ") + " for now. You can look around, but ordering opens when we reach your area." : "";
+  n.textContent = !op ? closedMsg() + " You can still look around." : pin && !ok ? "We deliver only in " + Object.values(C.areas).join(", ") + " for now." : "";
 }
 function renderCats() {
   const box = $("#cats"); box.textContent = "";
@@ -92,16 +103,24 @@ function renderGrid() {
   const g = $("#grid"); g.textContent = "";
   const t = q.trim().toLowerCase();
   const list = P.filter(p => (cat === "All" || p.cat === cat) && (!t || (p.name + " " + p.cat).toLowerCase().includes(t)));
-  if (!list.length) { g.append(h("p", { class: "empty" }, P.length ? "Nothing found. Try another word." : "Our shop stock is being updated. Please check again soon.")); return; }
+  if (!list.length) { g.append(h("p", { class: "empty" }, P.length ? "Nothing found. Try another word." : "Express catalog is being updated. Check back soon!")); return; }
   list.forEach(p => {
     const off = p.mrp > p.price ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
     const on = wish().includes(p.id);
     const hb = h("button", { class: "wish" + (on ? " on" : ""), type: "button", "aria-label": "Save item", onclick: e => { e.stopPropagation(); const w = wish(), i = w.indexOf(p.id); i < 0 ? w.push(p.id) : w.splice(i, 1); ls.set("rx-wish", w); hb.classList.toggle("on", i < 0); hb.textContent = i < 0 ? "♥" : "♡"; toast(i < 0 ? "Saved" : "Removed from saved"); } }, on ? "♥" : "♡");
     g.append(h("div", { class: "card" + (out(p) ? " out" : "") },
       hb,
-      h("button", { class: "ph", type: "button", "aria-label": p.name, onclick: () => product(p) }, h("img", { src: p.imgs[0], alt: "", loading: "lazy" }), off ? h("span", { class: "off" }, off + "% OFF") : null),
-      h("div", { class: "in" }, h("h3", null, p.name), h("div", { class: "pr" }, h("b", null, inr(p.price)), p.mrp > p.price ? h("s", null, inr(p.mrp)) : null),
-        h("button", { class: "add", type: "button", disabled: out(p), onclick: () => product(p) }, out(p) ? "OUT OF STOCK" : "ADD"))));
+      h("button", { class: "ph", type: "button", "aria-label": p.name, onclick: () => product(p) },
+        h("img", { src: p.imgs[0] || "", alt: "", loading: "lazy" }),
+        off ? h("span", { class: "off" }, off + "% OFF") : null
+      ),
+      h("div", { class: "in" },
+        h("h3", null, p.name),
+        h("div", { class: "pr" }, h("b", null, inr(p.price)), p.mrp > p.price ? h("s", null, inr(p.mrp)) : null),
+        h("div", { style: "font-size:11px;color:#0c831f;font-weight:600;margin-bottom:6px" }, p.del === 0 ? "⚡ Free Express Delivery" : "🛵 +" + inr(p.del) + " delivery"),
+        h("button", { class: "add", type: "button", disabled: out(p), onclick: () => product(p) }, out(p) ? "OUT OF STOCK" : "ADD")
+      )
+    ));
   });
 }
 function renderBar() {
@@ -129,6 +148,7 @@ function product(p) {
   paint();
   openSheet([xbtn(), h("div", { class: "gal" }, p.imgs.map(u => h("img", { src: u, alt: "" }))), h("h2", null, p.name),
     h("div", { class: "pr" }, h("b", { style: "font-size:20px" }, inr(p.price)), p.mrp > p.price ? h("s", null, inr(p.mrp)) : null),
+    h("p", { style: "font-size:12px;color:#0c831f;font-weight:700;margin-top:4px" }, p.del === 0 ? "⚡ Free 30-Min Delivery on this item" : "🛵 Express Delivery Fee: " + inr(p.del)),
     h("p", { style: "margin-top:10px;font-weight:700;color:var(--ink)" }, "Size"), szBox, addBtn, h("p", { class: "desc", style: "margin-top:12px" }, p.desc)]);
 }
 
@@ -143,14 +163,14 @@ function bag() {
   const paint = () => {
     if (pay === "ONLINE" && fee()) pay = "COD";
     lns.textContent = "";
-    lines().forEach(l => lns.append(h("div", { class: "ln" }, h("img", { src: l.p.imgs[0], alt: "" }),
-      h("div", null, h("b", null, l.p.name), h("small", null, "Size " + l.size + " · " + inr(l.p.price))),
+    lines().forEach(l => lns.append(h("div", { class: "ln" }, h("img", { src: l.p.imgs[0] || "", alt: "" }),
+      h("div", null, h("b", null, l.p.name), h("small", null, "Size " + l.size + " · " + inr(l.p.price) + (l.p.del ? " (+" + inr(l.p.del) + " del)" : " (Free del)"))),
       h("div", { class: "step" }, h("button", { type: "button", "aria-label": "Less", onclick: () => chg(l, -1) }, "−"), h("span", null, l.qty), h("button", { type: "button", "aria-label": "More", onclick: () => chg(l, 1) }, "+")))));
     bill.textContent = "";
     bill.append(h("div", null, h("span", null, "Items"), h("span", null, inr(sub()))), h("div", null, h("span", null, "Delivery"), h("span", null, fee() ? inr(fee()) : "Free")), h("div", { class: "t" }, h("span", null, "To pay"), h("span", null, inr(total()))));
     pbox.textContent = "";
-    [["COD", "Cash on delivery", "Pay the rider at your door"]].concat(C.api && !fee() ? [["ONLINE", "Pay online", "UPI, card"]] : []).forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
-    noteOnl.textContent = C.api && fee() ? "Online payment is not available for orders with a delivery charge yet." : "";
+    [["COD", "Cash / UPI at Doorstep", "Scan QR or pay cash when rider arrives"]].concat(C.api && !fee() ? [["ONLINE", "Pay online now", "UPI, card"]] : []).forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
+    noteOnl.textContent = C.api && fee() ? "Pay online at doorstep via Dynamic UPI QR or Cash." : "";
     go.textContent = !isOpen() ? "Shop is closed now" : pay === "ONLINE" ? "Pay " + inr(total()) + " securely" : "Place order · " + inr(total());
     go.disabled = !area() || count() === 0 || !isOpen();
   };
@@ -169,7 +189,7 @@ function bag() {
 }
 const loadRzp = () => window.Razorpay ? Promise.resolve() : new Promise((ok, no) => {
   const e = document.createElement("script"); e.src = "https://checkout.razorpay.com/v1/checkout.js";
-  e.onload = ok; e.onerror = () => no(new Error("Could not load the payment page. Check your internet.")); document.head.appendChild(e);
+  e.onload = ok; e.onerror = () => no(new Error("Could not load payment page.")); document.head.appendChild(e);
 });
 let paying = false;
 async function online(btn) {
@@ -179,8 +199,7 @@ async function online(btn) {
   try {
     const r = await fetch(C.api + "/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: lines().map(l => ({ id: l.id, size: l.size, qty: l.qty })), cust: { name: name || "Customer", phone: cust.phone, addr: "[EXPRESS " + pin + "] " + cust.addr }, ref: id, mode: "online" }) });
     const o = await r.json().catch(() => ({}));
-    if (!r.ok || !o.orderId) throw new Error(o.error || "Could not start the payment. Please try again.");
-    if (Math.round(o.amount) !== Math.round(sub() * 100)) throw new Error("A price has changed. Please close the bag, open it again, or choose Cash on delivery.");
+    if (!r.ok || !o.orderId) throw new Error(o.error || "Could not start payment.");
     await loadRzp();
     const rz = new Razorpay({ key: o.key, order_id: o.orderId, amount: o.amount, currency: "INR", name: C.shop, description: "Express order " + id, prefill: { name: name, contact: cust.phone }, theme: { color: "#0c831f" },
       handler: async resp => {
@@ -197,17 +216,16 @@ const newId = () => "RX" + Date.now().toString(36).toUpperCase().slice(-6);
 function send(mode, id, verified) {
   id = id || newId();
   const rows = lines().map((l, i) => (i + 1) + ". " + l.p.name + " (Size " + l.size + ") x" + l.qty + " - " + inr(l.p.price * l.qty)).join("\n");
-  const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "ONLINE" ? "PAID ONLINE via Razorpay - do not collect cash" : "Cash on delivery - collect " + inr(total()) + " from customer") + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")" + (geo() ? "\nMap: https://maps.google.com/?q=" + geo().lat + "," + geo().lng : "");
+  const msg = "*New EXPRESS order - Roydax Express*\nOrder ID: " + id + "\n\n" + rows + "\n\nItems: " + inr(sub()) + "\nDelivery: " + (fee() ? inr(fee()) : "Free") + "\n*Total: " + inr(total()) + "*\nPayment: " + (mode === "ONLINE" ? "PAID ONLINE via Razorpay" : "Doorstep Payment (UPI QR / Cash) - " + inr(total())) + "\n\nName: " + (name || "-") + "\nPhone: " + cust.phone + "\nAddress: " + cust.addr + "\nPincode: " + pin + " (" + area() + ")" + (geo() ? "\nMap: https://maps.google.com/?q=" + geo().lat + "," + geo().lng : "");
   const url = "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(msg);
   const ords = ls.get("rx-orders", []); ords.unshift({ id, t: Date.now(), total: total(), mode, items: lines().map(l => l.p.name + " (" + l.size + ") x" + l.qty) }); ls.set("rx-orders", ords.slice(0, 20));
   cart = []; ls.set("rx-cart", cart); renderBar();
-  openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, (mode === "ONLINE" ? (verified === false ? "Payment is being confirmed" : "Payment received") : "Almost done") + (name ? ", " + name : "")), h("p", { class: "center" }, (mode === "ONLINE" ? "Your order is placed. Press send in WhatsApp so the shop sees it quickly. Order ID: " : "Press send in WhatsApp to confirm. Order ID: ") + id),
+  openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, (mode === "ONLINE" ? (verified === false ? "Payment confirming" : "Payment received") : "Order Ready") + (name ? ", " + name : "")), h("p", { class: "center" }, "Press send in WhatsApp so the shop dispatches your rider immediately. Order ID: " + id),
     h("a", { class: "btn green", href: url, target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0" }, "Open WhatsApp and send"),
     h("button", { class: "btn ghost", type: "button", style: "width:100%", onclick: closeSheet }, "Back to shopping")], true);
   try { window.open(url, "_blank", "noopener"); } catch (e) {}
 }
 
-/* first open: name and pincode */
 function welcome(first) {
   const nm = h("input", { id: "wn", type: "text", maxlength: "20", autocomplete: "given-name", placeholder: "For example: Rahul", value: name });
   const pn = h("input", { id: "wp", type: "text", inputmode: "numeric", maxlength: "6", autocomplete: "postal-code", placeholder: "6-digit pincode", value: pin });
