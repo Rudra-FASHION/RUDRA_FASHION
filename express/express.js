@@ -169,8 +169,8 @@ function bag() {
     bill.textContent = "";
     bill.append(h("div", null, h("span", null, "Items"), h("span", null, inr(sub()))), h("div", null, h("span", null, "Delivery"), h("span", null, fee() ? inr(fee()) : "Free")), h("div", { class: "t" }, h("span", null, "To pay"), h("span", null, inr(total()))));
     pbox.textContent = "";
-    [["COD", "Cash / UPI at Doorstep", "Scan QR or pay cash when rider arrives"]].concat(C.api && !fee() ? [["ONLINE", "Pay online now", "UPI, card"]] : []).forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
-    noteOnl.textContent = C.api && fee() ? "Pay online at doorstep via Dynamic UPI QR or Cash." : "";
+   [["COD", "Cash / UPI at Doorstep", "Scan QR or pay cash when rider arrives"]].concat(false ? [["ONLINE", "Pay online now", "UPI, card"]] : []).forEach(([k, a, b]) => pbox.append(h("button", { type: "button", class: pay === k ? "on" : "", onclick: () => { pay = k; paint(); } }, a, h("small", null, b))));
+   noteOnl.textContent = "";
     go.textContent = !isOpen() ? "Shop is closed now" : pay === "ONLINE" ? "Pay " + inr(total()) + " securely" : "Place order · " + inr(total());
     go.disabled = !area() || count() === 0 || !isOpen();
   };
