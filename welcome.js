@@ -19,6 +19,7 @@
   const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
   function close() {
     if (closed) return; closed = true; clearTimeout(timer);
+ document.documentElement.classList.remove("wlp");  
     box.classList.add("out"); document.documentElement.style.overflow = prev;
     setTimeout(() => box.remove(), 480);
   }
