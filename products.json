@@ -24,7 +24,9 @@
         "images/pmxetdmj1-mxetf80u5.jpg"
       ],
       "img": "images/pmxetdmj1-mxetf80u0.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "color": "WHITE",
+      "grp": "quilted-puffer-vest"
     },
     {
       "id": "pmxesok08",
@@ -930,5 +932,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-08T14:49:50.523Z"
+  "updated": "2026-12-08T14:50:57.573Z"
 }
