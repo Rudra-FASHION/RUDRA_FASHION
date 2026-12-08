@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxesok08",
+      "name": "Men's Black Sleeveless Quilted Sports Jacket with High Neck & Zip Closure",
+      "category": "Men",
+      "price": 549,
+      "mrp": 699,
+      "desc": "Stay stylish and comfortable with this Men's Sleeveless Black Quilted Sports Jacket from TMH Collection. Crafted from premium lightweight polyester fabric, this",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxesok08-mxet1drs0.jpg",
+        "images/pmxesok08-mxet1drs1.jpg",
+        "images/pmxesok08-mxet1drs2.jpg",
+        "images/pmxesok08-mxet1drs3.jpg"
+      ],
+      "img": "images/pmxesok08-mxet1drs0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxbk6wil",
       "name": "Stylish Grey Printed Fleece Hooded Pullover Sweatshirt",
       "category": "Men",
@@ -880,5 +904,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-06T14:24:42.233Z"
+  "updated": "2026-12-08T14:39:00.441Z"
 }
