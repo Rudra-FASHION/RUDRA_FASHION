@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmxetdmj1",
+      "name": "Men's Solid White Sleeveless Quilted Puffer Jacket | High-Neck Zip-Up Winter Hal",
+      "category": "Men",
+      "price": 529,
+      "mrp": 599,
+      "desc": "Upgrade your winter wardrobe with this stylish and versatile White Sleeveless Quilted Puffer Jacket. Designed for everyday comfort and effortless layering, this",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxetdmj1-mxetf80u0.jpg",
+        "images/pmxetdmj1-mxetf80u1.jpg",
+        "images/pmxetdmj1-mxetf80u2.jpg",
+        "images/pmxetdmj1-mxetf80u3.jpg",
+        "images/pmxetdmj1-mxetf80u4.jpg",
+        "images/pmxetdmj1-mxetf80u5.jpg"
+      ],
+      "img": "images/pmxetdmj1-mxetf80u0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxesok08",
       "name": "Men's Black Sleeveless Quilted Sports Jacket with High Neck & Zip Closure",
       "category": "Men",
@@ -904,5 +930,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-08T14:39:00.441Z"
+  "updated": "2026-12-08T14:49:50.523Z"
 }
