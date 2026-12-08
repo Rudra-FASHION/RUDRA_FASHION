@@ -102,7 +102,9 @@
         "images/pmxbk1ymt-mxbk5w253.jpg"
       ],
       "img": "images/pmxbk1ymt-mxbk5w250.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "color": "BLACK",
+      "grp": "oversized-tee-0"
     },
     {
       "id": "pmxag896l",
@@ -934,5 +936,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-08T14:59:09.237Z"
+  "updated": "2026-12-08T15:00:10.151Z"
 }
