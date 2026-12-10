@@ -1,0 +1,55 @@
+/* Rudra Fashion: Option B "Bright Bazaar" skin. Remove the theme-b.css link in index.html to go back to the old look. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap");
+:root:root:root {
+  --bg: #f6f1e8; --surface: #fffaf0; --surface-2: #e4d8c2; --line: #e4d8c2;
+  --fg: #1f1a14; --muted: #6a5d4a; --brass: #8a3b1c; --brass-ink: #fff4e6;
+  --wa: #178a47; --danger: #b23b29;
+  --display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  color-scheme: light;
+}
+.brand, .hero h1, .shop h2, .why h2, .arch-label b { font-weight: 400; }
+.brand { letter-spacing: .02em; font-size: 26px; }
+.hero h1 em { font-style: normal; color: var(--brass); }
+.nav button, .chip, .btn, .bag { border-radius: 12px; }
+.chip, .search { border-radius: 999px; }
+.btn-primary, .bag { background: #1f1a14; color: #f6f1e8; }
+.bag b { background: #e9c46a; color: #1f1a14; }
+.btn-ghost { border-color: #1f1a14; }
+.chip[aria-pressed="true"] { background: #1f1a14; border-color: #1f1a14; color: #f6f1e8; }
+.topbar { background: #8a3b1c; color: #fff4e6; }
+header { background: var(--bg); border-bottom: 0; }
+
+/* yellow hero block */
+.hero { position: relative; isolation: isolate; margin-top: 8px; padding-block: 34px 30px;
+  padding-inline: calc(max(16px, env(safe-area-inset-left, 0px)) + 22px) calc(max(16px, env(safe-area-inset-right, 0px)) + 22px); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: #e9c46a; border-radius: 26px; }
+.hero .eyebrow { color: #1f1a14; }
+.hero h1 em { color: #8a3b1c; }
+.hero .lede { color: #3a3020; }
+.hero .btn-primary { background: #1f1a14; color: #f6f1e8; }
+.hero .btn-ghost { border-color: #1f1a14; color: #1f1a14; }
+.arch { background: #f6e7b5; border: 0; border-radius: 20px; }
+.arch:hover { transform: translateY(-3px); }
+.arch-label small { color: #5a4c2a; }
+
+.trust { border: 0; gap: 10px; margin-top: 22px; }
+.trust > div, .trust > div:first-child { background: var(--surface); border: 0; border-radius: 14px; padding: 14px 16px; }
+
+/* product cards */
+.card { background: var(--surface); border: 0; border-radius: 16px; }
+.card:hover { border: 0; transform: translateY(-3px); box-shadow: 0 8px 22px rgba(60, 40, 10, .12); }
+.price em { color: #8a3b1c; }
+
+.why { background: var(--surface); border-radius: 22px; padding: 36px 24px; margin-block: 40px 8px; }
+.specs, .specs div { border-color: var(--line); }
+.specs dt { color: var(--brass); }
+footer { background: #1f1a14; color: #f6f1e8; border-top: 0; margin-top: 40px; }
+footer, footer span { color: #cfc5b5; }
+footer a { color: #e9c46a !important; }
+footer .wrap strong { color: #f6f1e8 !important; }
+
+@media (max-width: 720px) {
+  .trust > div:nth-child(3) { border-top: 0; padding-left: 16px; }
+  .trust > div:nth-child(n+3) { border-top: 0; }
+  .why { padding: 28px 18px; width: auto; margin-inline: 16px; }
+}
