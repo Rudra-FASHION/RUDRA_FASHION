@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxoka5tc",
+      "name": "Men's Stylish Beige Printed Fleece Sweatshirt | Round Neck Full Sleeve Pullover",
+      "category": "Men",
+      "price": 380,
+      "mrp": 420,
+      "desc": "Stay warm and effortlessly stylish with this trendy beige typographic printed pullover sweatshirt. Crafted from soft, cozy fleece fabric, it features a classic",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxoka5tc-mxokd29s0.jpg",
+        "images/pmxoka5tc-mxokd29s1.jpg",
+        "images/pmxoka5tc-mxokd29s2.jpg",
+        "images/pmxoka5tc-mxokd29s3.jpg",
+        "images/pmxoka5tc-mxokd29s4.jpg"
+      ],
+      "img": "images/pmxoka5tc-mxokd29s0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxojvdgw",
       "name": "Men's Stylish Black & Beige Colorblocked Cotton Sweatshirt | Round Neck Full Sle",
       "category": "Men",
@@ -982,5 +1006,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-15T10:22:10.833Z"
+  "updated": "2026-12-15T10:33:53.445Z"
 }
