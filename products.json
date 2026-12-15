@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxo8afr8",
+      "name": "Black Fleece Hooded Sweatshirt with Pink \"Chicago 23\" Varsity Print",
+      "category": "Women",
+      "price": 439,
+      "mrp": 519,
+      "desc": "Stay warm in style with this black fleece hooded sweatshirt. It features a bold pink and white \"Chicago 23\" varsity print on the front, number 23 on the sleeves",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxo8afr8-mxo8bxex0.jpg",
+        "images/pmxo8afr8-mxo8bxex1.jpg",
+        "images/pmxo8afr8-mxo8bxex2.jpg",
+        "images/pmxo8afr8-mxo8bxex3.jpg"
+      ],
+      "img": "images/pmxo8afr8-mxo8bxex0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxetdmj1",
       "name": "Men's Solid White Sleeveless Quilted Puffer Jacket | High-Neck Zip-Up Winter Hal",
       "category": "Men",
@@ -936,5 +960,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-10T05:47:31.840Z"
+  "updated": "2026-12-15T04:56:58.872Z"
 }
