@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmxokqejn",
+      "name": "Men's Stylish Black Graphic Printed Fleece Sweatshirt | Round Neck Full Sleeve P",
+      "category": "Men",
+      "price": 319,
+      "mrp": 420,
+      "desc": "Elevate your winter casual look with this trendy black graphic printed pullover sweatshirt. Crafted from soft, warm fleece fabric with applique surface styling,",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxokqejn-mxokt7b50.jpg",
+        "images/pmxokqejn-mxokt7b51.jpg",
+        "images/pmxokqejn-mxokt7b52.jpg"
+      ],
+      "img": "images/pmxokqejn-mxokt7b50.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxoka5tc",
       "name": "Men's Stylish Beige Printed Fleece Sweatshirt | Round Neck Full Sleeve Pullover",
       "category": "Men",
@@ -1006,5 +1029,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-15T10:33:53.445Z"
+  "updated": "2026-12-15T10:46:19.262Z"
 }
