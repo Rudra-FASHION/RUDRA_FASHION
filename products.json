@@ -1,6 +1,28 @@
 {
   "products": [
     {
+      "id": "pmxojvdgw",
+      "name": "Men's Stylish Black & Beige Colorblocked Cotton Sweatshirt | Round Neck Full Sle",
+      "category": "Men",
+      "price": 459,
+      "mrp": 529,
+      "desc": "Upgrade your winter and casual wardrobe with this trendy black and beige colorblocked pullover sweatshirt. Crafted from soft, breathable cotton fabric, it featu",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxojvdgw-mxojy4vw0.jpg",
+        "images/pmxojvdgw-mxojy4vw1.jpg",
+        "images/pmxojvdgw-mxojy4vw2.jpg"
+      ],
+      "img": "images/pmxojvdgw-mxojy4vw0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxo8afr8",
       "name": "Black Fleece Hooded Sweatshirt with Pink \"Chicago 23\" Varsity Print",
       "category": "Women",
@@ -960,5 +982,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-15T04:56:58.872Z"
+  "updated": "2026-12-15T10:22:10.833Z"
 }
