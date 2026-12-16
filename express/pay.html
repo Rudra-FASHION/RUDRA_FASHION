@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c831f"><title>Roydax Express Pay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f4f6f4;color:#17211b}
+header{background:#0c831f;color:#fff;padding:14px 16px;font-weight:700;font-size:18px}
+main{max-width:480px;margin:0 auto;padding:16px}.card{background:#fff;border:1px solid #dde3dd;border-radius:14px;padding:16px;margin-bottom:14px}
+.big{font-size:56px;text-align:center}.center{text-align:center}h2{margin:6px 0}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eef1ee;font-size:14px}.ln:last-child{border:0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:8px}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:#0c831f;color:#fff;font-weight:800;font-size:18px}button:disabled{background:#9aa89e}
+.err{color:#b3261e}.hint{color:#55645a;font-size:13px}
+</style></head><body>
+<header>Roydax Express</header>
+<main><div class="card" id="box"><p class="center">Loading...</p></div></main>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),box=$("#box"),q=new URLSearchParams(location.search),id=(q.get("o")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12),l4=(q.get("l")||"").replace(/\D/g,"").slice(0,4);
+let api="";
+const el=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{})e.setAttribute(x,a[x]);k.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e};
+const inr=n=>"₹"+Math.round(n/100).toLocaleString("en-IN");
+const rzp=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://checkout.razorpay.com/v1/checkout.js";e.onload=ok;e.onerror=()=>no(new Error("Payment page could not load. Check your internet."));document.head.appendChild(e)});
+async function post(path,b){const r=await fetch(api+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok&&!j.error)j.error="Something went wrong.";return j}
+function show(o){
+  box.textContent="";
+  if(o.error){box.append(el("div",{class:"big"},"⚠️"),el("p",{class:"center err"},o.error),el("p",{class:"center hint"},"Please check the link, or ask the shop."));return}
+  const list=el("div",null,(o.lines||[]).map(x=>el("div",{class:"ln"},el("span",null,x.name+" ("+x.size+") x"+x.qty),el("span",null,"₹"+(x.price*x.qty)))));
+  if(o.delivery)list.append(el("div",{class:"ln"},el("span",null,"Delivery"),el("span",null,"₹"+o.delivery)));
+  if(o.status!=="created"){
+    box.append(el("div",{class:"big"},"✅"),el("h2",{class:"center"},"Payment received"),el("p",{class:"center hint"},"Thank you"+(o.name?", "+o.name:"")+"! Order "+id+" is paid."),list,el("div",{class:"tot"},el("span",null,"Paid"),el("span",null,inr(o.amount))));return}
+  const b=el("button",{type:"button"},"Pay "+inr(o.amount)+" now"),err=el("p",{class:"err center"});
+  b.addEventListener("click",async()=>{err.textContent="";b.disabled=true;
+    try{await rzp();const r=new Razorpay({key:o.key,order_id:o.orderId,amount:o.amount,currency:"INR",name:"Roydax Collection",description:"Express order "+id,theme:{color:"#0c831f"},
+      handler:async resp=>{let ok=false;try{ok=(await post("/verify",resp)).ok===true}catch(e){}b.textContent="Checking...";setTimeout(load,ok?200:2500)},modal:{ondismiss:()=>{b.disabled=false}}});
+      r.on("payment.failed",()=>{err.textContent="Payment failed. Please try again.";b.disabled=false});r.open()}
+    catch(e){err.textContent=e.message;b.disabled=false}});
+  box.append(el("h2",null,"Order "+id),el("p",{class:"hint"},"Hi"+(o.name?" "+o.name:"")+", pay by UPI when your order arrives."),list,el("div",{class:"tot"},el("span",null,"To pay"),el("span",null,inr(o.amount))),el("div",{style:"height:12px"}),b,err)}
+async function load(){show(await post("/xpay",{id,last4:l4}))}
+(async function(){
+  try{api=String((await (await fetch("../settings.json?v="+Date.now(),{cache:"no-store"})).json()).api||"").replace(/\/+$/,"")}catch(e){}
+  if(!api||id.length<4||l4.length!==4){show({error:"This pay link is not complete."});return}
+  load()})();
+})();
+</script></body></html>
