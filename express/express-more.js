@@ -30,8 +30,8 @@ function orders() {
   const o = ls.get("rx-orders", []);
   openSheet([xbtn(), h("h2", null, "Your orders"), h("p", null, "Orders you sent to us on WhatsApp from this phone."),
     o.length ? o.map(x => h("div", { class: "ord" }, h("div", { class: "oh" }, h("b", null, x.id), h("span", null, inr(x.total))),
-            h("small", null, new Date(x.t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " · " + (x.mode === "UPI" || x.mode === "ONLINE" ? "Paid online" : "Cash on delivery")),
-      h("ul", null, x.items.map(i => h("li", null, i))))) : h("p", null, "No orders yet.")]);
+            h("small", null, new Date(x.t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " · " + (x.mode === "UPI" || x.mode === "ONLINE" ? "Paid online" : x.mode === "QR" ? "Pay on delivery (UPI)" : "Cash on delivery")),
+      h("ul", null, x.items.map(i => h("li", null, i))), x.payUrl ? h("a", { href: x.payUrl, class: "btn ghost", style: "display:inline-flex;margin-top:6px;text-decoration:none" }, "Pay / check payment") : null)) : h("p", null, "No orders yet.")]);
 }
 /* use my location: checks the distance to our shop and fills the pincode */
 const KM = (a, b, c, d) => { const r = x => x * Math.PI / 180, k = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(k)); };
