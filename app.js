@@ -99,7 +99,9 @@ const cartLines = () => state.cart.map(i => ({ ...i, p: products.find(p => p.id 
 const subtotal = () => cartLines().reduce((s, i) => s + pz(i.p, i.size) * i.qty, 0);
 // One delivery charge per order, on cash on delivery only. Online payment is always free delivery.
 const shipFee = () => $("#payMode").value === "COD" && subtotal() > 0 && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
-const total = () => subtotal() + shipFee();
+// Coupon discount (set by coupon.js, only while online payment or COD advance is used)
+const couponOff = () => state.coupon && (CONFIG.api && ($("#payMode").value === "ONLINE" || codAdv())) ? Math.min(state.coupon.off, subtotal()) : 0;
+const total = () => subtotal() - couponOff() + shipFee();
 
 function renderCart() {
 const lines = cartLines(), count = lines.reduce((s, i) => s + i.qty, 0), sub = subtotal();
