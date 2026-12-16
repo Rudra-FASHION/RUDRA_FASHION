@@ -45,7 +45,8 @@ async function payOnline(mode) {
   const lines = cartLines(), ref = state.orderId, tot = total();
   const rows = lines.map((i, n) => `${n + 1}. ${i.p.name} | Size ${i.size} | Qty ${i.qty} | ${inr(pz(i.p, i.size) * i.qty)}`).join("\n");
   try {
-    const o = await post("/order", { items: lines.map(i => ({ id: i.id, size: i.size, qty: i.qty })), cust: c, ref, mode });
+    const o = await post("/order", { items: lines.map(i => ({ id: i.id, size: i.size, qty: i.qty })), cust: c, ref, mode, coupon: state.coupon ? state.coupon.code : undefined });
+      
     await loadRzp();
     const rz = new Razorpay({
       key: o.key, order_id: o.orderId, amount: o.amount, currency: "INR", name: CONFIG.shopName, description: "Order " + ref,
