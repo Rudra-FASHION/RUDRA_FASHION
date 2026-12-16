@@ -32,6 +32,7 @@
     return `
     <div class="ord ${esc(o.status)}" data-id="${esc(o.id)}">
       <div><span class="badge ${esc(o.status)}">${esc((cod ? "COD · " : "") + (cod && o.status === "paid" ? "Advance " + inr(o.advance) + " mila ✓" : LABEL[o.status] || o.status))}</span> <b>${inr(o.subtotal)}</b> · Order ${esc(o.ref || o.id)}</div>
+            ${o.coupon ? `<div class="addr"><small>Coupon ${esc(o.coupon)}: −${inr(o.discount || 0)} (customer ne itna kam diya)</small></div>` : ""}
       ${cod ? `<div class="addr"><b>Delivery par lena hai: ${inr(Math.max(0, o.due - o.advance))}</b><br><small>Total ${inr(o.due)}${o.due > o.subtotal ? " (kapde " + inr(o.subtotal) + " + delivery " + inr(o.due - o.subtotal) + ")" : ""} minus advance ${inr(o.advance)} jo mil chuka.</small></div>` : ""}
       <small>${esc(new Date(o.createdAt).toLocaleString("en-IN"))}${o.paymentId ? " · Payment ID: " + esc(o.paymentId) : ""}</small>
       ${(o.lines || []).map(l => { const s = pimg(l.name); return `<div class="ln">${s ? `<img src="${esc(s)}" alt="">` : ""}<div><b>${esc(l.name)}</b><br>Size: <b>${esc(l.size)}</b> · Qty ${esc(l.qty)} · ${inr(l.price * l.qty)}</div></div>`; }).join("")}
