@@ -1,5 +1,31 @@
 {
-  "closed": false,
-  "areas": { "302020": "Mansarovar", "302019": "Nirman Nagar" },
-  "products": []
+  "closed": true,
+  "areas": {
+    "302019": "Nirman Nagar",
+    "302020": "Mansarovar"
+  },
+  "products": [
+    {
+      "id": "rx_mxqdjodv",
+      "name": "Nija hoodie",
+      "img": "express/img/rx_mxqdjodv-mxqdjsvz0.jpg",
+      "images": [
+        "express/img/rx_mxqdjodv-mxqdjsvz0.jpg"
+      ],
+      "price": 500,
+      "mrp": 799,
+      "del": 50,
+      "qty": 25,
+      "category": "Men",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Best of luck for your birthday wishes to",
+      "active": true
+    }
+  ],
+  "note": ""
 }
