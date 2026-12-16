@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmxpov3ex",
+      "name": "Los Angeles New York\" Colorblock High-Neck Half-Zip Fleece",
+      "category": "Men",
+      "price": 529,
+      "mrp": 749,
+      "desc": "Upgrade your winter streetwear with this stylish Black & Cream Colorblock Half-Zip Sweatshirt. Crafted from soft, warm fleece in a comfortable regular fit, it f",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxpov3ex-mxpoymsg0.jpg",
+        "images/pmxpov3ex-mxpoymsg1.jpg",
+        "images/pmxpov3ex-mxpoymsg2.jpg",
+        "images/pmxpov3ex-mxpoymsg3.jpg"
+      ],
+      "img": "images/pmxpov3ex-mxpoymsg0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxokqejn",
       "name": "Men's Stylish Black Graphic Printed Fleece Sweatshirt | Round Neck Full Sleeve P",
       "category": "Men",
@@ -1029,5 +1052,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-15T10:46:19.262Z"
+  "updated": "2026-12-16T05:30:20.490Z"
 }
