@@ -9,7 +9,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  const SITE = "https://rudra-fashion.github.io/RUDRA_FASHION/";
+  const SITE = "https://roydax-collection.github.io/";
   const LABEL = { paid: "Paid ✓", created: "Payment pending", packed: "Packed", dispatched: "Shipped", delivered: "Delivered", cancelled: "Cancelled" };
   const FILTERS = [["todo", "Karna hai"], ["ship", "Shipped"], ["done", "Delivered"], ["all", "Sab"]];
   const TODO = ["paid", "packed"];
@@ -23,8 +23,8 @@
     return j;
   }
   const pimg = n => { const p = products.find(x => x.name === n), u = p && ((p.images && p.images[0]) || p.img) || ""; return /^images\/[A-Za-z0-9._-]+$/.test(u) ? u : ""; };
-  const thanks = o => `Namaste ${o.cust.name}, aapka order (Order ID: ${o.ref || o.id}) hume mil gaya hai. Hum jaldi aap tak pahuchayenge.${o.type === "cod" ? " Delivery par " + inr(o.due) + " dena hoga." : ""} Rudra Fashion ki website se shopping karne ke liye dhanyawad! 7 din ke andar aapka order aap tak pahunch jayega, kripya order lene ke liye taiyar rahein. Order track karne ke liye: ${SITE}track.html?id=${o.ref || ""} (phone ke aakhri 4 digit daalna)`;
-  const shipMsg = o => `Namaste ${o.cust.name} ji, aapka Rudra Fashion order (${o.ref || o.id}) ship ho gaya hai.${o.track && o.track.courier ? " Courier: " + o.track.courier + "." : ""}${o.track && o.track.no ? " Tracking number: " + o.track.no + "." : ""}${o.track && o.track.url ? " Track karein: " + o.track.url : ""} Ya yahan dekho: ${SITE}track.html?id=${o.ref || ""} (phone ke aakhri 4 digit daalna). Delivery par phone uthaye rakhna, dhanyawad!`;
+  const thanks = o => `Namaste ${o.cust.name}, aapka order (Order ID: ${o.ref || o.id}) hume mil gaya hai. Hum jaldi aap tak pahuchayenge.${o.type === "cod" ? " Delivery par " + inr(o.due) + " dena hoga." : ""} Roydax Collection ki website se shopping karne ke liye dhanyawad! 7 din ke andar aapka order aap tak pahunch jayega, kripya order lene ke liye taiyar rahein. Order track karne ke liye: ${SITE}track.html?id=${o.ref || ""} (phone ke aakhri 4 digit daalna)`;
+  const shipMsg = o => `Namaste ${o.cust.name} ji, aapka Roydax Collection order (${o.ref || o.id}) ship ho gaya hai.${o.track && o.track.courier ? " Courier: " + o.track.courier + "." : ""}${o.track && o.track.no ? " Tracking number: " + o.track.no + "." : ""}${o.track && o.track.url ? " Track karein: " + o.track.url : ""} Ya yahan dekho: ${SITE}track.html?id=${o.ref || ""} (phone ke aakhri 4 digit daalna). Delivery par phone uthaye rakhna, dhanyawad!`;
 
   function card(o) {
     const ph = String(o.cust.phone).replace(/\D/g, ""), paid = ["paid", "packed", "dispatched", "delivered"].includes(o.status), cod = o.type === "cod";

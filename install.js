@@ -1,4 +1,4 @@
-/* Rudra Fashion: "Install app" (home screen icon). Shows only when the browser allows it. */
+/* Roydax Collection: "Install app" (home screen icon). Shows only when the browser allows it. */
 (function () {
    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) return;
@@ -17,7 +17,7 @@
     if (ios) {
       if (tip) return closeTip();
       tip = document.createElement("div"); tip.className = "ia-tip"; tip.setAttribute("role", "status");
-      tip.textContent = "To add Rudra Fashion to your home screen: tap the Share button in Safari, then tap Add to Home Screen.";
+      tip.textContent = "To add Roydax Collection to your home screen: tap the Share button in Safari, then tap Add to Home Screen.";
       tip.addEventListener("click", closeTip); document.body.appendChild(tip); setTimeout(closeTip, 9000);
     }
   }

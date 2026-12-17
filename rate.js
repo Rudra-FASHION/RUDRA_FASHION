@@ -1,4 +1,4 @@
-/* Rudra Fashion ratings: optional "Rate this product" (sent to the owner on WhatsApp) + real average shown only when products.json has rating and ratingCount. */
+/* Roydax Collection ratings: optional "Rate this product" (sent to the owner on WhatsApp) + real average shown only when products.json has rating and ratingCount. */
 (function () {
   if (window.__rfr) return; window.__rfr = 1;
   const WA = "919251073424";
@@ -69,7 +69,7 @@
     send.addEventListener("click", () => {
       if (!val) return;
       mine[p.id] = val; store.set("rf-rate", mine);
-      const t = "Hi Rudra Fashion, my rating for " + p.name + ": " + stars(val) + " (" + val + "/5)." + (ins[0].value.trim() ? " Order ID: " + ins[0].value.trim() + "." : "") + (ins[1].value.trim() ? " Feedback: " + ins[1].value.trim() : "");
+      const t = "Hi Roydax Collection, my rating for " + p.name + ": " + stars(val) + " (" + val + "/5)." + (ins[0].value.trim() ? " Order ID: " + ins[0].value.trim() + "." : "") + (ins[1].value.trim() ? " Feedback: " + ins[1].value.trim() : "");
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(t), "_blank", "noopener");
       try { toast("Thank you for rating!"); } catch (e) {}
     });

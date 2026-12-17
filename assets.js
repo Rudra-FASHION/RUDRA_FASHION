@@ -22,7 +22,7 @@
     x.fillStyle = "#c9a25f"; x.textAlign = "center"; x.textBaseline = "alphabetic";
     x.font = "700 " + size * 0.4 + "px " + SERIF; x.fillText("R", size / 2, size * 0.6);
     x.font = "800 " + size * 0.066 + "px " + SANS; if ("letterSpacing" in x) x.letterSpacing = size * 0.012 + "px";
-    x.fillText("RUDRA", size / 2, size * 0.725);
+    x.fillText("ROYDAX", size / 2, size * 0.725);
     return c.toDataURL("image/png").split(",")[1];
   }
 
@@ -44,9 +44,9 @@
     x.fillText("MEN  ·  WOMEN", 70, 150);
     if ("letterSpacing" in x) x.letterSpacing = "8px";
     let fs = 138; x.font = "700 " + fs + "px " + SERIF;
-    while (x.measureText("FASHION").width > 540 && fs > 60) { fs -= 4; x.font = "700 " + fs + "px " + SERIF; }
-    x.fillStyle = "#f3ece1"; x.fillText("RUDRA", 66, 300);
-    x.fillStyle = "#c9a25f"; x.fillText("FASHION", 66, 430);
+    while (x.measureText("COLLECTION").width > 540 && fs > 60) { fs -= 4; x.font = "700 " + fs + "px " + SERIF; }
+    x.fillStyle = "#f3ece1"; x.fillText("ROYDAX", 66, 300);
+    x.fillStyle = "#c9a25f"; x.fillText("COLLECTION", 66, 430);
     if ("letterSpacing" in x) x.letterSpacing = "0px";
     x.fillStyle = "#a99f90"; x.font = "600 30px " + SANS;
     x.fillText("Free delivery above ₹699", 70, 502);

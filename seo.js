@@ -1,6 +1,6 @@
-/* Rudra Fashion: SEO data for Google (business + products). Safe: only adds hidden JSON-LD. */
+/* Roydax Collection: SEO data for Google (business + products). Safe: only adds hidden JSON-LD. */
 (function () {
-  var BASE = "https://rudra-fashion.github.io/RUDRA_FASHION/";
+  var BASE = "https://roydax-collection.github.io/";
   function put(id, obj) {
     try {
       var old = document.getElementById(id);
@@ -14,7 +14,7 @@
   put("ld-biz", {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
-    "name": "Rudra Fashion",
+    "name": "Roydax Collection",
     "url": BASE,
     "image": BASE + "og2.jpg",
       "description": "Men and women clothing at honest prices. Free delivery above Rs 699, cash on delivery, easy damage claims.",
@@ -52,7 +52,7 @@
           "image": im,
           "description": String(p.desc || p.name || "").slice(0, 300),
           "category": p.category === "Women" ? "Women's Clothing" : "Men's Clothing",
-          "brand": { "@type": "Brand", "name": "Rudra Fashion" },
+          "brand": { "@type": "Brand", "name": "Roydax Collection" },
           "offers": {
             "@type": "Offer", "url": BASE, "priceCurrency": "INR", "price": String(price),
             "availability": p.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",

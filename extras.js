@@ -1,4 +1,4 @@
-/* Rudra Fashion extras: wishlist, recently viewed, WhatsApp share, size helper, pincode delivery estimate. Works with app.js and product.js. */
+/* Roydax Collection extras: wishlist, recently viewed, WhatsApp share, size helper, pincode delivery estimate. Works with app.js and product.js. */
 (function () {
   if (window.__rfx) return; window.__rfx = 1;
   const store = {
@@ -156,7 +156,7 @@
     const act = document.createElement("div"); act.className = "rf-act";
     act.innerHTML = `<button type="button" class="rf-save" data-wish="${esc(p.id)}"></button><button type="button" class="rf-share">Share on WhatsApp</button>`;
     act.querySelector(".rf-share").addEventListener("click", () => {
-      const t = p.name + " at Rudra Fashion, from " + inr(pmin(p)) + ": " + location.origin + location.pathname + "?p=" + encodeURIComponent(p.id);
+      const t = p.name + " at Roydax Collection, from " + inr(pmin(p)) + ": " + location.origin + location.pathname + "?p=" + encodeURIComponent(p.id);
       window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
     });
     const price = info.querySelector(".pp-price"); info.insertBefore(act, price ? price.nextSibling : info.children[3]);

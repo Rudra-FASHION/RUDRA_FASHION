@@ -1,8 +1,8 @@
 {
   "id": "admin.html",
-  "name": "Rudra Fashion Admin",
+  "name": "Roydax Collection Admin",
   "short_name": "Rudra Admin",
-  "description": "Add clothes, photos and prices to the Rudra Fashion store.",
+  "description": "Add clothes, photos and prices to the Roydax Collection store.",
   "start_url": "admin.html",
     "scope": "./admin.html",
   "display": "standalone",

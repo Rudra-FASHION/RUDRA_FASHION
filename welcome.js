@@ -1,4 +1,4 @@
-/* Rudra Fashion: welcome screen, shown only inside the installed app. The name stays on this phone. */
+/* Roydax Collection: welcome screen, shown only inside the installed app. The name stays on this phone. */
 (function () {
   const app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone || /[?&]src=app(&|$)/.test(location.search);
   if (!app) return;
@@ -11,7 +11,7 @@
   css.textContent = ".wl{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:#100e0c;color:#f3ece1;text-align:center;transition:opacity .45s ease}.wl.out{opacity:0}.wl img{width:104px;height:104px;border-radius:24px;box-shadow:0 12px 36px rgba(0,0,0,.5);margin-bottom:14px}.wl h1{margin:0;font:700 34px/1.15 var(--display,Georgia,serif);letter-spacing:.02em}.wl p{margin:0;font:500 15px/1.5 var(--body,system-ui,sans-serif);color:#cdbfa8}.wl form{display:grid;gap:12px;width:min(320px,100%);margin-top:18px}.wl label{font:600 13px var(--body,system-ui,sans-serif);color:#cdbfa8;text-align:left}.wl input{width:100%;min-height:50px;padding:0 16px;border:1px solid #4a4034;border-radius:12px;background:#1a1714;color:#f3ece1;font:500 17px var(--body,system-ui,sans-serif)}.wl input:focus{outline:2px solid #c9a25f;outline-offset:1px}.wl .go{min-height:50px;border:0;border-radius:12px;background:#c9a25f;color:#1a1308;font:700 16px var(--body,system-ui,sans-serif);cursor:pointer}.wl .er{color:#f0a08a;font:600 13px var(--body,system-ui,sans-serif);text-align:left;min-height:0}.wl .er:empty{display:none}.wl small{color:#8d8170;font:400 12px var(--body,system-ui,sans-serif)}@media (prefers-reduced-motion:reduce){.wl{transition:none}}";
   document.head.appendChild(css);
   const box = document.createElement("div");
-  box.className = "wl"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Welcome to Rudra Fashion");
+  box.className = "wl"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Welcome to Roydax Collection");
   const prev = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
   let timer = 0, closed = false;
@@ -27,7 +27,7 @@
     box.textContent = "";
     box.appendChild(logo());
     box.appendChild(el("h1", n ? "Welcome, " + n : "Welcome"));
-    box.appendChild(el("p", "Welcome to Rudra Fashion"));
+    box.appendChild(el("p", "Welcome to Roydax Collection"));
     box.addEventListener("click", close);
     timer = setTimeout(close, 1900);
   }
@@ -35,7 +35,7 @@
     box.textContent = "";
     box.appendChild(logo());
     box.appendChild(el("h1", "Welcome"));
-    box.appendChild(el("p", "Welcome to Rudra Fashion"));
+    box.appendChild(el("p", "Welcome to Roydax Collection"));
     const f = document.createElement("form"); f.noValidate = true;
     const l = el("label", "Your name"); l.htmlFor = "wlName";
     const i = document.createElement("input"); i.id = "wlName"; i.type = "text"; i.maxLength = 20; i.autocomplete = "given-name"; i.placeholder = "For example: Rahul";

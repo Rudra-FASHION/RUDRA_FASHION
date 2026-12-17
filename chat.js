@@ -1,4 +1,4 @@
-/* Rudra Fashion help chat: instant answers from store policies, hands off to the owner on WhatsApp. No server, no AI service. */
+/* Roydax Collection help chat: instant answers from store policies, hands off to the owner on WhatsApp. No server, no AI service. */
 (function () {
   if (window.__rfc) return; window.__rfc = 1;
   const WA = "919251073424", HOURS = "Monday to Saturday, 10 AM to 6 PM";
@@ -31,15 +31,15 @@
 
   const root = document.createElement("div");
   root.innerHTML = `<button class="rfc-b" type="button" aria-expanded="false" aria-controls="rfcP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Help</button>
-<section class="rfc-p" id="rfcP" role="dialog" aria-label="Rudra Fashion help" hidden>
-<div class="rfc-h"><div><b>Rudra Fashion Help</b><small>Instant answers · Owner on WhatsApp</small></div><button type="button" aria-label="Close help">×</button></div>
+<section class="rfc-p" id="rfcP" role="dialog" aria-label="Roydax Collection help" hidden>
+<div class="rfc-h"><div><b>Roydax Collection Help</b><small>Instant answers · Owner on WhatsApp</small></div><button type="button" aria-label="Close help">×</button></div>
 <div class="rfc-m" aria-live="polite"></div>
 <div class="rfc-q"></div>
 <form class="rfc-f"><input type="text" maxlength="200" placeholder="Type your question..." aria-label="Your question" autocomplete="off"><button type="submit">Send</button></form></section>`;
   document.body.appendChild(root);
   const $ = s => root.querySelector(s), box = $(".rfc-m"), panel = $("#rfcP"), btn = $(".rfc-b"), inp = $(".rfc-f input");
 
-  const waLink = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Rudra Fashion, " + (t || "I need help.") + " (" + location.href.split("#")[0] + ")");
+  const waLink = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Roydax Collection, " + (t || "I need help.") + " (" + location.href.split("#")[0] + ")");
   const OWNER = t => ({ label: "Chat with owner on WhatsApp", href: waLink(t), wa: 1 });
   const TRACK = { label: "Track order", href: "track.html" };
   const fee = () => "Delivery is free when you pay online. For Cash on delivery, a " + inr(S.codFee) + " delivery charge applies below " + inr(S.freeAbove) + ", and it is free above that.";
@@ -57,7 +57,7 @@
     [/size|chest|waist|fit|length|chart|oversize|\bxl\b|xxl/, () => ({ t: "Every product page has a Size guide under Choose size. Oversized and relaxed styles fit looser. Between two sizes? Pick the larger one." })],
     [/price|cost|rate|discount|offer|kitne ka|kimat|mrp|coupon/, () => ({ t: "The price and available sizes are shown on every product page." })],
     [/owner|human|person|call|phone|number|whatsapp|talk|baat|contact|support|help me|agent/, () => ({ t: "You can reach the owner on WhatsApp +91 92510 73424, " + HOURS + ".", a: [OWNER()] })],
-    [/thank|shukriya|dhanyawad/, () => ({ t: "You're welcome! Happy shopping at Rudra Fashion." })],
+    [/thank|shukriya|dhanyawad/, () => ({ t: "You're welcome! Happy shopping at Roydax Collection." })],
     [/^(hi+|hello|hey|hlo|namaste|hii+)\b/, () => ({ t: "Hi! Ask me about delivery, Cash on delivery, returns, sizes or order tracking." })]
   ];
   let miss = 0;
@@ -87,7 +87,7 @@
   $(".rfc-f").addEventListener("submit", e => { e.preventDefault(); ask(inp.value); inp.value = ""; });
   function toggle(on) {
     panel.hidden = !on; btn.setAttribute("aria-expanded", on);
-    if (on && !box.children.length) say("bot", "Hi! I'm the Rudra Fashion helper. Ask me about delivery, Cash on delivery, returns, sizes or order tracking.");
+    if (on && !box.children.length) say("bot", "Hi! I'm the Roydax Collection helper. Ask me about delivery, Cash on delivery, returns, sizes or order tracking.");
   }
   btn.addEventListener("click", () => toggle(panel.hidden));
   $(".rfc-h button").addEventListener("click", () => { toggle(false); btn.focus(); });

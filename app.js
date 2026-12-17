@@ -7,7 +7,7 @@ freeDeliveryAbove: 699,
 codFee: 0,
 codAdvance: 0,                     // advance (Rs) to confirm a COD order, set in admin                         // delivery charge on cash on delivery only (set in admin)
 api: "",                           // payment server link (set in admin)
-shopName: "Rudra Fashion"
+shopName: "Roydax Collection"
 };
 const FALLBACK = [];
 let products = [];
@@ -224,7 +224,7 @@ const { name, phone, addr } = c;
 const pay = $("#payMode").value === "UPI" ? "UPI (screenshot to follow)" : "Cash on delivery";
 const ref = state.orderId;
 const rows = cartLines().map((i, n) => `${n + 1}. ${i.p.name} | Size ${i.size} | Qty ${i.qty} | ${inr(pz(i.p, i.size) * i.qty)}`).join("\n");
-const msg = `*New ${window.RX ? "EXPRESS " : ""}order - ${window.RX ? RX.name : "Rudra Fashion"}*\nOrder ID: ${ref}\n\n${rows}\n\nItems: ${inr(subtotal())}\nDelivery: ${shipFee() ? inr(shipFee()) : "Free"}\n*Total: ${inr(total())}*\nPayment: ${pay}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
+const msg = `*New ${window.RX ? "EXPRESS " : ""}order - ${window.RX ? RX.name : "Roydax Collection"}*\nOrder ID: ${ref}\n\n${rows}\n\nItems: ${inr(subtotal())}\nDelivery: ${shipFee() ? inr(shipFee()) : "Free"}\n*Total: ${inr(total())}*\nPayment: ${pay}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
 const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 $("#waLink").href = url; $("#done").hidden = false;
 window.open(url, "_blank");
@@ -274,7 +274,7 @@ navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.write
 });
 
 const waBase = `https://wa.me/${CONFIG.whatsapp}`;
-$("#heroWa").href = waBase + "?text=" + encodeURIComponent("Hi " + ((window.RX && RX.name) || "Rudra Fashion") + ", I need help choosing an outfit.");
+$("#heroWa").href = waBase + "?text=" + encodeURIComponent("Hi " + ((window.RX && RX.name) || "Roydax Collection") + ", I need help choosing an outfit.");
 $("#footWa").href = waBase;
 $("#upiText").textContent = CONFIG.upi;
 renderChips(); renderCart();
