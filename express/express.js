@@ -241,5 +241,38 @@ function send(mode, id, verified, payUrl) {
   cart = []; cpn = null; ls.set("rx-cart", cart); renderBar();
   openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, (mode === "ONLINE" ? (verified === false ? "Payment confirming" : "Payment received") : mode === "QR" ? "Order placed" : "Order Ready") + (name ? ", " + name : "")), h("p", { class: "center" }, (mode === "QR" ? "Press send in WhatsApp so the shop sees your order. Pay by UPI with the link below when your order arrives. Order ID: " : "Press send in WhatsApp so the shop sees your order. Order ID: ") + id),
     h("a", { class: "btn green", href: url, target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0" }, "Open WhatsApp and send"),
-    mode === "QR" ? h("a", { class: "btn ghost", href: payUrl, style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px" }, "Open my pay link") : null,
-    h("button", { class: "btn ghost", type: "button", style: "width:100%", onclick: closeSheet }, "Ba
+    mode === "QR" ? h("a", { class: "btn ghost", href: payUrl, style: "display:flex;align-items:center;justify-content:center;text-decoration:
+   h("button", { class: "btn ghost", type: "button", style: "width:100%", onclick: closeSheet }, "Back to shopping")], true);
+  try { window.open(url, "_blank", "noopener"); } catch (e) {}
+}
+
+function welcome(first) {
+  const nm = h("input", { id: "wn", type: "text", maxlength: "20", autocomplete: "given-name", placeholder: "For example: Rahul", value: name });
+  const pn = h("input", { id: "wp", type: "text", inputmode: "numeric", maxlength: "6", autocomplete: "postal-code", placeholder: "6-digit pincode", value: pin });
+  const ph = h("input", { id: "wph", type: "tel", inputmode: "numeric", maxlength: "10", autocomplete: "tel", placeholder: "10-digit mobile number", value: cust.phone || "" });
+  const er = h("p", { class: "err" });
+  const f = h("form", { novalidate: true, onsubmit: e => {
+    e.preventDefault();
+    const n = nm.value.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, 20).replace(/(^|\s)\S/g, c => c.toUpperCase());
+    const z = pn.value.replace(/\D/g, "");
+    if (!n) { er.textContent = "Please enter your name to continue."; nm.focus(); return; }
+    const m = ph.value.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(m)) { er.textContent = "Enter a valid 10-digit mobile number."; ph.focus(); return; }
+    if (z.length !== 6) { er.textContent = "Enter your 6-digit pincode."; pn.focus(); return; }
+    name = n; pin = z; ls.set("rx-name", n); ls.set("rx-pin", z); cust = { phone: m, addr: cust.addr || "" }; ls.set("rx-cust", cust); closeSheet(); render();
+    toast(area() ? "Delivering to " + area() + " in " + C.eta : "We do not deliver to " + z + " yet");
+  } },
+  h("label", { class: "fld" }, h("span", null, "Your name"), nm), h("label", { class: "fld" }, h("span", null, "Mobile number"), ph), h("label", { class: "fld" }, h("span", null, "Delivery pincode"), pn), er,
+  h("button", { class: "btn green", type: "submit", style: "width:100%;margin-top:8px" }, first ? "Start shopping" : "Save"));
+  openSheet([first ? null : xbtn(), h("div", { class: "big" }, first ? "🛍️" : "📍"), h("h2", { class: "center" }, first ? "Welcome to Roydax Express" : "Change details"), h("p", { class: "center" }, "Clothes at your door in " + C.eta + "."), f], first);
+}
+
+$("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
+$("#locBtn").addEventListener("click", () => welcome(false));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+window.RXAPI = { h, ls, inr, toast, openSheet, closeSheet, xbtn, products: () => P, product, bag, shop: C.shopLoc };
+setInterval(renderTop, 60000);
+render(); load();
+if (!name || !pin || !/^[6-9]\d{9}$/.test(cust.phone || "")) welcome(true);
+})();
+
