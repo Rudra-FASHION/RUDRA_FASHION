@@ -241,7 +241,7 @@ function send(mode, id, verified, payUrl) {
   cart = []; cpn = null; ls.set("rx-cart", cart); renderBar();
   openSheet([h("div", { class: "big" }, "✅"), h("h2", { class: "center" }, (mode === "ONLINE" ? (verified === false ? "Payment confirming" : "Payment received") : mode === "QR" ? "Order placed" : "Order Ready") + (name ? ", " + name : "")), h("p", { class: "center" }, (mode === "QR" ? "Press send in WhatsApp so the shop sees your order. Pay by UPI with the link below when your order arrives. Order ID: " : "Press send in WhatsApp so the shop sees your order. Order ID: ") + id),
     h("a", { class: "btn green", href: url, target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0" }, "Open WhatsApp and send"),
-    mode === "QR" ? h("a", { class: "btn ghost", href: payUrl, style: "display:flex;align-items:center;justify-content:center;text-decoration:
+      mode === "QR" ? h("a", { class: "btn ghost", href: payUrl, style: "display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px" }, "Open my pay link") : null,  
    h("button", { class: "btn ghost", type: "button", style: "width:100%", onclick: closeSheet }, "Back to shopping")], true);
   try { window.open(url, "_blank", "noopener"); } catch (e) {}
 }
