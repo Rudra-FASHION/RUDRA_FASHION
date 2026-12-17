@@ -1,8 +1,8 @@
 {
   "id": "orders.html",
-  "name": "Roydax Collection Orders",
-  "short_name": "Rudra Orders",
-  "description": "Orders, packing, tracking and delivery for Roydax Collection.",
+  "name": "ROYDAX COLLECTION Orders",
+  "short_name": "ROYDAX Orders",
+  "description": "Orders, packing, tracking and delivery for ROYDAX COLLECTION.",
   "start_url": "orders.html",
     "scope": "./orders.html",
   "display": "standalone",
