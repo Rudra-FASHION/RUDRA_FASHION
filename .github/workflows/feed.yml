@@ -17,8 +17,8 @@ jobs:
           """Builds feed.xml (Google Shopping feed) and sitemap.xml from products.json. Run by the GitHub Action."""
           import json, datetime
           from xml.sax.saxutils import escape
-
-          BASE = "https://rudra-fashion.github.io/RUDRA_FASHION/"
+          BASE = "https://roydax-collection.github.io/"
+          
           data = json.load(open("products.json", encoding="utf-8"))
           products = data["products"] if isinstance(data, dict) else data
 
@@ -50,7 +50,7 @@ jobs:
                   ("g:availability", "out_of_stock" if p.get("soldOut") else "in_stock"),
                   ("g:price", "%.2f INR" % price),
                   ("g:condition", "new"),
-                  ("g:brand", "Rudra Fashion"),
+                  ("g:brand", "Roydax Collection"),
                   ("g:identifier_exists", "no"),
                   ("g:google_product_category", "Apparel & Accessories > Clothing"),
                   ("g:age_group", "adult"),
@@ -63,7 +63,7 @@ jobs:
 
           feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                   '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>'
-                  "<title>Rudra Fashion</title><link>%s</link><description>Men and women clothing</description>\n%s\n</channel></rss>\n"
+                 <title>Roydax Collection</title><link>%s</link><description>Men and women clothing</description>\n%s\n</channel></rss>\n"
                   % (BASE, "\n".join(items)))
           open("feed.xml", "w", encoding="utf-8").write(feed)
 
