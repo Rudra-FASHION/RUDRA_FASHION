@@ -3,6 +3,7 @@
    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) return;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), K = "rf_ia";
+  const inapp = /instagram|fban|fbav|fb_iab|snapchat|line\//i.test(navigator.userAgent); // Instagram / Facebook in-app browser cannot install apps
   let dp = null, pill = null, link = null, tip = null;
   const get = () => { try { return +localStorage.getItem(K) || 0; } catch (e) { return 0; } };
   const put = () => { try { localStorage.setItem(K, String(Date.now())); } catch (e) {} };
@@ -13,6 +14,12 @@
   function hideAll() { if (pill) { pill.remove(); pill = null; } if (link) { link.remove(); link = null; } closeTip(); }
   function go(e) {
     if (e) e.preventDefault();
+    if (inapp) {
+      if (tip) return closeTip();
+      tip = document.createElement("div"); tip.className = "ia-tip"; tip.setAttribute("role", "status");
+      tip.textContent = ios ? "To install the app: tap the 3 dots or Share icon, choose Open in Safari, then Add to Home Screen." : "To install the app: tap the 3 dots at the top right, choose Open in Chrome (or Open in browser), then tap Install app.";
+      tip.addEventListener("click", closeTip); document.body.appendChild(tip); setTimeout(closeTip, 14000); return;
+    }
     if (dp) { const d = dp; dp = null; d.prompt(); d.userChoice.then(r => { if (r && r.outcome === "accepted") hideAll(); else put(); }).catch(() => {}); return; }
     if (ios) {
       if (tip) return closeTip();
@@ -27,7 +34,7 @@
     link = document.createElement("a"); link.href = "#"; link.textContent = "Install app"; link.addEventListener("click", go); nav.appendChild(link);
   }
   function addPill() {
-    if (pill || Date.now() - get() < 6048e5) return;
+    if (pill || Date.now() - get() < 2592e5) return;
     pill = document.createElement("div"); pill.className = "ia-pill";
     const b = document.createElement("button"); b.type = "button"; b.textContent = "Install app"; b.addEventListener("click", go);
     const x = document.createElement("button"); x.type = "button"; x.className = "ia-x"; x.setAttribute("aria-label", "Close"); x.textContent = "×";
@@ -35,10 +42,10 @@
     pill.appendChild(b); pill.appendChild(x); document.body.appendChild(pill);
   }
   let ready = false;
-  const arm = () => { setTimeout(() => { ready = true; check(); }, 12000); };
-  const check = () => { if (ready && !pill && window.scrollY > 1500) addPill(); };
+  const arm = () => { setTimeout(() => { ready = true; check(); }, 2500); };
+  const check = () => { if (ready && !pill) addPill(); };
   window.addEventListener("scroll", check, { passive: true });
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); dp = e; addLink(); arm(); });
   window.addEventListener("appinstalled", () => { dp = null; hideAll(); put(); });
-  if (ios) { addLink(); arm(); }
+  if (ios || inapp) { addLink(); arm(); }
 })();
