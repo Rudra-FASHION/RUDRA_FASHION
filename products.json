@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmxsqxxds",
+      "name": "ROYDA Collection Women's Light Grey High-Rise Loose Fit Striped Track Pants / Tr",
+      "category": "Women",
+      "price": 299,
+      "mrp": 349,
+      "desc": "Upgrade your everyday casual look with these stylish and comfortable Light Grey Loose Fit Trousers from SUKUN COLLECTION. Crafted from a soft Cotton Blend, thes",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxsqxxds-mxsr1e1j0.jpg",
+        "images/pmxsqxxds-mxsr1e1j1.jpg",
+        "images/pmxsqxxds-mxsr1e1j2.jpg"
+      ],
+      "img": "images/pmxsqxxds-mxsr1e1j0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxpov3ex",
       "name": "Los Angeles New York\" Colorblock High-Neck Half-Zip Fleece",
       "category": "Men",
@@ -1052,5 +1075,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-16T05:30:20.490Z"
+  "updated": "2026-12-18T08:51:44.333Z"
 }
