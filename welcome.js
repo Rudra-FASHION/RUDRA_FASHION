@@ -15,7 +15,7 @@
   const prev = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
   let timer = 0, closed = false;
-  const logo = () => { const i = document.createElement("img"); i.src = "icons/icon-v3-192.png"; i.alt = ""; i.width = 104; i.height = 104; return i; };
+    const logo = () => { const i = document.createElement("img"); i.src = "icons/welcome-logo2.png"; i.alt = ""; i.width = 150; i.height = 150; return i; };
   const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
   function close() {
     if (closed) return; closed = true; clearTimeout(timer);
