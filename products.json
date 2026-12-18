@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmxssy8vd",
+      "name": "Cute \"MEOW\" Cat Graphic Fleece Pullover Hoodie –Lavender",
+      "category": "Women",
+      "price": 449,
+      "mrp": 599,
+      "desc": "Stay cozy and stylish in this soft fleece pullover hoodie featuring a playful stacked cat graphic and \"MEOW\" print. Designed for everyday comfort, it comes with",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxssy8vd-mxst18ea0.jpg",
+        "images/pmxssy8vd-mxst18ea1.jpg",
+        "images/pmxssy8vd-mxst18ea2.jpg"
+      ],
+      "img": "images/pmxssy8vd-mxst18ea0.jpg",
+      "soldOut": false,
+      "color": "Lavender",
+      "grp": "cute-meow-cat-fleece-hoodie"
+    },
+    {
       "id": "pmxsrz9a5",
       "name": "Cute \"MEOW\" Cat Graphic Fleece Pullover Hoodie –Cream / Beige",
       "category": "Women",
@@ -1156,5 +1182,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T09:43:14.458Z"
+  "updated": "2026-12-18T09:47:36.529Z"
 }
