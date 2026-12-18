@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmxt0a2ri",
+      "name": "White Striped Fleece Long Pullover Sweatshirt with Collar & Cuffed Sleeves",
+      "category": "Women",
+      "price": 449,
+      "mrp": 619,
+      "desc": "Stay warm and stylish with this cozy White Striped Fleece Pullover. Designed in a long length with a smart collar neck and cuffed long sleeves, it offers a comf",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxt0a2ri-mxt0bsz00.jpg",
+        "images/pmxt0a2ri-mxt0bsz01.jpg",
+        "images/pmxt0a2ri-mxt0bsz02.jpg",
+        "images/pmxt0a2ri-mxt0bsz03.jpg"
+      ],
+      "img": "images/pmxt0a2ri-mxt0bsz00.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxstsvno",
       "name": "Women's Lavender Fleece Zip-Up Crop Hoodie",
       "category": "Women",
@@ -1155,5 +1180,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T10:10:42.944Z"
+  "updated": "2026-12-18T13:11:49.536Z"
 }
