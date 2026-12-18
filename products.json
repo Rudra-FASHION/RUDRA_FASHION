@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmxstsvno",
+      "name": "Women's Lavender Fleece Zip-Up Crop Hoodie",
+      "category": "Women",
+      "price": 349,
+      "mrp": 420,
+      "desc": "Upgrade your winter and casual wardrobe with this trendy Lavender Fleece Zip-Up Crop Hoodie. Designed for both comfort and everyday style, this solid-col",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxstsvno-mxstuuvs0.jpg",
+        "images/pmxstsvno-mxstuuvs1.jpg",
+        "images/pmxstsvno-mxstuuvs2.jpg",
+        "images/pmxstsvno-mxstuuvs3.jpg"
+      ],
+      "img": "images/pmxstsvno-mxstuuvs0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxssy8vd",
       "name": "Cute \"MEOW\" Cat Graphic Fleece Pullover Hoodie –Lavender",
       "category": "Women",
@@ -1131,5 +1155,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T09:49:16.253Z"
+  "updated": "2026-12-18T10:10:42.944Z"
 }
