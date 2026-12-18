@@ -759,34 +759,6 @@
       "soldOut": false
     },
     {
-      "id": "pmx1q4z1c",
-      "name": "Men’s Casual Cotton Utility Shirt - Brown (Double Pocket, Slim Fit)",
-      "category": "Men",
-      "price": 349,
-      "mrp": 440,
-      "desc": "Rugged yet smart brown utility shirt with double pockets and a slim fit. 100% breathable, lightweight cotton for all-day comfort.",
-      "sizes": [
-        "M",
-        "L",
-        "XL"
-      ],
-      "type": "tee",
-      "tone": "#d8d0c0",
-      "images": [
-        "images/pmx1q4z1c-mx1q9d3o0.jpg",
-        "images/pmx1q4z1c-mx1q9d3o1.jpg",
-        "images/pmx1q4z1c-mx1q9d3o2.jpg",
-        "images/pmx1q4z1c-mx1q9d3o3.jpg"
-      ],
-      "img": "images/pmx1q4z1c-mx1q9d3o0.jpg",
-      "soldOut": false,
-      "sizePrice": {
-        "M": 309,
-        "L": 339,
-        "XL": 319
-      }
-    },
-    {
       "id": "pmx1pq5ob",
       "name": "Pack of 4 Women's Printed Cotton Crop T-Shirts Combo (Multicolor)",
       "category": "Women",
@@ -1159,5 +1131,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T09:48:46.855Z"
+  "updated": "2026-12-18T09:49:16.253Z"
 }
