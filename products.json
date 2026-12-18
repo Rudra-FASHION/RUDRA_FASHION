@@ -29,7 +29,7 @@
     },
     {
       "id": "pmxsrvgls",
-      "name": "Cute \"MEOW\" Cat Graphic Fleece Pullover Hoodie – Lavender",
+      "name": "Cute \"MEOW\" Cat Graphic Fleece Pullover Hoodie –  (Sky Blue)",
       "category": "Men",
       "price": 449,
       "mrp": 599,
@@ -51,7 +51,7 @@
       ],
       "img": "images/pmxsrvgls-mxsrytt90.jpg",
       "soldOut": false,
-      "color": "Lavender",
+      "color": "Sky Blue",
       "grp": "3-cute-meow-cat-fleece-hoodie"
     },
     {
@@ -1156,5 +1156,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T09:20:35.208Z"
+  "updated": "2026-12-18T09:21:33.701Z"
 }
