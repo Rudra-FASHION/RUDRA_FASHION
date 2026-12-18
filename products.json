@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmxt0j79s",
+      "name": "Women's Beige Fleece Oversized Hoodie with Cute Panda Pocket Print – Long Sleeve",
+      "category": "Women",
+      "price": 449,
+      "mrp": 649,
+      "desc": "Stay warm and stylish in this soft beige fleece pullover hoodie featuring an adorable panda pocket print. Designed with a comfortable hood, regular long sleeves",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmxt0j79s-mxt0llkp0.jpg",
+        "images/pmxt0j79s-mxt0llkp1.jpg",
+        "images/pmxt0j79s-mxt0llkp2.jpg",
+        "images/pmxt0j79s-mxt0llkp3.jpg",
+        "images/pmxt0j79s-mxt0llkp4.jpg",
+        "images/pmxt0j79s-mxt0llkp5.jpg"
+      ],
+      "img": "images/pmxt0j79s-mxt0llkp0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxt0a2ri",
       "name": "White Striped Fleece Long Pullover Sweatshirt with Collar & Cuffed Sleeves",
       "category": "Women",
@@ -1179,5 +1205,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T13:11:58.492Z"
+  "updated": "2026-12-18T13:19:33.195Z"
 }
