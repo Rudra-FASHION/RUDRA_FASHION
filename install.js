@@ -16,9 +16,15 @@
     if (e) e.preventDefault();
     if (inapp) {
       if (tip) return closeTip();
-      tip = document.createElement("div"); tip.className = "ia-tip"; tip.setAttribute("role", "status");
-      tip.textContent = ios ? "To install the app: tap the 3 dots or Share icon, choose Open in Safari, then Add to Home Screen." : "To install the app: tap the 3 dots at the top right, choose Open in Chrome (or Open in browser), then tap Install app.";
-      tip.addEventListener("click", closeTip); document.body.appendChild(tip); setTimeout(closeTip, 14000); return;
+      const show = ok => {
+        const br = ios ? "Safari" : "Chrome";
+        tip = document.createElement("div"); tip.className = "ia-tip"; tip.setAttribute("role", "status");
+        tip.textContent = ok ? "Link copied! Now open " + br + ", paste it in the address bar, then tap Install app." : "To install the app: tap the 3 dots, choose Copy link, open " + br + ", paste it in the address bar, then tap Install app.";
+        tip.addEventListener("click", closeTip); document.body.appendChild(tip); setTimeout(closeTip, 14000);
+      };
+      const url = location.origin + "/";
+      try { navigator.clipboard.writeText(url).then(() => show(true), () => show(false)); } catch (e) { show(false); }
+      return;
     }
     if (dp) { const d = dp; dp = null; d.prompt(); d.userChoice.then(r => { if (r && r.outcome === "accepted") hideAll(); else put(); }).catch(() => {}); return; }
     if (ios) {
