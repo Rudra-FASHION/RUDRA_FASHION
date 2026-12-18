@@ -23,7 +23,9 @@
         "images/pmxsrnoyf-mxsrq1m93.jpg"
       ],
       "img": "images/pmxsrnoyf-mxsrq1m90.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "color": "BLACK",
+      "grp": "cute-meow-cat-fleece-hoodie"
     },
     {
       "id": "pmxsqxxds",
@@ -1100,5 +1102,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-18T09:10:56.633Z"
+  "updated": "2026-12-18T09:14:33.534Z"
 }
